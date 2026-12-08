@@ -355,7 +355,6 @@
         <span class="more-menu" role="menu">
           <button type="button" data-nav="merch" role="menuitem">Merch <span class="nav-badge">Beta</span></button>
           <button type="button" data-nav="release" role="menuitem">Release Form <span class="nav-badge">Beta</span></button>
-          <button type="button" data-nav="payment" role="menuitem">Payment <span class="nav-badge">Beta</span></button>
           <button type="button" data-nav="touchup" role="menuitem">Touch-Ups</button>
         </span>
       </span>
@@ -376,7 +375,6 @@
       <button type="button" data-nav="merch">Merch <span class="nav-badge">Beta</span></button>
       <button type="button" data-nav="articles">Articles</button>
       <button type="button" data-nav="release">Release Form <span class="nav-badge">Beta</span></button>
-      <button type="button" data-nav="payment">Payment <span class="nav-badge">Beta</span></button>
       <button type="button" data-nav="touchup">Touch-Ups</button>
     </div>
   </nav>
@@ -726,46 +724,6 @@
     </div>
   </section>
 
-  <!-- ================= PAYMENT ================= -->
-  <section class="view" id="view-payment" aria-label="Payment form">
-    <div class="wrap">
-      <div class="page-head">
-        <h2>Payment Form<span class="beta-tag">Beta</span></h2>
-        <p class="sub">The artist opens this from the appointment at the end of the session — client, project, and deposit are already on it.</p>
-      </div>
-      <form class="form-card" id="paymentForm">
-        <div class="money-rows">
-          <div class="row"><span>Client</span><strong>Sample Client</strong></div>
-          <div class="row"><span>Artist · Project</span><strong>Tyco · Thresher shark, forearm</strong></div>
-          <div class="row"><span>Quoted price</span><strong>$450</strong></div>
-          <div class="row"><span>Deposit on file</span><strong>− $100 (paid Dec 8, card)</strong></div>
-          <div class="row"><span>Gift card</span><strong>None applied</strong></div>
-        </div>
-        <div class="field" style="margin-top:16px">
-          <label for="payFinal">Final session total ($)</label>
-          <input type="number" id="payFinal" value="450" min="0" step="1">
-        </div>
-        <div class="field">
-          <label for="payTip">Tip ($)</label>
-          <input type="number" id="payTip" value="60" min="0" step="1">
-        </div>
-        <div class="field">
-          <label for="payMethod">Payment method</label>
-          <select id="payMethod">
-            <option>Card (Clover)</option>
-            <option>Cash</option>
-            <option>Venmo</option>
-            <option>Gift card + card</option>
-          </select>
-        </div>
-        <div class="money-rows">
-          <div class="row total"><span>Balance due today</span><strong id="payBalance">$410</strong></div>
-        </div>
-        <p class="hint" style="font-size:13px;color:var(--ink-2)">Balance = final total − deposit on file + tip. Submitting feeds payroll and checks the deposit and gift card against the ledger automatically.</p>
-      </form>
-    </div>
-  </section>
-
   <!-- ================= GIFT CARDS ================= -->
   <section class="view" id="view-giftcards" aria-label="Gift cards">
     <div class="wrap">
@@ -911,7 +869,6 @@
         <button type="button" data-nav="giftcards">Gift Cards</button>
         <button type="button" data-nav="merch">Merch</button>
         <button type="button" data-nav="release">Release Form</button>
-        <button type="button" data-nav="payment">Payment</button>
         <button type="button" data-nav="touchup">Touch-Ups</button>
       </nav>
     </div>
@@ -932,6 +889,7 @@
   function show(view){
     document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
     var el = document.getElementById("view-" + view);
+    if (!el) { view = "home"; el = document.getElementById("view-home"); }
     if (el) el.classList.add("active");
     document.querySelectorAll(".site-nav [data-nav]").forEach(function(b){
       var t = b.getAttribute("data-nav");
@@ -1427,17 +1385,6 @@
     s.textContent = "Signed. The release PDF and your ID land inside this appointment — your artist sees the green check on their calendar before you arrive.";
     s.classList.add("show");
   });
-
-  /* ---------- Payment: live balance ---------- */
-  function payCalc(){
-    var total = parseFloat(document.getElementById("payFinal").value) || 0;
-    var tip = parseFloat(document.getElementById("payTip").value) || 0;
-    var due = Math.max(0, total - 100) + tip;
-    document.getElementById("payBalance").textContent = "$" + due.toLocaleString();
-  }
-  document.getElementById("payFinal").addEventListener("input", payCalc);
-  document.getElementById("payTip").addEventListener("input", payCalc);
-  payCalc();
 
   /* ---------- Gift cards ---------- */
   var gcAmt = 100;
