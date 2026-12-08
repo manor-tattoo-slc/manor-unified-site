@@ -223,6 +223,49 @@
   .money-rows .row.total{font-weight:800;border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
   .money-rows .row.total span{color:var(--ink)}
 
+  /* ================= Release form (live) ================= */
+  .field input[type="date"]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit;background:#fff;color:var(--ink)}
+  .rl-masthead{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:6px}
+  .rl-masthead img{width:64px;height:64px;border-radius:50%}
+  .rl-masthead .rl-shop{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:800;margin-top:8px}
+  .rl-masthead .rl-shop2{font-family:"Playfair Display",Georgia,serif;font-size:16px;font-weight:700}
+  .rl-masthead .rl-addr{font-size:13.5px;color:var(--ink-2);margin-top:3px}
+  .rl-masthead h3{font-size:20px;margin-top:12px}
+  .rl-masthead .rl-note{font-size:14px;color:var(--ink-2);max-width:440px;margin:5px auto 0}
+  .rl-rail{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;list-style:none;margin:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .rl-rail li{display:flex;align-items:center;gap:7px;color:var(--ink-2)}
+  .rl-rail .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--ink-2)}
+  .rl-rail li.cur{color:var(--ink);font-weight:700}
+  .rl-rail li.cur .n{background:var(--burg);border-color:var(--burg);color:#fff}
+  .rl-rail li.done{color:var(--good)}
+  .rl-rail li.done .n{background:var(--good);border-color:var(--good);color:#fff}
+  .rl-q{border-bottom:1px solid var(--line);padding:15px 0}
+  .rl-q:last-child{border-bottom:0}
+  .rl-q .qtext{font-size:16px;font-weight:600;margin-bottom:9px}
+  .rl-q .qtext .req{color:var(--burg)}
+  .rl-choices{display:flex;flex-wrap:wrap;gap:7px}
+  .rl-choices button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:600;font-size:15px;color:var(--ink);min-height:2.75rem}
+  .rl-choices button[aria-pressed="true"]{background:var(--burg);border-color:var(--burg);color:#fff}
+  .rl-flag{margin-top:11px;border-radius:10px;padding:11px 14px;font-size:14.5px;font-weight:600;background:#fdf0e2;color:#8a4d0d}
+  .rl-ok-note{border-radius:10px;padding:12px 15px;background:#e2f3e8;margin:14px 0}
+  .rl-ok-note strong{color:var(--good)}
+  .rl-ok-note p{font-size:14.5px;margin-top:2px}
+  .rl-error{display:none;margin-top:14px;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:600;background:#fbe9e7;color:#8c2b1d}
+  .rl-error.show{display:block}
+  .rl-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .rl-sig-wrap{border:1.5px dashed var(--line);border-radius:10px;background:#fffdf7;position:relative;overflow:hidden}
+  #rlSigPad{width:100%;height:150px;display:block;touch-action:none;cursor:crosshair}
+  .rl-sig-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:italic;color:#9a8d76;font-size:14px;pointer-events:none}
+  .rl-id-preview{margin-top:10px;max-height:240px;width:auto;border-radius:10px;border:1px solid var(--line)}
+  .rl-done{text-align:center;padding:12px 0 4px}
+  .rl-done .check{font-size:46px;color:var(--good);line-height:1}
+  .rl-done h3{font-size:24px;margin-top:10px}
+  .rl-done p{color:var(--ink-2);max-width:460px;margin:8px auto 0}
+  .rl-consent{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:10px;padding:14px;cursor:pointer}
+  .rl-consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--burg);flex:0 0 auto}
+  .rl-summary-box{border-radius:10px;background:var(--gold-soft);padding:13px 15px;font-size:14.5px}
+  .rl-summary-box ul{margin:6px 0 0;padding-left:20px}
+
   /* ================= Dark form (matches the live request form) ================= */
   .dark-band{background:#14100a;padding:36px 0 56px}
   .dark-form{max-width:720px;margin:0 auto;color:#e9e1cb}
@@ -354,7 +397,7 @@
         <button type="button" class="more-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false">More <span class="caret" aria-hidden="true">▾</span></button>
         <span class="more-menu" role="menu">
           <button type="button" data-nav="merch" role="menuitem">Merch <span class="nav-badge">Beta</span></button>
-          <button type="button" data-nav="release" role="menuitem">Release Form <span class="nav-badge">Beta</span></button>
+          <button type="button" data-nav="release" role="menuitem">Release Form</button>
           <button type="button" data-nav="touchup" role="menuitem">Touch-Ups</button>
         </span>
       </span>
@@ -374,7 +417,7 @@
       <button type="button" data-nav="giftcards">Gift Cards <span class="nav-badge">Beta</span></button>
       <button type="button" data-nav="merch">Merch <span class="nav-badge">Beta</span></button>
       <button type="button" data-nav="articles">Articles</button>
-      <button type="button" data-nav="release">Release Form <span class="nav-badge">Beta</span></button>
+      <button type="button" data-nav="release">Release Form</button>
       <button type="button" data-nav="touchup">Touch-Ups</button>
     </div>
   </nav>
@@ -662,65 +705,161 @@
     </div>
   </section>
 
-  <!-- ================= RELEASE FORM ================= -->
+  <!-- ================= RELEASE FORM (live — posts to the shop's release backend) ================= -->
   <section class="view" id="view-release" aria-label="Release form">
     <div class="wrap">
       <div class="page-head">
-        <h2>Your Release Form<span class="beta-tag">Beta</span></h2>
-        <p class="sub">This arrives by text link before your appointment, already filled in from your booking. Confirm it, answer three quick questions, sign — done.</p>
-        <p class="plug-note"><strong>Beta preview:</strong> this page holds the slot in the menu — the finished release form plugs in right here when it's ready.</p>
+        <h2>Release Form</h2>
+        <p class="sub">The shop's real tattoo &amp; piercing release. Fill it out, add a photo of your ID, and sign — no account or sign-in needed. When you submit, a copy of your signed release PDF is emailed to you and filed with the shop.</p>
       </div>
-      <form class="form-card" id="releaseForm">
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px">
-          <strong class="serif" style="font-size:19px">Appointment · Sat, Dec 12 · 11:00 AM · Tyco</strong>
-          <span class="status-pill" id="releaseStatus">Release not signed</span>
+
+      <div class="form-card" id="rlCard">
+        <div class="rl-masthead">
+          <img src="assets/manor-logo.png" alt="The Manor Tattoo SLC badge" width="64" height="64">
+          <p class="rl-shop">The Manor Tattoo SLC</p>
+          <p class="rl-shop2">SLC Tattoos</p>
+          <p class="rl-addr">145 South 400 East, Salt Lake City, Utah 84111 · (385) 645-4072</p>
+          <h3>Online Tattoo and Piercing Release Form</h3>
+          <p class="rl-note">No account or sign-in needed — just fill this out, add a photo of your ID, and sign.</p>
         </div>
-        <div class="prefill-note"><span aria-hidden="true">✓</span><span><strong>Already filled in from your record</strong> — name, contact info, artist, and the design from your estimate. Just check it's right.</span></div>
-        <div class="field">
-          <label for="rlName">Full name</label>
-          <input type="text" id="rlName" value="Sample Client">
-        </div>
-        <div class="field">
-          <label for="rlContact">Phone · Email</label>
-          <input type="text" id="rlContact" value="(801) 555-0142 · client@example.com">
-        </div>
-        <div class="field">
-          <label for="rlDesign">Design · Placement</label>
-          <input type="text" id="rlDesign" value="Thresher shark with tribal sweeps · Left forearm">
-        </div>
-        <div class="field">
-          <span class="flabel" id="lbl-q1">Are you feeling well today?</span>
-          <div class="radio-row" role="radiogroup" aria-labelledby="lbl-q1">
-            <label><input type="radio" name="q1" checked> Yes</label>
-            <label><input type="radio" name="q1"> No</label>
+
+        <ol class="rl-rail" id="rlRail" aria-label="Form progress"></ol>
+
+        <!-- Step: start -->
+        <div class="rl-step" id="rlStep-start">
+          <div class="rl-q">
+            <p class="qtext">Are you getting a tattoo or a piercing? <span class="req" aria-hidden="true">*</span></p>
+            <div class="rl-choices" role="group" aria-label="Tattoo or piercing">
+              <button type="button" data-rl-service="tattoo" aria-pressed="false">Tattoo</button>
+              <button type="button" data-rl-service="piercing" aria-pressed="false">Piercing</button>
+            </div>
+          </div>
+          <div class="rl-q">
+            <p class="qtext">Have you received a tattoo or piercing from us before? <span class="req" aria-hidden="true">*</span></p>
+            <div class="rl-choices" role="group" aria-label="Received a tattoo or piercing from us before">
+              <button type="button" data-rl-prior="yes" aria-pressed="false">Yes</button>
+              <button type="button" data-rl-prior="no" aria-pressed="false">No — this is my first time</button>
+            </div>
+            <p class="hint" id="rlPriorHint" style="display:none;font-size:14px;color:var(--ink-2);margin-top:9px"></p>
+          </div>
+          <div class="field" style="margin-top:16px">
+            <label for="rlArtist">Who is your artist? *</label>
+            <select id="rlArtist">
+              <option value="">Choose your artist…</option>
+            </select>
           </div>
         </div>
-        <div class="field">
-          <span class="flabel" id="lbl-q2">Have you eaten in the last few hours?</span>
-          <div class="radio-row" role="radiogroup" aria-labelledby="lbl-q2">
-            <label><input type="radio" name="q2" checked> Yes</label>
-            <label><input type="radio" name="q2"> No</label>
+
+        <!-- Step: ID (new clients) -->
+        <div class="rl-step" id="rlStep-id" hidden>
+          <h3 class="serif" style="font-size:21px">Your photo ID</h3>
+          <div class="rl-ok-note">
+            <strong>No account or sign-in needed</strong>
+            <p>Nothing here asks you to sign in. Just take a photo of your ID or pick one from your phone.</p>
+          </div>
+          <div class="rl-q">
+            <p class="qtext" id="rlIdAgreementText"></p>
+            <div class="rl-choices" role="group" aria-label="ID photocopy agreement">
+              <button type="button" id="rlIdAgreeBtn" aria-pressed="false">Yes — I agree</button>
+            </div>
+          </div>
+          <div class="field" style="margin-top:16px">
+            <label for="rlIdFile">Upload a photo of your valid government ID *</label>
+            <p class="hint">Driver's license, state ID, military ID, or passport. One photo.</p>
+            <input type="file" id="rlIdFile" accept="image/*" aria-label="Upload a photo of your ID" style="margin-top:8px;font:inherit">
+            <img class="rl-id-preview" id="rlIdPreview" alt="Preview of your uploaded ID photo" hidden>
           </div>
         </div>
-        <div class="field">
-          <span class="flabel" id="lbl-q3">Any new medications, allergies, or health changes since your last visit?</span>
-          <div class="radio-row" role="radiogroup" aria-labelledby="lbl-q3">
-            <label><input type="radio" name="q3"> Yes</label>
-            <label><input type="radio" name="q3" checked> No</label>
+
+        <!-- Step: release items (new clients) -->
+        <div class="rl-step" id="rlStep-release" hidden>
+          <h3 class="serif" style="font-size:21px" id="rlReleaseTitle">Tattoo release</h3>
+          <div id="rlReleaseItems"></div>
+        </div>
+
+        <!-- Step: daily questions -->
+        <div class="rl-step" id="rlStep-daily" hidden>
+          <h3 class="serif" style="font-size:21px">Daily questions</h3>
+          <p style="font-size:14px;color:var(--ink-2);margin-top:4px">A few health questions we ask every client, every visit.</p>
+          <div id="rlDailyItems"></div>
+        </div>
+
+        <!-- Step: info & signature -->
+        <div class="rl-step" id="rlStep-sign" hidden>
+          <h3 class="serif" style="font-size:21px">Your information &amp; signature</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:14px">
+            <div class="field" style="margin:0">
+              <label for="rlDate">Today's date *</label>
+              <input type="date" id="rlDate">
+            </div>
+            <div class="field" style="margin:0">
+              <label for="rlFirst">First name *</label>
+              <input type="text" id="rlFirst" autocomplete="given-name">
+            </div>
+            <div class="field" style="margin:0">
+              <label for="rlLast">Last name *</label>
+              <input type="text" id="rlLast" autocomplete="family-name">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px">
+            <div class="field" style="margin:0">
+              <label for="rlPhone">Phone number</label>
+              <input type="tel" id="rlPhone" autocomplete="tel">
+            </div>
+            <div class="field" style="margin:0">
+              <label for="rlEmail">Email address *</label>
+              <input type="email" id="rlEmail" autocomplete="email">
+              <p class="hint">Your copy of the signed release PDF is emailed here when you submit.</p>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:18px">
+            <span class="flabel" id="rlSigLabel">Signature *</span>
+            <div class="seg" role="group" aria-label="Signature method">
+              <button type="button" id="rlSigDrawn" aria-pressed="true">Draw it</button>
+              <button type="button" id="rlSigTyped" aria-pressed="false">Type it</button>
+            </div>
+            <div id="rlSigDrawWrap" style="margin-top:12px">
+              <div class="rl-sig-wrap">
+                <canvas id="rlSigPad" width="900" height="240" aria-label="Signature drawing area"></canvas>
+                <p class="rl-sig-hint" id="rlSigHint">Sign here with your finger or mouse</p>
+              </div>
+              <p class="hint"><button type="button" id="rlSigClear" style="background:none;border:0;color:var(--gold-deep);font-weight:700;padding:4px 0;min-height:0">Clear signature</button></p>
+            </div>
+            <div id="rlSigTypeWrap" style="margin-top:12px" hidden>
+              <input type="text" id="rlSigText" aria-label="Type your full name as your signature" placeholder="Type your full name" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-family:'Playfair Display',Georgia,serif;font-size:20px;font-style:italic;background:#fff;color:var(--ink)">
+            </div>
+          </div>
+
+          <div class="rl-summary-box" id="rlDailySummary" hidden>
+            <strong>Before your procedure — based on your answers today</strong>
+            <ul id="rlDailySummaryList"></ul>
+          </div>
+
+          <label class="rl-consent" style="margin-top:16px">
+            <input type="checkbox" id="rlConsent">
+            <span><strong>I agree.</strong> <span id="rlConsentText"></span></span>
+          </label>
+        </div>
+
+        <!-- Done -->
+        <div class="rl-step" id="rlStep-done" hidden>
+          <div class="rl-done">
+            <p class="check" aria-hidden="true">✓</p>
+            <h3>Release form submitted</h3>
+            <p id="rlDoneMsg">Thanks — your release is on file.</p>
+            <p id="rlDoneEmail"></p>
+            <button type="button" class="btn dark" id="rlAgain" style="margin-top:18px">Fill out another form</button>
           </div>
         </div>
-        <div class="field">
-          <span class="flabel">Photo ID</span>
-          <div class="upload-box">Upload a photo of your ID — no account or sign-in needed</div>
+
+        <p class="rl-error" id="rlError" role="alert"></p>
+
+        <div class="rl-nav" id="rlNav">
+          <button type="button" class="btn ghost" id="rlBack" style="visibility:hidden">Back</button>
+          <button type="button" class="btn dark" id="rlNext">Continue</button>
         </div>
-        <div class="field">
-          <span class="flabel">Sign here</span>
-          <div class="sig-wrap"><canvas id="sigPad" width="680" height="150" aria-label="Signature drawing area"></canvas></div>
-          <p class="hint"><button type="button" id="sigClear" style="background:none;border:0;color:var(--gold-deep);font-weight:700;padding:4px 0;min-height:0">Clear signature</button></p>
-        </div>
-        <button type="button" class="btn dark" id="rlSubmit">Sign &amp; submit release</button>
-        <p class="summary-line" id="rlSummary" role="status"></p>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -1349,42 +1488,455 @@
   });
   setBookingArtist("Tyco");
 
-  /* ---------- Release: signature pad + status ---------- */
-  var pad = document.getElementById("sigPad");
-  var ctx = pad.getContext("2d");
-  ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.strokeStyle = "#211c12";
-  var drawing = false, last = null;
-  function padPos(e){
-    var r = pad.getBoundingClientRect();
-    var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-    var y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
-    return { x: x * (pad.width / r.width), y: y * (pad.height / r.height) };
+  /* ---------- Release form (live): posts to the shop's Apps Script backend ---------- */
+  var RL_ENDPOINT = "https://script.google.com/macros/s/AKfycbx1nOKLU8bydzXLG5dizIwy_3sPM9X7jwDQvHjzctaowZL_7LvxKHNjxn6ElqaBI2o/exec";
+  var RL_ARTISTS = ["Box","Fabio","Hans","Luz","Melissa","Nyx","Philan (guest)","Rafael","Stivens","Tyco","Not sure yet"];
+  var RL_ID_AGREEMENT = "I AGREE TO THE PHOTOCOPYING OR PHOTOGRAPHING OF MY IDENTIFICATION FOR THE PROTECTION OF SALT LAKE TATTOOING AND PIERCING INC.. I ALSO UNDERSTAND THAT THESE FILES ARE TO BE KEPT CONFIDENTIAL EXCEPT AND ONLY TO BE SHOWN TO THE PARENTS OF MINORS, OFFICERS OF THE LAW OR LEGAL REPRESENTATIVES AS THE RESULT OF LEGAL CONCERNS.";
+  var RL_FINAL_CONSENT = "I agree that I have read and understand this form, that the information I have provided is true and complete, and that I consent to the procedure described above.";
+  /* Release + daily item labels: byte-identical to the backend's expected labels (the endpoint positions answers by label). */
+  var RL_TATTOO_LABELS = [
+    "THIS FORM IS FOR THE CONSENT TO APPLICATION OF A TATTOO, AND RELEASE AND WAIVER OF ALL CLAIMS ASSOCIATED TO RECEIVING A TATTOO. BY CONTINUING TO COMPLETE AND SIGN THIS FORM I AGREE TO ALL THE TERMS AND CONDITIONS STATED BELOW.",
+    "I acknowledge that by completing this form, I have been given the opportunity to ask any and all questions concerning the procedure and related risks and have received answers to my satisfaction.",
+    "I also acknowledge that I have read and truthfully answered all the questions in this questionnaire and understand that it is critical to disclose all information I know or believe to be true.",
+    "I acknowledge that I DO NOT currently have any communicable diseases. Section 4.3.1 of the Utah Body Art Rules prohibits tattooing if a client has communicable diseases including but not limited to: ringworm, impetigo, psoriasis, scabies, warts, open sores, open lesions, or other skin conditions that may present a risk to the artist, other clients, or the public.",
+    "NO ID, NO TATTOO! I am 18 years of age or older and my identification matches the information on this form.",
+    "I understand that it is not possible for the artist to determine whether or not I might have an allergic reaction to the tattoo ink.",
+    "I understand that if the color appears faded or pale after the tattoo has healed, it could be from an allergic reaction.",
+    "I understand that variations in color and design may exist between any tattoo as selected by me and as ultimately applied to my body.",
+    "I AM NOT allergic to ointments and antibiotic creams such as A&D Ointment, Bacitracin, Vaseline, Neosporin, or Triple Antibiotic Ointment.",
+    "I understand that there is a risk of fainting or nausea during or after the procedure, and I understand that if I feel faint or nauseated, I should notify my artist immediately. I understand that I should NOT drive myself home if feeling unwell.",
+    "I understand that it is my responsibility to approve the spelling, placement, size, and design of the tattoo. I also understand that there is no refund, exchange, or alteration of the tattoo once the procedure has started.",
+    "I understand that the tattoo ink may spread out over time, especially if I am pierced with needles on or near an area with thinner skin or high movement.",
+    "I understand that certain areas of the body, such as the hands, fingers, feet, ears, and lips, may not heal as well as other areas, and the tattoo may fade or blur more quickly.",
+    "I understand that if I am not satisfied with the tattoo, I should contact the artist or shop to discuss my concerns. I understand that I may be charged for any touch-ups or corrections.",
+    "I understand that while many precautions are taken to ensure safety, there is still a risk of infection, allergic reaction, or other complications. I understand that I should seek medical attention if I experience any symptoms of infection or other complications.",
+    "I understand that a tattoo is a permanent change to my body, and I understand that it can only be removed with a laser or surgical procedure. I understand that I am responsible for the cost of any removal procedures."
+  ];
+  var RL_TATTOO_KINDS = ["agree","agree","agree","yesno","agree","agree","agree","agree","yesno","agree","agree","agree","agree","agree","agree","agree"];
+  var RL_PIERCING_LABELS = [
+    "THIS FORM IS FOR THE CONSENT TO APPLICATION OF A PIERCING, AND RELEASE AND WAIVER OF ALL CLAIMS ASSOCIATED TO RECEIVING A PIERCING. BY CONTINUING TO COMPLETE AND SIGN THIS FORM I AGREE TO ALL THE TERMS AND CONDITIONS STATED BELOW.",
+    "In consideration of doing so, I do hereby release Salt Lake Tattooing & Piercing Inc., its agents, employees, and associates from any liability for injury, death, or damage to myself or my property, including but not limited to, any loss, cost, or expense, or for any liability from any cause whatsoever in connection with such piercing, and further waive all claims of any kind against Salt Lake Tattooing & Piercing Inc. or its employees.",
+    "I understand that I will be pierced using appropriate instruments and techniques in a safe and clean environment. I also understand that there are risks involved in being pierced, including but not limited to: infection, scarring, allergic reaction, and nerve damage. I understand that I should seek medical attention if I experience any symptoms of infection or other complications."
+  ];
+  var RL_DAILY = [
+    { label: "I agree to not consume alcohol or take blood thinners before my tattoo or piercing.", flag: "No", instruction: "Please tell your artist before your procedure starts — they may need to reschedule you." },
+    { label: "I agree to notify my artist if I have used blood thinners, alcohol, or any substances to include pain killers in the last 24 hours.", flag: "Yes", instruction: "Please tell your artist before your procedure starts — they may need to reschedule you." },
+    { label: "Are you pregnant, or do you think you could be pregnant?", flag: "Yes", instruction: "Please tell your artist before your procedure — they may need to reschedule you." },
+    { label: "Are you allergic to latex or any metal jewelry?", flag: "Yes", instruction: "Please tell your artist before your procedure so they can use alternatives for you." },
+    { label: "Have you eaten in the last 4 hours?", flag: "No", instruction: "Please eat something before your procedure — eating helps prevent fainting." },
+    { label: "Do you have a history of fainting or feeling faint during procedures?", flag: "Yes", instruction: "Please tell your artist before your procedure, eat and drink water beforehand, and tell your artist right away if you feel faint." },
+    { label: "Do you have any physical or mental conditions that may affect you during your procedure?", flag: "Yes", instruction: "Please tell your artist about it before your procedure starts." }
+  ];
+
+  var rl = {};
+  function rlEl(id){ return document.getElementById(id); }
+  function rlSteps(){
+    var s = [{ key: "start", label: "Service" }];
+    if (rl.prior === "no") { s.push({ key: "id", label: "Your ID" }); s.push({ key: "release", label: "Release" }); }
+    s.push({ key: "daily", label: "Daily questions" });
+    s.push({ key: "sign", label: "Your info & signature" });
+    return s;
   }
-  function startDraw(e){ drawing = true; last = padPos(e); e.preventDefault(); }
-  function moveDraw(e){
-    if (!drawing) return;
-    var p = padPos(e);
-    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
-    last = p; e.preventDefault();
+  function rlReleaseLabels(){ return rl.service === "piercing" ? RL_PIERCING_LABELS : RL_TATTOO_LABELS; }
+  function rlSetError(msg){
+    var e = rlEl("rlError");
+    if (msg) { e.textContent = msg; e.classList.add("show"); }
+    else { e.textContent = ""; e.classList.remove("show"); }
   }
-  function endDraw(){ drawing = false; }
-  pad.addEventListener("mousedown", startDraw);
-  pad.addEventListener("mousemove", moveDraw);
-  window.addEventListener("mouseup", endDraw);
-  pad.addEventListener("touchstart", startDraw, { passive: false });
-  pad.addEventListener("touchmove", moveDraw, { passive: false });
-  pad.addEventListener("touchend", endDraw);
-  document.getElementById("sigClear").addEventListener("click", function(){
-    ctx.clearRect(0, 0, pad.width, pad.height);
+  function rlChoice(container, value){
+    container.querySelectorAll("button").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-val") === value));
+    });
+  }
+  function rlBuildQuestions(){
+    /* Release items */
+    var wrap = rlEl("rlReleaseItems");
+    wrap.innerHTML = "";
+    var labels = rlReleaseLabels();
+    labels.forEach(function(text, i){
+      var kind = rl.service === "piercing" ? "agree" : RL_TATTOO_KINDS[i];
+      var div = document.createElement("div");
+      div.className = "rl-q";
+      var p = document.createElement("p");
+      p.className = "qtext";
+      p.innerHTML = "";
+      p.appendChild(document.createTextNode((i + 1) + ". " + text + " "));
+      var star = document.createElement("span");
+      star.className = "req"; star.setAttribute("aria-hidden", "true"); star.textContent = "*";
+      p.appendChild(star);
+      div.appendChild(p);
+      var ch = document.createElement("div");
+      ch.className = "rl-choices";
+      ch.setAttribute("role", "group");
+      ch.setAttribute("aria-label", "Release item " + (i + 1));
+      var opts = kind === "agree" ? [["Yes", "Yes — I agree"]] : [["Yes", "Yes"], ["No", "No"]];
+      opts.forEach(function(pair){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("data-val", pair[0]);
+        b.setAttribute("aria-pressed", String(rl.releaseAnswers[i] === pair[0]));
+        b.textContent = pair[1];
+        b.addEventListener("click", function(){
+          rl.releaseAnswers[i] = pair[0];
+          rlChoice(ch, pair[0]);
+        });
+        ch.appendChild(b);
+      });
+      div.appendChild(ch);
+      wrap.appendChild(div);
+      if (rl.service === "piercing" && i === 0) {
+        var bp = document.createElement("div");
+        bp.className = "rl-q";
+        bp.innerHTML = '<p class="qtext">To induce Salt Lake Tattooing &amp; Piercing Inc. to pierce my: <span class="req" aria-hidden="true">*</span></p>' +
+          '<input type="text" id="rlBodyPart" placeholder="e.g. Left earlobe" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit;background:#fff;color:var(--ink)">' +
+          '<p style="font-size:13.5px;color:var(--ink-2);margin-top:5px">Type the body part, and indicate L or R if necessary — for example, “Left earlobe” or “Nostril R”.</p>';
+        wrap.appendChild(bp);
+        var input = bp.querySelector("#rlBodyPart");
+        input.value = rl.bodyPart || "";
+        input.addEventListener("input", function(){ rl.bodyPart = input.value; });
+      }
+    });
+    rlEl("rlReleaseTitle").textContent = rl.service === "piercing" ? "Piercing release" : "Tattoo release";
+    /* Daily questions */
+    var dw = rlEl("rlDailyItems");
+    dw.innerHTML = "";
+    RL_DAILY.forEach(function(q, i){
+      var div = document.createElement("div");
+      div.className = "rl-q";
+      var p = document.createElement("p");
+      p.className = "qtext";
+      p.appendChild(document.createTextNode((i + 1) + ". " + q.label + " "));
+      var star = document.createElement("span");
+      star.className = "req"; star.setAttribute("aria-hidden", "true"); star.textContent = "*";
+      p.appendChild(star);
+      div.appendChild(p);
+      var ch = document.createElement("div");
+      ch.className = "rl-choices";
+      ch.setAttribute("role", "group");
+      ch.setAttribute("aria-label", "Daily question " + (i + 1));
+      ["Yes", "No"].forEach(function(v){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("data-val", v);
+        b.setAttribute("aria-pressed", String(rl.dailyAnswers[i] === v));
+        b.textContent = v;
+        b.addEventListener("click", function(){
+          rl.dailyAnswers[i] = v;
+          rlChoice(ch, v);
+          var flag = div.querySelector(".rl-flag");
+          if (q.flag === v) {
+            if (!flag) {
+              flag = document.createElement("p");
+              flag.className = "rl-flag";
+              flag.textContent = q.instruction;
+              div.appendChild(flag);
+            }
+          } else if (flag) { flag.remove(); }
+          rlRenderDailySummary();
+        });
+        ch.appendChild(b);
+      });
+      div.appendChild(ch);
+      if (rl.dailyAnswers[i] && rl.dailyAnswers[i] === q.flag) {
+        var flag0 = document.createElement("p");
+        flag0.className = "rl-flag";
+        flag0.textContent = q.instruction;
+        div.appendChild(flag0);
+      }
+      dw.appendChild(div);
+    });
+  }
+  function rlRenderDailySummary(){
+    var seen = [], list = rlEl("rlDailySummaryList");
+    RL_DAILY.forEach(function(q, i){
+      if (rl.dailyAnswers[i] === q.flag && seen.indexOf(q.instruction) === -1) seen.push(q.instruction);
+    });
+    list.innerHTML = "";
+    seen.forEach(function(t){
+      var li = document.createElement("li");
+      li.textContent = t;
+      list.appendChild(li);
+    });
+    rlEl("rlDailySummary").hidden = seen.length === 0;
+  }
+  function rlRender(){
+    var steps = rlSteps();
+    var isDone = rl.step === "done";
+    var idx = isDone ? steps.length : steps.findIndex(function(s){ return s.key === rl.step; });
+    if (!isDone && idx === -1) { idx = 0; rl.step = steps[0].key; }
+    var rail = rlEl("rlRail");
+    rail.innerHTML = "";
+    steps.forEach(function(s, i){
+      var li = document.createElement("li");
+      if (!isDone && s.key === rl.step) li.className = "cur";
+      else if (i < idx) li.className = "done";
+      var n = document.createElement("span");
+      n.className = "n";
+      n.textContent = i < idx ? "✓" : String(i + 1);
+      li.appendChild(n);
+      li.appendChild(document.createTextNode(s.label));
+      rail.appendChild(li);
+    });
+    ["start", "id", "release", "daily", "sign", "done"].forEach(function(k){
+      var el = rlEl("rlStep-" + k);
+      if (el) el.hidden = isDone ? k !== "done" : k !== rl.step;
+    });
+    rlEl("rlBack").style.visibility = idx > 0 && !isDone ? "visible" : "hidden";
+    var next = rlEl("rlNext");
+    next.style.visibility = isDone ? "hidden" : "visible";
+    next.textContent = rl.step === "sign" ? "Submit release form" : "Continue";
+    next.disabled = false;
+  }
+  function rlValidate(key){
+    if (key === "start") {
+      if (!rl.service) return "Choose whether you are getting a tattoo or a piercing.";
+      if (!rl.prior) return "Tell us whether you have received a tattoo or piercing from us before.";
+      if (!rlEl("rlArtist").value) return "Choose the artist you are seeing.";
+      return null;
+    }
+    if (key === "id") {
+      if (!rl.idAgreement) return "Please agree to the ID photocopy agreement to continue.";
+      if (!rl.idImage) return "Please add a photo of your photo ID to continue.";
+      return null;
+    }
+    if (key === "release") {
+      var missing = rl.releaseAnswers.findIndex(function(a){ return !a; });
+      if (missing >= 0) return "Please answer release item " + (missing + 1) + " — every item is required.";
+      if (rl.service === "piercing" && !(rl.bodyPart || "").trim()) return "Please name the body part to be pierced.";
+      return null;
+    }
+    if (key === "daily") {
+      var m2 = rl.dailyAnswers.findIndex(function(a){ return !a; });
+      if (m2 >= 0) return "Please answer daily question " + (m2 + 1) + " — all seven are required.";
+      return null;
+    }
+    if (key === "sign") {
+      if (!rlEl("rlDate").value) return "Please enter today's date.";
+      if (!rlEl("rlFirst").value.trim()) return "Please enter your first name.";
+      if (!rlEl("rlLast").value.trim()) return "Please enter your last name.";
+      var email = rlEl("rlEmail").value.trim();
+      if (!email) return "Please enter your email address — a copy of your signed release is emailed to you.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please enter a valid email address — a copy of your signed release is emailed to you.";
+      if (rl.sigMode === "drawn" && !rl.sigInk) return "Please draw your signature, or switch to typing it.";
+      if (rl.sigMode === "typed" && !rlEl("rlSigText").value.trim()) return "Please type your full name as your signature.";
+      if (!rlEl("rlConsent").checked) return "Please agree to the final consent to submit.";
+      return null;
+    }
+    return null;
+  }
+  function rlToSheetDate(iso){
+    var parts = iso.split("-").map(Number);
+    return parts[1] + "/" + parts[2] + "/" + parts[0];
+  }
+  function rlPayload(){
+    var isNew = rl.prior === "no";
+    var labels = rlReleaseLabels();
+    var sigData = null;
+    if (rl.sigMode === "drawn") {
+      var url = rlPad.toDataURL("image/png");
+      sigData = { data: url.split(",")[1] || "" };
+    }
+    return {
+      service: rl.service,
+      priorClient: rl.prior === "yes",
+      artist: rlEl("rlArtist").value,
+      idAgreement: isNew && rl.idAgreement ? "Yes" : "",
+      idImage: isNew && rl.idImage ? { data: rl.idImage.data, mime: rl.idImage.mime } : null,
+      releaseAnswers: isNew ? rl.releaseAnswers.map(function(a, i){ return { label: labels[i] || "", answer: a }; }) : [],
+      piercingBodyPart: rl.service === "piercing" ? (rl.bodyPart || "").trim() : "",
+      dailyAnswers: rl.dailyAnswers.map(function(a, i){ return { label: RL_DAILY[i].label, answer: a }; }),
+      serviceDate: rlToSheetDate(rlEl("rlDate").value),
+      firstName: rlEl("rlFirst").value.trim(),
+      lastName: rlEl("rlLast").value.trim(),
+      phone: rlEl("rlPhone").value.trim(),
+      email: rlEl("rlEmail").value.trim(),
+      consent: "I agree",
+      signature: sigData,
+      signatureTyped: rl.sigMode === "typed" ? rlEl("rlSigText").value.trim() : ""
+    };
+  }
+  function rlSubmit(){
+    var problem = rlValidate("sign");
+    if (problem) { rlSetError(problem); return; }
+    rlSetError(null);
+    var next = rlEl("rlNext");
+    next.disabled = true;
+    next.textContent = "Submitting…";
+    var payload = rlPayload();
+    fetch(RL_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    }).then(function(res){
+      return res.text().then(function(text){
+        var parsed = null;
+        try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
+        if (res.status === 200 && parsed && parsed.ok === true) {
+          rl.step = "done";
+          rlEl("rlDoneMsg").textContent = "Thanks, " + payload.firstName + ". Your release is on file — your artist can look it up by name to confirm.";
+          rlEl("rlDoneEmail").textContent = "A copy of your signed release has been emailed to you at " + payload.email + ", and a copy went to the shop as well. The signed PDF is also filed in the shop's “New Tattoo Release Forms” folder.";
+          rlSetError(null);
+          rlRender();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          var detail = (parsed && (parsed.error || parsed.message)) || text.slice(0, 200) || "No response from the shop's system.";
+          next.disabled = false;
+          next.textContent = "Submit release form";
+          rlSetError("Your release could not be sent (" + detail + "). Please try again — if it keeps failing, let the front desk know and they'll help you sign on paper.");
+        }
+      });
+    }).catch(function(){
+      next.disabled = false;
+      next.textContent = "Submit release form";
+      rlSetError("Your release could not be sent — the connection to the shop's system failed. Please check your connection and try again; if it keeps failing, let the front desk know.");
+    });
+  }
+  function rlReset(){
+    rl = {
+      step: "start", service: "", prior: "", idAgreement: false, idImage: null,
+      bodyPart: "", releaseAnswers: [], dailyAnswers: RL_DAILY.map(function(){ return ""; }),
+      sigMode: "drawn", sigInk: false
+    };
+    rlEl("rlArtist").value = "";
+    ["rlDate", "rlFirst", "rlLast", "rlPhone", "rlEmail", "rlSigText"].forEach(function(id){ rlEl(id).value = ""; });
+    var d = new Date();
+    var mm = String(d.getMonth() + 1).padStart(2, "0");
+    var dd = String(d.getDate()).padStart(2, "0");
+    rlEl("rlDate").value = d.getFullYear() + "-" + mm + "-" + dd;
+    rlEl("rlConsent").checked = false;
+    rlEl("rlIdFile").value = "";
+    rlEl("rlIdPreview").hidden = true;
+    rlEl("rlIdAgreeBtn").setAttribute("aria-pressed", "false");
+    document.querySelectorAll("[data-rl-service],[data-rl-prior]").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+    rlEl("rlPriorHint").style.display = "none";
+    rlSetSigMode("drawn");
+    rlClearSig();
+    rlBuildQuestions();
+    rlRenderDailySummary();
+    rlSetError(null);
+    rlRender();
+  }
+  /* Signature pad */
+  var rlPad = rlEl("rlSigPad");
+  var rlCtx = null;
+  try { rlCtx = rlPad.getContext ? rlPad.getContext("2d") : null; } catch (e) { rlCtx = null; }
+  if (rlCtx) { rlCtx.lineWidth = 3.2; rlCtx.lineCap = "round"; rlCtx.lineJoin = "round"; rlCtx.strokeStyle = "#221c15"; }
+  var rlDrawing = false, rlLast = null;
+  function rlPadPos(e){
+    var r = rlPad.getBoundingClientRect();
+    var cx = e.touches ? e.touches[0].clientX : e.clientX;
+    var cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: (cx - r.left) * (rlPad.width / (r.width || rlPad.width)), y: (cy - r.top) * (rlPad.height / (r.height || rlPad.height)) };
+  }
+  function rlStartDraw(e){
+    rlDrawing = true;
+    rlLast = rlPadPos(e);
+    if (!rl.sigInk) { rl.sigInk = true; rlEl("rlSigHint").style.display = "none"; }
+    e.preventDefault();
+  }
+  function rlMoveDraw(e){
+    if (!rlDrawing) return;
+    var p = rlPadPos(e);
+    if (rlCtx && rlLast) {
+      rlCtx.beginPath(); rlCtx.moveTo(rlLast.x, rlLast.y); rlCtx.lineTo(p.x, p.y); rlCtx.stroke();
+    }
+    rlLast = p;
+    e.preventDefault();
+  }
+  function rlEndDraw(){ rlDrawing = false; rlLast = null; }
+  rlPad.addEventListener("mousedown", rlStartDraw);
+  rlPad.addEventListener("mousemove", rlMoveDraw);
+  window.addEventListener("mouseup", rlEndDraw);
+  rlPad.addEventListener("touchstart", rlStartDraw, { passive: false });
+  rlPad.addEventListener("touchmove", rlMoveDraw, { passive: false });
+  rlPad.addEventListener("touchend", rlEndDraw);
+  function rlClearSig(){
+    if (rlCtx) rlCtx.clearRect(0, 0, rlPad.width, rlPad.height);
+    rl.sigInk = false;
+    rlEl("rlSigHint").style.display = "";
+  }
+  rlEl("rlSigClear").addEventListener("click", rlClearSig);
+  function rlSetSigMode(mode){
+    rl.sigMode = mode;
+    rlEl("rlSigDrawn").setAttribute("aria-pressed", String(mode === "drawn"));
+    rlEl("rlSigTyped").setAttribute("aria-pressed", String(mode === "typed"));
+    rlEl("rlSigDrawWrap").hidden = mode !== "drawn";
+    rlEl("rlSigTypeWrap").hidden = mode !== "typed";
+  }
+  rlEl("rlSigDrawn").addEventListener("click", function(){ rlSetSigMode("drawn"); });
+  rlEl("rlSigTyped").addEventListener("click", function(){ rlSetSigMode("typed"); });
+  /* Start-step wiring */
+  document.querySelectorAll("[data-rl-service]").forEach(function(b){
+    b.addEventListener("click", function(){
+      rl.service = b.getAttribute("data-rl-service");
+      rl.releaseAnswers = [];
+      document.querySelectorAll("[data-rl-service]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+      rlBuildQuestions();
+    });
   });
-  document.getElementById("rlSubmit").addEventListener("click", function(){
-    var pill = document.getElementById("releaseStatus");
-    pill.textContent = "Release signed ✓";
-    pill.classList.add("signed");
-    var s = document.getElementById("rlSummary");
-    s.textContent = "Signed. The release PDF and your ID land inside this appointment — your artist sees the green check on their calendar before you arrive.";
-    s.classList.add("show");
+  document.querySelectorAll("[data-rl-prior]").forEach(function(b){
+    b.addEventListener("click", function(){
+      rl.prior = b.getAttribute("data-rl-prior");
+      document.querySelectorAll("[data-rl-prior]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+      var hint = rlEl("rlPriorHint");
+      hint.style.display = "";
+      hint.textContent = rl.prior === "yes"
+        ? "Welcome back — your ID and release are already on file, so you'll skip straight to today's questions."
+        : "You'll add a photo of your ID and complete the full release — it only takes a couple of minutes.";
+      var steps = rlSteps();
+      if (steps.findIndex(function(s){ return s.key === rl.step; }) === -1) rl.step = "start";
+      rlRender();
+    });
   });
+  rlEl("rlIdAgreeBtn").addEventListener("click", function(){
+    rl.idAgreement = !rl.idAgreement;
+    this.setAttribute("aria-pressed", String(rl.idAgreement));
+  });
+  rlEl("rlIdFile").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    if (!file) { rl.idImage = null; rlEl("rlIdPreview").hidden = true; return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var url = String(reader.result || "");
+      rl.idImage = { data: url.split(",")[1] || "", mime: file.type || "image/jpeg" };
+      var img = rlEl("rlIdPreview");
+      img.src = url;
+      img.hidden = false;
+    };
+    reader.readAsDataURL(file);
+  });
+  rlEl("rlNext").addEventListener("click", function(){
+    if (rl.step === "sign") { rlSubmit(); return; }
+    var problem = rlValidate(rl.step);
+    if (problem) { rlSetError(problem); return; }
+    rlSetError(null);
+    var steps = rlSteps();
+    var idx = steps.findIndex(function(s){ return s.key === rl.step; });
+    if (steps[idx + 1]) { rl.step = steps[idx + 1].key; rlRender(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+  rlEl("rlBack").addEventListener("click", function(){
+    rlSetError(null);
+    var steps = rlSteps();
+    var idx = steps.findIndex(function(s){ return s.key === rl.step; });
+    if (steps[idx - 1]) { rl.step = steps[idx - 1].key; rlRender(); }
+  });
+  rlEl("rlAgain").addEventListener("click", function(){ rlReset(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  /* Init */
+  (function(){
+    var sel = rlEl("rlArtist");
+    RL_ARTISTS.forEach(function(a){
+      var o = document.createElement("option");
+      o.value = a; o.textContent = a;
+      sel.appendChild(o);
+    });
+    rlEl("rlIdAgreementText").appendChild(document.createTextNode(RL_ID_AGREEMENT + " "));
+    var star = document.createElement("span");
+    star.className = "req"; star.setAttribute("aria-hidden", "true"); star.textContent = "*";
+    rlEl("rlIdAgreementText").appendChild(star);
+    rlEl("rlConsentText").textContent = RL_FINAL_CONSENT;
+    rlReset();
+  })();
 
   /* ---------- Gift cards ---------- */
   var gcAmt = 100;
