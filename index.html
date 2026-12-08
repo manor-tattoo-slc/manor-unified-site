@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Manor Tattoo SLC — Salt Lake City Tattoo Studio</title>
+<link rel="icon" href="assets/manor-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --paper:#f6f1e5;
+    --paper-2:#efe7d5;
+    --card:#fffdf7;
+    --ink:#211c12;
+    --ink-2:#6b6250;
+    --line:#ddd1b8;
+    --dark:#16120a;
+    --dark-2:#221b0f;
+    --gold:#c9a24b;
+    --gold-deep:#a37e2a;
+    --gold-soft:#f0e3c2;
+    --burg:#6e2434;
+    --good:#1d7a4c;
+    --radius:14px;
+    --shadow:0 14px 34px rgba(30,22,8,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+  h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0}
+  p{margin:0}
+  a{color:var(--gold-deep)}
+  button{font:inherit;cursor:pointer}
+  img{max-width:100%}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+  /* ================= HEADER — badge left, title + contact centered right, slim ================= */
+  .site-header{background:var(--dark);color:#f2ead6;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+  .lockup{display:flex;align-items:center;gap:16px;max-width:1160px;margin:0 auto;padding:9px 20px 7px}
+  .lockup .badge{flex:0 0 auto;width:76px;height:76px;border-radius:50%;display:block}
+  .badge-link{flex:0 0 auto;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;line-height:0;min-height:0}
+  .badge-link:hover .badge{box-shadow:0 0 0 2px rgba(201,162,75,.55)}
+  .lockup-id{flex:1 1 auto;text-align:center;min-width:0}
+  .site-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(21px,3.4vw,29px);color:#f6efdc;line-height:1.1;letter-spacing:.01em}
+  .contact-line{margin-top:2px;font-size:13.5px;color:#cfc39f;display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:center}
+  .contact-line a{color:var(--gold);text-decoration:none;font-weight:600}
+  .contact-line a:hover{text-decoration:underline}
+  .contact-line a.addr{color:#cfc39f;font-weight:400}
+  .contact-line a.addr:hover{color:var(--gold)}
+  .contact-line .dot{opacity:.45}
+  .site-nav{border-top:1px solid rgba(201,162,75,.28)}
+  .site-nav button{border:0;background:transparent;color:#e9e0c6;font-weight:600;font-size:14.5px;padding:7px 12px;border-radius:999px;min-height:2.35rem}
+  .site-nav button:hover{background:rgba(255,255,255,.09)}
+  .site-nav button[aria-current="page"]{background:var(--gold);color:#221a05}
+  .nav-badge{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.18);color:#ffe1a1;border-radius:999px;padding:2px 6px;margin-left:5px;vertical-align:2px;white-space:nowrap}
+  .site-nav button[aria-current="page"] .nav-badge{background:rgba(34,26,5,.16);color:#5c4405}
+  /* Desktop bar: primary items + one "More" dropdown */
+  .nav-desktop{display:flex;flex-wrap:wrap;gap:2px;align-items:center;max-width:1160px;margin:0 auto;padding:5px 20px}
+  .more-wrap{position:relative}
+  .more-btn .caret{font-size:11px;margin-left:2px}
+  .more-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:230px;background:var(--dark-2);border:1px solid rgba(201,162,75,.4);border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:60}
+  .more-wrap.open .more-menu{display:grid}
+  @media (hover:hover){ .more-wrap:hover .more-menu{display:grid} }
+  .more-menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border-radius:8px;padding:9px 12px;width:100%}
+  .more-menu button .nav-badge{margin-left:0}
+  /* Mobile: shortcut row + outlined "More" button opening the full menu */
+  .nav-mobile{display:none}
+  .mobile-panel{display:none}
+  @media (max-width:920px){
+    .nav-desktop{display:none}
+    .nav-mobile{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;max-width:1160px;margin:0 auto;padding:4px 6px}
+    .nav-mobile button{font-size:13px;padding:6px 7px;min-height:2.3rem;white-space:nowrap;flex:0 1 auto;min-width:0}
+    .nav-mobile .more-link{border:1px solid rgba(201,162,75,.65);border-radius:999px;padding:5px 11px;flex:0 0 auto}
+    .mobile-panel.open{display:grid;gap:2px;max-width:1160px;margin:0 auto;padding:4px 14px 12px}
+    .mobile-panel button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-size:15.5px;padding:9px 12px;width:100%;border-radius:10px}
+    .mobile-panel button .nav-badge{margin-left:0}
+  }
+  @media (max-width:400px){
+    .nav-mobile{gap:1px;padding:4px 3px;flex-wrap:nowrap}
+    .nav-mobile button{font-size:11.5px;padding:5px 4px;letter-spacing:-.02em;flex:0 1 auto}
+    .nav-mobile .more-link{padding:4px 8px;flex:0 0 auto}
+  }
+
+  /* ================= Views ================= */
+  .view{display:none}
+  .view.active{display:block}
+  .page-head{padding:38px 0 6px}
+  .page-head h2{font-size:clamp(28px,4.4vw,40px)}
+  .page-head .sub{color:var(--ink-2);max-width:660px;margin-top:8px;font-size:17px}
+  .beta-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--gold-soft);color:#7a5b12;border:1px solid var(--gold);border-radius:999px;padding:3px 10px;vertical-align:middle;margin-left:10px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 22px;font-weight:700;font-size:15.5px;border:2px solid var(--gold);background:var(--gold);color:#221a05;min-height:2.85rem;text-decoration:none;cursor:pointer}
+  .btn:hover{background:#dcb45e}
+  .btn.dark{background:var(--dark);border-color:var(--dark);color:#f2ead6}
+  .btn.dark:hover{background:var(--dark-2)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn.ghost:hover{background:rgba(33,28,18,.06)}
+  .btn.light-ghost{background:rgba(10,8,4,.45);color:#fff;border-color:rgba(255,255,255,.75)}
+  .btn.light-ghost:hover{background:rgba(10,8,4,.65)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px}
+
+  /* ================= Home ================= */
+  .hero{position:relative;background:#0d0b06;color:#fff;overflow:hidden}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,4,.34) 0%,rgba(10,8,4,.08) 34%,rgba(10,8,4,.62) 78%,rgba(10,8,4,.86) 100%)}
+  .hero-inner{position:relative;padding:118px 0 54px;text-align:center}
+  .hero h1{font-size:clamp(38px,6.4vw,64px);font-weight:800;color:#fdf8ea;text-shadow:0 3px 22px rgba(0,0,0,.55);max-width:820px;margin:0 auto}
+  .hero .hero-sub{margin:14px auto 0;max-width:600px;font-size:18px;color:#efe6cd;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .hero .btn-row{justify-content:center;margin-top:26px}
+  .hero-meta{margin-top:30px;font-size:13.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#d9c88f}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding:52px 0}
+  @media (max-width:820px){ .split{grid-template-columns:1fr} }
+  .split img.photo{width:100%;height:420px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);display:block}
+  .split h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:12px}
+  .split p{color:#4c4636;margin-bottom:12px}
+  .band-dark{background:#12100b;color:#efe7d0}
+  .band-dark .split p{color:#c9bfa4}
+  .band-dark img.photo{box-shadow:0 14px 34px rgba(0,0,0,.5)}
+
+  .section{padding:50px 0 8px}
+  .section-head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+  .section-head h2{font-size:clamp(26px,3.6vw,36px)}
+  .section-head p{color:var(--ink-2);max-width:560px}
+  .band-dark .section-head p{color:#c9bfa4}
+
+  .artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){ .artist-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:520px){ .artist-grid{grid-template-columns:1fr} }
+  .artist-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);text-align:left;padding:0;width:100%;color:var(--ink);box-shadow:0 4px 14px rgba(30,22,8,.06)}
+  .artist-card:hover{border-color:var(--gold)}
+  .artist-card .cover{width:100%;aspect-ratio:4/3.4;object-fit:cover;display:block}
+  .artist-card .card-body{padding:14px 16px 16px}
+  .artist-card h3{font-size:21px}
+  .artist-card .tagline{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:var(--gold-deep);margin-top:2px}
+  .handle{color:var(--ink-2);font-size:13.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .chip{font-size:12px;font-weight:700;background:var(--gold-soft);color:#5c4405;border-radius:999px;padding:3px 10px}
+  .chip.flash{background:var(--burg);color:#fff}
+  .artist-card .go{display:block;margin-top:11px;font-weight:700;font-size:14.5px;color:var(--burg)}
+
+  .work-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:820px){ .work-strip{grid-template-columns:1fr 1fr} }
+  .work-strip figure{margin:0}
+  .work-strip img{width:100%;aspect-ratio:1/1.12;object-fit:cover;border-radius:12px;display:block}
+  .work-strip figcaption{font-size:13px;color:var(--ink-2);margin-top:6px}
+  .band-dark .work-strip figcaption{color:#c9bfa4}
+
+  .info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:8px 0 52px}
+  @media (max-width:820px){ .info-row{grid-template-columns:1fr} }
+  .info-row h3{font-size:20px;margin-bottom:6px;padding-top:12px;border-top:3px solid var(--gold)}
+  .info-row p{color:#4c4636;font-size:15px}
+  .band-dark .info-row p{color:#c9bfa4}
+
+  /* ================= Artist page ================= */
+  .back-link{display:inline-block;margin:22px 0 0;font-weight:700;text-decoration:none}
+  .artist-hero{display:grid;grid-template-columns:340px 1fr;gap:28px;padding:20px 0 8px;align-items:start}
+  @media (max-width:820px){ .artist-hero{grid-template-columns:1fr} }
+  .artist-hero .cover{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);display:block}
+  .artist-hero h2{font-size:clamp(30px,4.6vw,42px)}
+  .artist-hero .bio{color:#4c4636;margin-top:10px;max-width:600px}
+  .consult-note{margin-top:16px;border-radius:10px;padding:12px 15px;font-size:14.5px;background:#fdf0e2;color:#8a4d0d;font-weight:600;max-width:600px}
+  .consult-note.ok{background:var(--paper-2);color:#5c5540}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:14px}
+  @media (max-width:820px){ .gallery-grid{grid-template-columns:1fr 1fr} }
+  .gallery-grid figure{margin:0}
+  .gallery-grid img{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:12px;display:block}
+  .gallery-grid figcaption{font-size:13px;color:var(--ink-2);margin-top:6px}
+
+  .artist-id-row{display:flex;gap:16px;align-items:center}
+  .a-portrait{width:92px;height:92px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 6px 16px rgba(30,22,8,.18);background:var(--paper-2)}
+  @media (max-width:560px){ .a-portrait{width:76px;height:76px} }
+
+  /* ================= Articles ================= */
+  .article-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:50px}
+  @media (max-width:820px){ .article-grid{grid-template-columns:1fr} }
+  .article-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);text-align:left;padding:0;width:100%;color:var(--ink);box-shadow:0 4px 14px rgba(30,22,8,.06);display:block}
+  .article-card:hover{border-color:var(--gold)}
+  .article-card .cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .article-card .cover-badge{width:100%;aspect-ratio:16/9;background:var(--dark);display:flex;align-items:center;justify-content:center}
+  .article-card .cover-badge img{width:104px;height:104px;border-radius:50%}
+  .article-card .card-body{padding:16px 18px 18px;display:block}
+  .article-meta{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-deep)}
+  .article-card h3{font-size:22px;margin-top:6px}
+  .article-card .excerpt{color:#4c4636;font-size:15px;margin-top:7px;display:block}
+  .article-card .go{display:block;margin-top:11px;font-weight:700;font-size:14.5px;color:var(--burg)}
+  .article-cover{width:100%;max-height:440px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);display:block;margin-top:18px}
+  .article-body{max-width:720px;padding-bottom:8px}
+  .article-body p{color:#38331f;margin-top:14px;font-size:17px;line-height:1.65}
+  .article-body h3{font-size:24px;margin-top:30px}
+  .article-body ul{margin:12px 0 0;padding-left:22px;color:#38331f;font-size:16.5px;line-height:1.6}
+  .article-body li{margin-top:7px}
+  .article-body li strong{color:var(--ink)}
+
+  /* ================= Forms (light) ================= */
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:18px 0 50px;max-width:760px}
+  .field{margin-bottom:16px}
+  .field label,.field .flabel{display:block;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7a5b12;margin-bottom:6px}
+  .field input[type="text"],.field input[type="email"],.field input[type="tel"],.field input[type="number"],.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit;background:#fff;color:var(--ink)}
+  .field textarea{min-height:96px;resize:vertical}
+  .field .hint{font-size:13px;color:var(--ink-2);margin-top:5px;text-transform:none;letter-spacing:0;font-weight:400}
+  .radio-row{display:flex;flex-wrap:wrap;gap:10px 22px}
+  .radio-row label{display:inline-flex;gap:8px;align-items:center;font-size:15.5px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer}
+  .radio-row input{width:19px;height:19px;accent-color:var(--gold-deep)}
+  .prefill-note{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border-radius:10px;padding:12px 15px;font-size:14.5px;margin-bottom:18px}
+  .status-pill{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:#fdf0e2;color:#8a4d0d}
+  .status-pill.signed{background:#e2f3e8;color:var(--good)}
+  .sig-wrap{border:1.5px dashed var(--line);border-radius:10px;background:#fff}
+  #sigPad{width:100%;height:150px;display:block;touch-action:none;cursor:crosshair}
+  .upload-box{border:1.5px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--ink-2);font-size:14.5px;background:#fff}
+  .summary-line{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;display:none}
+  .summary-line.show{display:block}
+  .money-rows{display:grid;gap:9px;margin:6px 0 4px}
+  .money-rows .row{display:flex;justify-content:space-between;gap:14px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 14px;font-size:15px}
+  .money-rows .row span{color:var(--ink-2)}
+  .money-rows .row.total{font-weight:800;border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
+  .money-rows .row.total span{color:var(--ink)}
+
+  /* ================= Dark form (matches the live request form) ================= */
+  .dark-band{background:#14100a;padding:36px 0 56px}
+  .dark-form{max-width:720px;margin:0 auto;color:#e9e1cb}
+  .dark-form h2{color:var(--gold);font-size:clamp(25px,4vw,32px);border-bottom:1px solid rgba(201,162,75,.4);padding-bottom:12px}
+  .dark-form .intro{margin:14px 0 22px;color:#cfc4a4;font-size:16.5px}
+  .dark-form .field label,.dark-form .field .flabel{color:var(--gold);font-size:13.5px}
+  .dark-form .field input[type="text"],.dark-form .field input[type="email"],.dark-form .field input[type="tel"],.dark-form .field select,.dark-form .field textarea{background:#241d10;border:1px solid #4a3d1e;color:#f2ead6;border-radius:10px}
+  .dark-form .field textarea::placeholder,.dark-form .field input::placeholder{color:#8d8163}
+  .dark-form .radio-row label{color:#f2ead6}
+  .dark-form .radio-row input{accent-color:var(--gold)}
+  .dark-form .field .hint{color:#a99c76}
+  .dark-form .upload-box{background:#241d10;border-color:#4a3d1e;color:#cfc4a4}
+  .dark-form .btn{width:100%;margin-top:6px}
+
+  /* ================= Booking ================= */
+  .book-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;margin:18px 0 50px}
+  @media (max-width:860px){ .book-grid{grid-template-columns:1fr} }
+  .book-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 4px 14px rgba(30,22,8,.06)}
+  .book-panel h3{font-size:19px;margin-bottom:12px}
+  .pick-row{display:flex;flex-wrap:wrap;gap:7px}
+  .pick-row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:var(--ink);min-height:2.5rem}
+  .pick-row button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#f2ead6}
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .cal-head strong{font-family:"Playfair Display",serif;font-size:18px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal .dow{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:center;padding:4px 0}
+  .cal button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 0;font-weight:600;font-size:14.5px;color:var(--ink);min-height:2.6rem}
+  .cal button:disabled{opacity:.32;cursor:default}
+  .cal button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#221a05}
+  .cal .blank{border:0;background:transparent}
+  .book-summary{background:var(--dark);color:#efe7d0;border-radius:var(--radius);padding:20px}
+  .book-summary h3{color:#fff;font-size:19px;margin-bottom:12px}
+  .book-summary dl{margin:0;display:grid;gap:10px;font-size:15px}
+  .book-summary dt{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#a99c76}
+  .book-summary dd{margin:1px 0 0;font-weight:600}
+
+  /* ================= Gift cards ================= */
+  .gc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin:18px 0 50px}
+  @media (max-width:860px){ .gc-grid{grid-template-columns:1fr} }
+  .gc-card{background:var(--dark);color:#f2ead6;border-radius:18px;padding:22px;border:1px solid var(--gold);box-shadow:var(--shadow)}
+  .gc-card .gc-top{display:flex;gap:14px;align-items:center}
+  .gc-card .gc-top img{width:64px;height:64px;border-radius:50%}
+  .gc-card .gc-top .t{font-family:"Playfair Display",serif;font-size:19px;line-height:1.2}
+  .gc-card .gc-top .t span{display:block;font-family:"Source Sans 3",sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .gc-amt-big{font-family:"Playfair Display",serif;font-size:46px;color:#fff;margin-top:16px}
+  .gc-to{font-weight:700;font-size:17px}
+  .gc-msg{font-style:italic;color:#cfc4a4;margin-top:3px}
+  .gc-code{margin-top:16px;border-top:1px dashed rgba(201,162,75,.45);padding-top:12px;font-size:12.5px;color:#a99c76;letter-spacing:.05em}
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+  .seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-weight:700;font-size:15px;color:var(--ink-2);min-height:2.5rem}
+  .seg button[aria-pressed="true"]{background:var(--dark);color:#f2ead6}
+
+  /* ================= Plug-in note (Beta stand-ins) ================= */
+  .plug-note{font-size:13.5px;color:var(--ink-2);background:var(--paper-2);border:1px dashed var(--line);border-radius:10px;padding:9px 14px;margin-top:14px;max-width:660px}
+  .plug-note strong{color:#7a5b12}
+
+  /* ================= Lightbox ================= */
+  .gallery-grid figure button.lb-open,.work-strip figure button.lb-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px}
+  .gallery-grid figure button.lb-open img,.work-strip figure button.lb-open img{transition:transform .18s ease}
+  .gallery-grid figure button.lb-open:hover img,.work-strip figure button.lb-open:hover img{transform:scale(1.02)}
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(10,8,4,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(94vw,900px);max-height:76vh;object-fit:contain;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .lb-caption{color:#efe6cd;font-size:15.5px;margin-top:14px;text-align:center;max-width:640px}
+  .lb-count{color:#a99c76;font-size:13px;margin-top:4px}
+  .lb-btn{position:absolute;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;min-width:2.9rem;min-height:2.9rem;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+  .lb-btn:hover{background:rgba(255,255,255,.2)}
+  .lb-close{top:calc(14px + env(safe-area-inset-top, 0px));right:16px}
+  .lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:12px;top:50%;transform:translateY(-50%)}
+  @media (max-width:560px){ .lb-prev{left:6px} .lb-next{right:6px} }
+
+  /* ================= Merch ================= */
+  .merch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:50px}
+  @media (max-width:820px){ .merch-grid{grid-template-columns:1fr} }
+  .merch-item{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:22px;box-shadow:0 4px 14px rgba(30,22,8,.06)}
+  .merch-item h3{font-size:20px;margin-bottom:6px}
+  .merch-item p{color:var(--ink-2);font-size:15px}
+
+  /* ================= Footer ================= */
+  .site-footer{background:var(--dark);color:#cfc4a4;margin-top:0}
+  .site-footer .wrap{display:grid;grid-template-columns:auto 1fr 1fr;gap:26px;padding-top:34px;padding-bottom:30px;align-items:start}
+  @media (max-width:760px){ .site-footer .wrap{grid-template-columns:1fr} }
+  .site-footer img{width:84px;height:84px;border-radius:50%}
+  .site-footer h3{color:#f6efdc;font-size:19px;margin-bottom:8px}
+  .site-footer p,.site-footer a{font-size:14.5px}
+  .site-footer a{color:var(--gold);text-decoration:none}
+  .site-footer a:hover{text-decoration:underline}
+  .site-footer nav{display:grid;gap:6px}
+  .site-footer nav button{background:none;border:0;color:#cfc4a4;font-size:14.5px;text-align:left;padding:2px 0;min-height:0;cursor:pointer}
+  .site-footer nav button:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(201,162,75,.25);padding:13px 0 calc(13px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));font-size:13px;color:#8d8163}
+  .foot-bottom .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;padding-top:0;padding-bottom:0}
+
+  @media (max-width:560px){
+    .lockup{gap:11px;padding:8px 14px 6px}
+    .lockup .badge{width:56px;height:56px}
+    .site-title{font-size:20px}
+    .contact-line{font-size:12px}
+    .hero-inner{padding:84px 0 44px}
+    .split img.photo{height:300px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="lockup">
+    <button type="button" class="badge-link" data-nav="home" aria-label="The Manor Tattoo SLC — back to the home page"><img class="badge" src="assets/manor-logo.png" alt="" width="76" height="76"></button>
+    <div class="lockup-id">
+      <div class="site-title">The Manor Tattoo SLC</div>
+      <div class="contact-line">
+        <a class="addr" href="https://www.google.com/maps/search/?api=1&query=145+South+400+East%2C+Salt+Lake+City%2C+UT+84111" target="_blank" rel="noopener">145 South 400 East, Salt Lake City, UT 84111</a><span class="dot">·</span>
+        <a href="tel:+13856454072">(385) 645-4072</a><span class="dot">·</span>
+        <a href="https://themanortattoo.com">themanortattoo.com</a>
+      </div>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-desktop">
+      <button type="button" data-nav="home" aria-current="page">Home</button>
+      <button type="button" data-nav="artists">Artists</button>
+      <button type="button" data-nav="articles">Articles</button>
+      <button type="button" data-nav="request">Get an Estimate</button>
+      <button type="button" data-nav="booking">Booking <span class="nav-badge">Beta</span></button>
+      <button type="button" data-nav="giftcards">Gift Cards <span class="nav-badge">Beta</span></button>
+      <span class="more-wrap" id="moreWrap">
+        <button type="button" class="more-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false">More <span class="caret" aria-hidden="true">▾</span></button>
+        <span class="more-menu" role="menu">
+          <button type="button" data-nav="merch" role="menuitem">Merch <span class="nav-badge">Beta</span></button>
+          <button type="button" data-nav="release" role="menuitem">Release Form <span class="nav-badge">Beta</span></button>
+          <button type="button" data-nav="payment" role="menuitem">Payment <span class="nav-badge">Beta</span></button>
+          <button type="button" data-nav="touchup" role="menuitem">Touch-Ups</button>
+        </span>
+      </span>
+    </div>
+    <div class="nav-mobile">
+      <button type="button" data-nav="home" aria-current="page">Home</button>
+      <button type="button" data-nav="artists">Artists</button>
+      <button type="button" data-nav="request">Get an Estimate</button>
+      <button type="button" data-nav="booking">Booking</button>
+      <button type="button" class="more-link" id="navBurger" aria-haspopup="true" aria-expanded="false" aria-controls="mobilePanel" aria-label="More — open the full menu">More</button>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <button type="button" data-nav="home">Home</button>
+      <button type="button" data-nav="artists">Artists</button>
+      <button type="button" data-nav="request">Get an Estimate</button>
+      <button type="button" data-nav="booking">Booking <span class="nav-badge">Beta</span></button>
+      <button type="button" data-nav="giftcards">Gift Cards <span class="nav-badge">Beta</span></button>
+      <button type="button" data-nav="merch">Merch <span class="nav-badge">Beta</span></button>
+      <button type="button" data-nav="articles">Articles</button>
+      <button type="button" data-nav="release">Release Form <span class="nav-badge">Beta</span></button>
+      <button type="button" data-nav="payment">Payment <span class="nav-badge">Beta</span></button>
+      <button type="button" data-nav="touchup">Touch-Ups</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="view active" id="view-home" aria-label="Home">
+    <div class="hero">
+      <img class="hero-img" src="assets/manor-building.webp" alt="The Manor at dusk — the brick 1901 house on South 400 East with roses in bloom and the gold Manor Tattoo sign" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-inner wrap">
+        <h1>The Manor Tattoo Welcomes You</h1>
+        <p class="hero-sub">An elegant, inclusive tattoo studio in a historic 1901 estate at the base of the Avenues in Salt Lake City — owned by a collective of artists, not a single owner.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" data-nav="artists">Browse Artists</button>
+          <button type="button" class="btn light-ghost" data-nav="request">Get an Estimate</button>
+          <button type="button" class="btn light-ghost" data-nav="booking">Book Online</button>
+          <button type="button" class="btn light-ghost" data-nav="giftcards">Gift Cards</button>
+        </div>
+        <p class="hero-meta">Walk-ins welcome · Open daily 9 AM – 10 PM</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="split">
+        <img class="photo" src="assets/interior.jpg" alt="Inside The Manor — original woodwork, hardwood floors, and pocket doors between the studio rooms">
+        <div>
+          <h2>The Story of The Manor</h2>
+          <p>Welcome to The Manor, an elegant and inclusive tattoo studio located in a historic estate at the base of the Avenues in Salt Lake City, Utah. Our commitment to providing the highest tattoo services ensures that your visit is both enjoyable and memorable.</p>
+          <p>The Manor Tattoo is owned by a collective group of artists, rather than a single owner, which ensures quality and accountability with every amazing tattoo experience. With impeccable accommodations and an attentive staff, we blend comfort, style, and convenience to create a luxurious experience just for you.</p>
+          <p>Explore our offerings and book your appointment today for a safe and welcoming tattoo experience in Utah.</p>
+          <div class="btn-row" style="margin-top:16px">
+            <button type="button" class="btn dark" data-nav="booking">Book Now</button>
+            <button type="button" class="btn ghost" data-nav="request">Get an Estimate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="section">
+        <div class="section-head">
+          <h2>Meet the Artists</h2>
+          <p>Resident and guest artists from around the globe, under one roof. Pick your artist, see their work, and start with an estimate.</p>
+        </div>
+        <div class="artist-grid" id="homeArtistGrid"></div>
+      </div>
+    </div>
+
+    <div class="band-dark">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2>Our Space — a Classic Beauty</h2>
+            <p>Welcome to The Manor, a historic tattoo shop built in 1901. We've meticulously restored this enchanting space to former grandeur, and it's not just the artistry that captivates visitors.</p>
+            <p>Many have reported paranormal encounters, making us one of the most haunted tattoo shops in the world. Come visit, and you just might fall in love with the magic of our manor.</p>
+            <div class="btn-row" style="margin-top:16px">
+              <button type="button" class="btn" data-nav="artists">See Who's Tattooing</button>
+            </div>
+          </div>
+          <img class="photo" src="assets/our-space.jpg" alt="The Manor inside and out — the brick house, the staircase, fireplaces, and studio rooms">
+        </div>
+
+        <div class="section" style="padding-top:6px">
+          <div class="section-head">
+            <h2>Recent Work</h2>
+            <p>Fresh from the chairs at The Manor — tap any piece to see it up close.</p>
+          </div>
+          <div class="work-strip">
+            <figure><img src="assets/work/luz-1.jpg" alt="Color floral tattoo with orchid, daffodil and lily by Luz" loading="lazy"><figcaption>Color floral — Luz</figcaption></figure>
+            <figure><img src="assets/work/tyco-2.jpg" alt="Thresher shark with black tribal sweeps on a forearm by Tyco" loading="lazy"><figcaption>Thresher shark — Tyco</figcaption></figure>
+            <figure><img src="assets/work/fabio-1.jpg" alt="Black and grey realism tiger tattoo by Fabio" loading="lazy"><figcaption>Tiger, black &amp; grey realism — Fabio</figcaption></figure>
+            <figure><img src="assets/work/hans-1.jpg" alt="Watercolor koi tattoo by Hans" loading="lazy"><figcaption>Watercolor koi — Hans</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div>
+            <h3>Walk-In Tattoos</h3>
+            <p>Open daily 9 AM–10 PM at 145 South 400 East. Flash is available from select artists, priced per piece — check an artist's page to see what's up right now.</p>
+          </div>
+          <div>
+            <h3>Fine Line Tattoos</h3>
+            <p>Delicate, detailed fine-line work is a house specialty — floral, ornamental, and script pieces by Luz, Melissa, Rafael, and more.</p>
+          </div>
+          <div>
+            <h3>Online Consultation Booking</h3>
+            <p>Skip the calls and emails — book a consultation with your favorite artist online and pick a time that works for you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ARTISTS INDEX ================= -->
+  <section class="view" id="view-artists" aria-label="Artists">
+    <div class="wrap">
+      <div class="page-head">
+        <h2>Artists</h2>
+        <p class="sub">World-class resident and guest artists, each with their own style. Tap an artist to see their gallery and start an estimate with them.</p>
+      </div>
+      <div class="artist-grid" id="artistGrid" style="padding-bottom:50px"></div>
+    </div>
+  </section>
+
+  <!-- ================= ARTIST PAGE ================= -->
+  <section class="view" id="view-artist" aria-label="Artist gallery">
+    <div class="wrap">
+      <button type="button" class="back-link" data-nav="artists" style="background:none;border:0;color:var(--gold-deep);font-size:15.5px;padding:6px 0">← All artists</button>
+      <div class="artist-hero">
+        <img class="cover" id="aCover" src="" alt="">
+        <div>
+          <div class="artist-id-row">
+            <img class="a-portrait" id="aPortrait" src="" alt="" width="92" height="92">
+            <div>
+              <h2 id="aName"></h2>
+              <div class="chips" id="aChips"></div>
+            </div>
+          </div>
+          <p class="bio" id="aBio"></p>
+          <div id="aConsult"></div>
+          <div class="btn-row" style="margin-top:18px">
+            <button type="button" class="btn dark" id="aEstimateBtn">Request an estimate</button>
+            <button type="button" class="btn ghost" id="aConsultBtn">Book a consultation</button>
+          </div>
+        </div>
+      </div>
+      <div class="section" style="padding-top:26px">
+        <div class="section-head"><h2 id="aGalleryTitle">Gallery</h2></div>
+        <div class="gallery-grid" id="aGallery"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REQUEST / ESTIMATE (styled on the live form) ================= -->
+  <section class="view" id="view-request" aria-label="Get an estimate">
+    <div class="dark-band">
+      <div class="wrap">
+        <form class="dark-form" id="requestForm">
+          <h2>Your next tattoo starts here!</h2>
+          <p class="intro">Just enter the details of your tattoo idea below — the more you tell us, the better the estimates you get back.</p>
+
+          <div class="field">
+            <span class="flabel" id="lbl-age">Are you 18 or older? *</span>
+            <div class="radio-row" role="radiogroup" aria-labelledby="lbl-age">
+              <label><input type="radio" name="age" value="yes"> Yes</label>
+              <label><input type="radio" name="age" value="no"> No</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rqType">Project type *</label>
+            <select id="rqType">
+              <option value="">Choose one…</option>
+              <option>New tattoo</option>
+              <option>Cover-up</option>
+              <option>Rework / touch-up of existing work</option>
+              <option>Continuation of a piece in progress</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="rqDesc">Tattoo description *</label>
+            <textarea id="rqDesc" placeholder="Tell us about the piece you're imagining…"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="rqDesign">Do you have a design ready? *</label>
+            <select id="rqDesign">
+              <option value="">Choose one…</option>
+              <option>Yes — I have the design</option>
+              <option>I have reference photos</option>
+              <option>No — I need design help</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="flabel">Reference images</span>
+            <div class="upload-box">Choose files — photos of the design, the placement, or work you like<br><span style="font-size:13px">Large photos are shrunk automatically before sending.</span></div>
+          </div>
+
+          <div class="field">
+            <label for="rqPlacement">Placement &amp; size</label>
+            <input type="text" id="rqPlacement" placeholder="e.g. Left forearm, about 5 inches">
+          </div>
+
+          <div class="field">
+            <label for="rqArtist">Preferred artist</label>
+            <select id="rqArtist"><option value="">No preference — match me</option></select>
+          </div>
+
+          <div class="field">
+            <label for="rqName">Your name *</label>
+            <input type="text" id="rqName" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="rqPhone">Phone *</label>
+            <input type="tel" id="rqPhone" autocomplete="tel">
+            <p class="hint">Artists send their bids and booking links by text.</p>
+          </div>
+          <div class="field">
+            <label for="rqEmail">Email</label>
+            <input type="email" id="rqEmail" autocomplete="email">
+          </div>
+
+          <a class="btn" href="https://manor-request-system.onrender.com/estimate" target="_blank" rel="noopener">Send request</a>
+          <p class="hint" style="text-align:center;margin-top:10px">Submitting opens the shop's live request form with these same fields.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOUCH-UP ================= -->
+  <section class="view" id="view-touchup" aria-label="Touch-up request">
+    <div class="wrap">
+      <div class="page-head">
+        <h2>Request a Touch-Up</h2>
+        <p class="sub">Healed piece need a little love? Send us a photo of how it looks today and we'll get you back in with your artist.</p>
+      </div>
+      <form class="form-card" id="touchupForm">
+        <div class="field">
+          <label for="tuName">Your name</label>
+          <input type="text" id="tuName" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="tuArtist">Who did the original tattoo?</label>
+          <select id="tuArtist"><option value="">Choose your artist…</option></select>
+        </div>
+        <div class="field">
+          <label for="tuWhen">When was the original tattoo done?</label>
+          <input type="text" id="tuWhen" placeholder="e.g. About 3 months ago">
+          <p class="hint">We recommend letting your tattoo heal for at least a month before requesting a touch-up.</p>
+        </div>
+        <div class="field">
+          <span class="flabel">Photo of the piece today</span>
+          <div class="upload-box">Choose a photo — good light, straight-on, no filter</div>
+        </div>
+        <div class="field">
+          <label for="tuNotes">Anything we should know?</label>
+          <textarea id="tuNotes" placeholder="Where it faded, what you'd like adjusted…"></textarea>
+        </div>
+        <button type="button" class="btn dark" id="tuSubmit">Send touch-up request</button>
+        <p class="summary-line" id="tuSummary" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= BOOKING ================= -->
+  <section class="view" id="view-booking" aria-label="Booking">
+    <div class="wrap">
+      <div class="page-head">
+        <h2>Book Your Session<span class="beta-tag">Beta</span></h2>
+        <p class="sub">Pick your artist, a day, and a time. Your deposit holds the spot — and everything from your estimate carries over, so there's nothing to re-type.</p>
+        <p class="plug-note"><strong>Beta preview:</strong> this page holds the slot in the menu — the finished booking system plugs in right here when it's ready.</p>
+      </div>
+      <div class="book-grid">
+        <div style="display:grid;gap:16px">
+          <div class="book-panel">
+            <h3>1 · Choose your artist</h3>
+            <div class="pick-row" id="bkArtists"></div>
+          </div>
+          <div class="book-panel">
+            <h3>2 · Choose a day</h3>
+            <div class="cal-head"><strong>December 2026</strong><span style="font-size:13px;color:var(--ink-2)">Open daily 9 AM–10 PM</span></div>
+            <div class="cal" id="bkCal" role="group" aria-label="December 2026 calendar"></div>
+          </div>
+          <div class="book-panel">
+            <h3>3 · Choose a time</h3>
+            <div class="pick-row" id="bkTimes"></div>
+          </div>
+        </div>
+        <aside class="book-summary" aria-live="polite">
+          <h3>Your appointment</h3>
+          <dl>
+            <div><dt>Artist</dt><dd id="bkSumArtist">—</dd></div>
+            <div><dt>Date</dt><dd id="bkSumDate">Pick a day</dd></div>
+            <div><dt>Time</dt><dd id="bkSumTime">Pick a time</dd></div>
+            <div><dt>Deposit to hold</dt><dd>$100 · paid by card when you confirm</dd></div>
+          </dl>
+          <p style="font-size:13.5px;color:#a99c76;margin-top:14px">Your release form lives inside this appointment — you'll get a text link to sign it before your session.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RELEASE FORM ================= -->
+  <section class="view" id="view-release" aria-label="Release form">
+    <div class="wrap">
+      <div class="page-head">
+        <h2>Your Release Form<span class="beta-tag">Beta</span></h2>
+        <p class="sub">This arrives by text link before your appointment, already filled in from your booking. Confirm it, answer three quick questions, sign — done.</p>
+        <p class="plug-note"><strong>Beta preview:</strong> this page holds the slot in the menu — the finished release form plugs in right here when it's ready.</p>
+      </div>
+      <form class="form-card" id="releaseForm">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <strong class="serif" style="font-size:19px">Appointment · Sat, Dec 12 · 11:00 AM · Tyco</strong>
+          <span class="status-pill" id="releaseStatus">Release not signed</span>
+        </div>
+        <div class="prefill-note"><span aria-hidden="true">✓</span><span><strong>Already filled in from your record</strong> — name, contact info, artist, and the design from your estimate. Just check it's right.</span></div>
+        <div class="field">
+          <label for="rlName">Full name</label>
+          <input type="text" id="rlName" value="Sample Client">
+        </div>
+        <div class="field">
+          <label for="rlContact">Phone · Email</label>
+          <input type="text" id="rlContact" value="(801) 555-0142 · client@example.com">
+        </div>
+        <div class="field">
+          <label for="rlDesign">Design · Placement</label>
+          <input type="text" id="rlDesign" value="Thresher shark with tribal sweeps · Left forearm">
+        </div>
+        <div class="field">
+          <span class="flabel" id="lbl-q1">Are you feeling well today?</span>
+          <div class="radio-row" role="radiogroup" aria-labelledby="lbl-q1">
+            <label><input type="radio" name="q1" checked> Yes</label>
+            <label><input type="radio" name="q1"> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="flabel" id="lbl-q2">Have you eaten in the last few hours?</span>
+          <div class="radio-row" role="radiogroup" aria-labelledby="lbl-q2">
+            <label><input type="radio" name="q2" checked> Yes</label>
+            <label><input type="radio" name="q2"> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="flabel" id="lbl-q3">Any new medications, allergies, or health changes since your last visit?</span>
+          <div class="radio-row" role="radiogroup" aria-labelledby="lbl-q3">
+            <label><input type="radio" name="q3"> Yes</label>
+            <label><input type="radio" name="q3" checked> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="flabel">Photo ID</span>
+          <div class="upload-box">Upload a photo of your ID — no account or sign-in needed</div>
+        </div>
+        <div class="field">
+          <span class="flabel">Sign here</span>
+          <div class="sig-wrap"><canvas id="sigPad" width="680" height="150" aria-label="Signature drawing area"></canvas></div>
+          <p class="hint"><button type="button" id="sigClear" style="background:none;border:0;color:var(--gold-deep);font-weight:700;padding:4px 0;min-height:0">Clear signature</button></p>
+        </div>
+        <button type="button" class="btn dark" id="rlSubmit">Sign &amp; submit release</button>
+        <p class="summary-line" id="rlSummary" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= PAYMENT ================= -->
+  <section class="view" id="view-payment" aria-label="Payment form">
+    <div class="wrap">
+      <div class="page-head">
+        <h2>Payment Form<span class="beta-tag">Beta</span></h2>
+        <p class="sub">The artist opens this from the appointment at the end of the session — client, project, and deposit are already on it.</p>
+      </div>
+      <form class="form-card" id="paymentForm">
+        <div class="money-rows">
+          <div class="row"><span>Client</span><strong>Sample Client</strong></div>
+          <div class="row"><span>Artist · Project</span><strong>Tyco · Thresher shark, forearm</strong></div>
+          <div class="row"><span>Quoted price</span><strong>$450</strong></div>
+          <div class="row"><span>Deposit on file</span><strong>− $100 (paid Dec 8, card)</strong></div>
+          <div class="row"><span>Gift card</span><strong>None applied</strong></div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label for="payFinal">Final session total ($)</label>
+          <input type="number" id="payFinal" value="450" min="0" step="1">
+        </div>
+        <div class="field">
+          <label for="payTip">Tip ($)</label>
+          <input type="number" id="payTip" value="60" min="0" step="1">
+        </div>
+        <div class="field">
+          <label for="payMethod">Payment method</label>
+          <select id="payMethod">
+            <option>Card (Clover)</option>
+            <option>Cash</option>
+            <option>Venmo</option>
+            <option>Gift card + card</option>
+          </select>
+        </div>
+        <div class="money-rows">
+          <div class="row total"><span>Balance due today</span><strong id="payBalance">$410</strong></div>
+        </div>
+        <p class="hint" style="font-size:13px;color:var(--ink-2)">Balance = final total − deposit on file + tip. Submitting feeds payroll and checks the deposit and gift card against the ledger automatically.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= GIFT CARDS ================= -->
+  <section class="view" id="view-giftcards" aria-label="Gift cards">
+    <div class="wrap">
+      <div class="page-head">
+        <h2>Gift Cards<span class="beta-tag">Beta</span></h2>
+        <p class="sub">Made by the shop, for the shop. Pick an amount, write who it's for and a special message, and the card is generated the moment you pay — Manor branding and all.</p>
+      </div>
+      <div class="gc-grid">
+        <form class="form-card" style="margin:0">
+          <div class="field">
+            <label for="gcTo">Who is it for?</label>
+            <input type="text" id="gcTo" value="Maya" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="gcFrom">From</label>
+            <input type="text" id="gcFrom" value="Jake" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="gcMsg">Special message</label>
+            <textarea id="gcMsg" maxlength="120" style="min-height:64px">Happy birthday — can't wait to see it healed!</textarea>
+          </div>
+          <div class="field">
+            <span class="flabel">Amount</span>
+            <div class="seg" role="group" aria-label="Amount">
+              <button type="button" class="gc-amt" data-amt="25" aria-pressed="false">$25</button>
+              <button type="button" class="gc-amt" data-amt="50" aria-pressed="false">$50</button>
+              <button type="button" class="gc-amt" data-amt="75" aria-pressed="false">$75</button>
+              <button type="button" class="gc-amt" data-amt="100" aria-pressed="true">$100</button>
+              <button type="button" class="gc-amt" data-amt="150" aria-pressed="false">$150</button>
+              <button type="button" class="gc-amt" data-amt="200" aria-pressed="false">$200</button>
+              <button type="button" class="gc-amt" data-amt="250" aria-pressed="false">$250</button>
+              <button type="button" class="gc-amt" data-amt="300" aria-pressed="false">$300</button>
+              <button type="button" class="gc-amt" data-amt="500" aria-pressed="false">$500</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="gcCustom">Or write in your own amount ($)</label>
+            <input type="number" id="gcCustom" min="5" max="1000" step="1" placeholder="e.g. 125" inputmode="numeric">
+            <p class="hint">Any amount from $5 to $1,000 — typing here updates the card and the total below.</p>
+          </div>
+          <button type="button" class="btn dark" id="gcBuy" style="width:100%">Buy gift card — <span id="gcBuyAmt">$100</span></button>
+          <p class="summary-line" id="gcSummary" role="status"></p>
+        </form>
+        <div>
+          <div class="gc-card" aria-live="polite">
+            <div class="gc-top">
+              <img src="assets/manor-logo.png" alt="The Manor Tattoo SLC badge">
+              <div class="t">The Manor Tattoo SLC<span>Gift Card</span></div>
+            </div>
+            <div class="gc-amt-big" id="gcAmtOut">$100</div>
+            <p class="gc-to" id="gcToOut">For Maya</p>
+            <p class="gc-msg" id="gcMsgOut">“Happy birthday — can't wait to see it healed!”</p>
+            <p style="font-size:13.5px;color:#cfc4a4;margin-top:6px" id="gcFromOut">From Jake</p>
+            <p class="gc-code">CODE MANOR-XXXX-XXXX · generated at purchase · balance tracked by the shop · redeemable in-shop</p>
+          </div>
+          <p style="font-size:14px;color:var(--ink-2);margin-top:14px">Delivered by email and printable. When the card is used, the balance comes off automatically at checkout — no paper certificates, no double-spending.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MERCH ================= -->
+  <section class="view" id="view-merch" aria-label="Merch">
+    <div class="wrap">
+      <div class="page-head">
+        <h2>Merch<span class="beta-tag">Beta</span></h2>
+        <p class="sub">Manor gear is on its way to this page — apparel, prints, and aftercare, sold right here on the site.</p>
+        <p class="plug-note"><strong>Beta preview:</strong> the shop's merch plugs in here — product photos, prices, and checkout land with the store launch.</p>
+      </div>
+      <div class="merch-grid" style="margin-top:18px">
+        <div class="merch-item">
+          <h3>Apparel</h3>
+          <p>Manor tees and hoodies with the badge — the same artwork as the sign out front.</p>
+        </div>
+        <div class="merch-item">
+          <h3>Prints &amp; Flash</h3>
+          <p>Art prints and flash sheets from the resident artists, when they put them up.</p>
+        </div>
+        <div class="merch-item">
+          <h3>Aftercare</h3>
+          <p>The aftercare the shop sends you home with, restocked here for healing pieces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ARTICLES INDEX ================= -->
+  <section class="view" id="view-articles" aria-label="Articles">
+    <div class="wrap">
+      <div class="page-head">
+        <h2>Articles</h2>
+        <p class="sub">From the shop floor and the house itself — tattooing in Utah, the craft, and the stories this 1901 estate keeps telling.</p>
+      </div>
+      <div class="article-grid" id="articleGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ARTICLE PAGE ================= -->
+  <section class="view" id="view-article" aria-label="Article">
+    <div class="wrap">
+      <button type="button" class="back-link" data-nav="articles" style="background:none;border:0;color:var(--gold-deep);font-size:15.5px;padding:6px 0">← All articles</button>
+      <img class="article-cover" id="artCover" src="" alt="" style="display:none">
+      <div class="page-head" style="padding-top:22px">
+        <p class="article-meta" id="artMeta"></p>
+        <h2 id="artTitle" style="max-width:760px"></h2>
+      </div>
+      <div class="article-body" id="artBody"></div>
+      <div class="btn-row" style="margin:26px 0 50px">
+        <button type="button" class="btn dark" data-nav="request">Get an Estimate</button>
+        <button type="button" class="btn ghost" data-nav="artists">Meet the Artists</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged gallery photo">
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close enlarged photo">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <img id="lbImg" alt="">
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo">›</button>
+  <p class="lb-caption" id="lbCaption"></p>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="assets/manor-logo.png" alt="The Manor Tattoo SLC badge">
+    <div>
+      <h3>The Manor Tattoo SLC</h3>
+      <p>145 South 400 East<br>Salt Lake City, UT 84111</p>
+      <p style="margin-top:8px"><a href="tel:+13856454072">(385) 645-4072</a><br><a href="https://themanortattoo.com">themanortattoo.com</a></p>
+      <p style="margin-top:8px">Open daily 9 AM – 10 PM<br>Walk-ins welcome</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <nav aria-label="Footer">
+        <button type="button" data-nav="artists">Artists</button>
+        <button type="button" data-nav="articles">Articles</button>
+        <button type="button" data-nav="request">Get an Estimate</button>
+        <button type="button" data-nav="booking">Book Online</button>
+        <button type="button" data-nav="giftcards">Gift Cards</button>
+        <button type="button" data-nav="merch">Merch</button>
+        <button type="button" data-nav="release">Release Form</button>
+        <button type="button" data-nav="payment">Payment</button>
+        <button type="button" data-nav="touchup">Touch-Ups</button>
+      </nav>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap">
+      <span>The Manor Tattoo SLC — a historic 1901 estate at the base of the Avenues.</span>
+      <span>18+ only · Valid ID required</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Navigation: the header never re-renders ---------- */
+  function show(view){
+    document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+    var el = document.getElementById("view-" + view);
+    if (el) el.classList.add("active");
+    document.querySelectorAll(".site-nav [data-nav]").forEach(function(b){
+      var t = b.getAttribute("data-nav");
+      var current = (t === view) || (view === "artist" && t === "artists") || (view === "article" && t === "articles");
+      if (current) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll("[data-nav]").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-nav")); });
+  });
+  /* Forms are page previews inside the site — never reload the page on Enter */
+  document.querySelectorAll("form").forEach(function(f){
+    f.addEventListener("submit", function(e){ e.preventDefault(); });
+  });
+
+  /* ---------- "More" dropdown + mobile hamburger menu ---------- */
+  var moreWrap = document.getElementById("moreWrap");
+  var moreBtn = document.getElementById("moreBtn");
+  var burger = document.getElementById("navBurger");
+  var mobilePanel = document.getElementById("mobilePanel");
+  function closeMenus(){
+    if (moreWrap) moreWrap.classList.remove("open");
+    if (moreBtn) moreBtn.setAttribute("aria-expanded", "false");
+    if (mobilePanel) mobilePanel.classList.remove("open");
+    if (burger) burger.setAttribute("aria-expanded", "false");
+  }
+  if (moreBtn && moreWrap) {
+    moreBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = moreWrap.classList.toggle("open");
+      moreBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
+  document.addEventListener("click", function(e){
+    if (moreWrap && !moreWrap.contains(e.target)) {
+      moreWrap.classList.remove("open");
+      if (moreBtn) moreBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenus(); });
+  if (burger && mobilePanel) {
+    burger.addEventListener("click", function(){
+      var open = mobilePanel.classList.toggle("open");
+      burger.setAttribute("aria-expanded", String(open));
+    });
+  }
+  document.querySelectorAll("[data-nav]").forEach(function(b){
+    b.addEventListener("click", closeMenus);
+  });
+
+  /* ---------- Artist records with their real work ---------- */
+  var ARTISTS = [
+    { id:"luz", name:"Luz", portrait:true, styles:["Floral","Fine line","Color"], flash:false,
+      consult:"Text consultations only", textOnly:true,
+      consultNote:"Luz consults by text only — booking her starts a text consultation, never an in-person one.",
+      bio:"Tattoo artist specializing in floral and botanical pieces. My work blends fine lines and delicate details with a romantic, symbolic vision of nature. Inspired by flowers, birds, and forest life, I aim to capture the emotional beauty of the natural world in every tattoo.",
+      pieces:[["luz-1","Orchid, daffodil & lily — color floral"],["luz-2","Fine-line marigolds"],["luz-3","Field mouse with florals — color"],["luz-4","Floral butterfly — color"],["luz-5","Fine-line lioness"],["luz-6","Stained-glass dragonfly"]] },
+    { id:"nyx", name:"Nyx", portrait:true, styles:["Custom","Black & grey","Color"], flash:true,
+      consult:"Consultations available", textOnly:false,
+      consultNote:"Standard booking flow — start with an estimate, or book a consultation.",
+      bio:"Allow us to introduce Nyx, a highly skilled tattoo artist who began their tattoo career in 1999 in Salt Lake City, Utah. With expertise in a range of tattoo styles, they bring exceptional artistry to each of their creations. Due to their esteemed reputation, Nyx often has a waiting period of several months, so we recommend planning ahead if you wish to book a session with them. Your tattoo will undoubtedly be worth the wait. Nyx is kind and welcoming to all members of our community and frequently participates in fundraising events for uplifting charitable causes.",
+      pieces:[["nyx-1","Alice in Wonderland sleeve — color"],["nyx-2","Warrior skull — black & grey"],["nyx-3","Dahlia floral — color"],["nyx-4","Geometric sleeve — color"],["nyx-5","Dalí elephant — blackwork"],["nyx-6","Steampunk pocket watch — watercolor"]] },
+    { id:"melissa", name:"Melissa", portrait:true, styles:["Fine line","Color","Ornamental"], flash:true,
+      consult:"Consultations available", textOnly:false,
+      consultNote:"Standard booking flow — start with an estimate, or book a consultation.",
+      bio:"Melissa is a talented female tattoo artist in Salt Lake City, Utah. She enjoys creating whimsical illustrations as well as black and gray realism pieces and everything in between. She is ready to transform your vision into a unique work of permanent body art. Attention to details and cleanliness are some of her top priorities.",
+      pieces:[["melissa-1","Fairy garden — color"],["melissa-2","Jellyfish — color"],["melissa-3","Fine-line peonies"],["melissa-4","Lotus & moon — fine line"],["melissa-5","Ornamental sun & moon"],["melissa-6","Fine-line swallows"]] },
+    { id:"tyco", name:"Tyco", styles:["Blackwork","Black & grey"], flash:true, flashNow:true,
+      consult:"Consultations available", textOnly:false,
+      consultNote:"Tyco has flash available right now, priced per piece — ask at the front desk or start an estimate.",
+      bio:"Tyco is an abstract and avant garde tattoo artist. His work blends abstract and avant garde blackwork with realism, with flowing, unconventional pieces designed for the body. He has been tattooing for over 5 years. Now based in Salt Lake City at The Manor Tattoo SLC.",
+      pieces:[["tyco-2","Thresher shark with tribal sweeps"],["tyco-1","Blackwork spider"],["tyco-3","Blackwork piece"],["tyco-4","Abstract tribal shoulder"]] },
+    { id:"rafael", name:"Rafael", portrait:true, styles:["Dotwork","Fine line"], flash:true,
+      consult:"Consultations available", textOnly:false,
+      consultNote:"Rafael prefers Spanish — consultations and follow-ups can be offered in Spanish first.",
+      bio:"Rafael is a Utah tattoo artist specializing in fine-line, dotwork, and blackwork tattoos. His attention to detail and style make his tattoos truly stand out. Book an appointment today and experience his artistry.",
+      pieces:[["rafael-1","Luna moth — dotwork"],["rafael-2","Crowned skull — dotwork"],["rafael-3","Dalí melting clocks — dotwork"],["rafael-4","Fine-line daffodils"],["rafael-5","Fine-line giraffe"],["rafael-6","Sailboat & tent — dotwork"]] },
+    { id:"fabio", name:"Fabio", portrait:true, styles:["Black & grey realism","Color"], flash:false,
+      consult:"Consultations available", textOnly:false,
+      consultNote:"Standard booking flow — start with an estimate, or book a consultation.",
+      bio:"The Manor is thrilled to introduce you to the mastery of Fabio, a highly skilled and experienced tattoo artist. With over a decade of experience in tattoo artistry, Fabio specializes in all styles of tattoos, evoking a unique mix of classic and modern techniques from his native Brazil.",
+      pieces:[["fabio-1","Tiger — black & grey realism"],["fabio-2","Greek mythology sleeve"],["fabio-3","Lion — black & grey realism"],["fabio-4","Alice in Wonderland — color"],["fabio-5","Joker portrait — color realism"],["fabio-6","Butterfly mandala — fine line"]] },
+    { id:"stivens", name:"Stivens", portrait:true, styles:["Blackwork","Black watercolor"], flash:false,
+      consult:"Consultations available", textOnly:false,
+      consultNote:"Standard booking flow — start with an estimate, or book a consultation.",
+      bio:"Specializing in blackwork and fine-line illustration tattoos in Salt Lake City, Utah. I'm drawn to the raw energy of graphic sketches and typography, focusing on the beauty of clean lines and soft grey wash. I'm dedicated to refining my craft with every project and providing a professional, welcoming space for your ideas. If you appreciate high-contrast art and refined, meaningful designs, let's talk. Hablo español.",
+      pieces:[["stivens-1","Black watercolor butterfly"],["stivens-2","Anubis — blackwork"],["stivens-3","Eagle — blackwork"],["stivens-4","Gorilla — blackwork"],["stivens-5","Snake — blackwork"],["stivens-6","Fine-line sunflower"]] },
+    { id:"hans", name:"Hans", portrait:true, styles:["Watercolor","Abstract"], flash:false,
+      consult:"Consultations available", textOnly:false,
+      consultNote:"Standard booking flow — start with an estimate, or book a consultation.",
+      bio:"Hans is a visionary tattoo artist and painter in Salt Lake City, Utah. Renowned for his expertise in crafting abstract tattoos that embody the essence of conceptual art, Hans brings his clients' most imaginative ideas to life through his innovative and expressive artistry — concepts meant to connect deeply with each client's unique story, dreams, and emotions. By translating these elements into original tattoo designs, Hans creates meaningful body art that is a genuine reflection of the client's authentic expression. The process is dynamic and intuitive, with the tattoo evolving as it's inked, resulting in a one-of-a-kind piece that resonates with personal significance and artistic vision.",
+      pieces:[["hans-1","Watercolor koi"],["hans-2","Watercolor dragon"],["hans-3","Watercolor garden"],["hans-4","Abstract color vortex"],["hans-5","Stained-glass shards — color"],["hans-6","Dark blossoms — watercolor"]] },
+    { id:"box", name:"Box", portrait:true, styles:["Black & grey","Neo-traditional"], flash:false,
+      consult:"Consultations available", textOnly:false,
+      consultNote:"Standard booking flow — start with an estimate, or book a consultation.",
+      bio:"Box was born and raised in Salt Lake City and spent many years in the local music scene. He loves art, music, motorcycles, snowboarding and, most of all, spending time with his family. If you are looking for classic traditional imagery or a modern black and grey illustrative style, he has you covered. Box is always open to American Traditional, Black and Grey, illustrative, cartoons and fine line styles. He makes tattoos that will last and age great for years to come.",
+      pieces:[["box-3","Blackwork back piece"],["box-1","Crowned skull — black & grey"],["box-2","Bat — black & grey"],["box-4","Rose skull sleeve — color"],["box-5","Woman, skull & snake — neo-traditional"],["box-6","Script lettering"]] }
+  ];
+
+  /* Display order everywhere: alphabetical by the name shown on the site */
+  ARTISTS.sort(function(x, y){ return x.name.localeCompare(y.name); });
+
+  function chipsHTML(a){
+    var h = a.styles.map(function(s){ return '<span class="chip">' + s + "</span>"; }).join("");
+    if (a.flashNow) h += '<span class="chip flash">Flash available now</span>';
+    else if (a.flash) h += '<span class="chip">Flash at times</span>';
+    return h;
+  }
+  /* Short one-line taglines shown on the artist cards (the long Wix bios live on each artist's page) */
+  var TAGLINES = {
+    box:"Dark Illustrative Surrealism",
+    fabio:"Master Tattoo Artist",
+    hans:"Traditional Realism",
+    luz:"Delicate fine line and watercolor tattoos",
+    melissa:"Illustrative Realism",
+    nyx:"Dark Illustrative Surrealism",
+    rafael:"Fine Line Tattoo Master",
+    stivens:"Fine Line Blackwork",
+    tyco:"Abstract / Avant Garde / Freehand"
+  };
+  function cardHTML(a){
+    return '<button type="button" class="artist-card" data-artist="' + a.id + '">' +
+      '<img class="cover" src="assets/work/' + a.pieces[0][0] + '.jpg" alt="Tattoo work by ' + a.name + ': ' + a.pieces[0][1] + '" loading="lazy">' +
+      '<span class="card-body" style="display:block"><h3>' + a.name + "</h3>" +
+      '<span class="tagline">' + (TAGLINES[a.id] || "") + "</span>" +
+      '<span class="chips" style="display:flex">' + chipsHTML(a) + "</span>" +
+      '<span class="go">View gallery →</span></span></button>';
+  }
+  ["artistGrid","homeArtistGrid"].forEach(function(gid){
+    var g = document.getElementById(gid);
+    if (g) g.innerHTML = ARTISTS.map(cardHTML).join("");
+  });
+  document.querySelectorAll("[data-artist]").forEach(function(b){
+    b.addEventListener("click", function(){ selectArtist(b.getAttribute("data-artist")); show("artist"); });
+  });
+
+  /* Preferred-artist + touch-up artist selects */
+  var rqArtist = document.getElementById("rqArtist");
+  var tuArtist = document.getElementById("tuArtist");
+  ARTISTS.forEach(function(a){
+    var o1 = document.createElement("option"); o1.textContent = a.name; rqArtist.appendChild(o1);
+    var o2 = document.createElement("option"); o2.textContent = a.name; tuArtist.appendChild(o2);
+  });
+
+  var currentArtist = ARTISTS[0];
+  function selectArtist(id){
+    var a = ARTISTS.filter(function(x){ return x.id === id; })[0] || ARTISTS[0];
+    currentArtist = a;
+    var cover = document.getElementById("aCover");
+    cover.src = "assets/work/" + a.pieces[0][0] + ".jpg";
+    cover.alt = "Tattoo work by " + a.name + ": " + a.pieces[0][1];
+    var portrait = document.getElementById("aPortrait");
+    if (a.portrait) {
+      portrait.src = "assets/portraits/" + a.id + ".jpg";
+      portrait.alt = "Portrait of " + a.name;
+      portrait.style.display = "";
+    } else {
+      portrait.removeAttribute("src");
+      portrait.alt = "";
+      portrait.style.display = "none";
+    }
+    document.getElementById("aName").textContent = a.name;
+    document.getElementById("aChips").innerHTML = chipsHTML(a);
+    document.getElementById("aBio").textContent = a.bio;
+    document.getElementById("aConsult").innerHTML = '<div class="consult-note' + (a.textOnly ? "" : " ok") + '">' + a.consultNote + "</div>";
+    document.getElementById("aEstimateBtn").textContent = "Request an estimate with " + a.name.split(" ")[0];
+    document.getElementById("aConsultBtn").textContent = a.textOnly ? "Start a text consultation" : "Book a consultation";
+    document.getElementById("aGalleryTitle").textContent = "Work by " + a.name.split(" ")[0];
+    document.getElementById("aGallery").innerHTML = a.pieces.map(function(p, i){
+      return '<figure><button type="button" class="lb-open" data-lb="' + i + '" aria-label="Enlarge photo: ' + p[1] + '"><img src="assets/work/' + p[0] + '.jpg" alt="' + p[1] + " — tattoo by " + a.name + '" loading="lazy"></button><figcaption>' + p[1] + "</figcaption></figure>";
+    }).join("");
+    lbSets.artist = a.pieces.map(function(p){
+      return { src: "assets/work/" + p[0] + ".jpg", caption: p[1] + " — " + a.name };
+    });
+  }
+
+  /* ---------- Lightbox: tap any gallery photo to enlarge ---------- */
+  var lbSets = { artist: [], home: [] };
+  var lbSet = [], lbIdx = 0;
+  var lbEl = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  function lbShow(){
+    var item = lbSet[lbIdx];
+    if (!item) return;
+    lbImg.src = item.src;
+    lbImg.alt = item.caption;
+    document.getElementById("lbCaption").textContent = item.caption;
+    document.getElementById("lbCount").textContent = (lbIdx + 1) + " of " + lbSet.length + " · swipe or use the arrows";
+  }
+  function lbOpen(set, idx){
+    lbSet = set; lbIdx = idx || 0;
+    lbEl.classList.add("open");
+    document.body.style.overflow = "hidden";
+    lbShow();
+    document.getElementById("lbClose").focus();
+  }
+  function lbCloseFn(){
+    lbEl.classList.remove("open");
+    document.body.style.overflow = "";
+    lbImg.removeAttribute("src");
+  }
+  function lbStep(n){
+    if (!lbSet.length) return;
+    lbIdx = (lbIdx + n + lbSet.length) % lbSet.length;
+    lbShow();
+  }
+  document.getElementById("lbClose").addEventListener("click", lbCloseFn);
+  document.getElementById("lbPrev").addEventListener("click", function(){ lbStep(-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ lbStep(1); });
+  lbEl.addEventListener("click", function(e){ if (e.target === lbEl) lbCloseFn(); });
+  document.addEventListener("keydown", function(e){
+    if (!lbEl.classList.contains("open")) return;
+    if (e.key === "Escape") lbCloseFn();
+    else if (e.key === "ArrowLeft") lbStep(-1);
+    else if (e.key === "ArrowRight") lbStep(1);
+  });
+  var lbTouchX = null;
+  lbEl.addEventListener("touchstart", function(e){ lbTouchX = e.changedTouches[0].clientX; }, { passive: true });
+  lbEl.addEventListener("touchend", function(e){
+    if (lbTouchX === null) return;
+    var dx = e.changedTouches[0].clientX - lbTouchX;
+    if (Math.abs(dx) > 45) lbStep(dx < 0 ? 1 : -1);
+    lbTouchX = null;
+  }, { passive: true });
+  document.getElementById("aGallery").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-lb]");
+    if (btn) lbOpen(lbSets.artist, parseInt(btn.getAttribute("data-lb"), 10));
+  });
+  /* Home "Recent Work" strip uses the same lightbox */
+  var stripFigs = document.querySelectorAll(".work-strip figure");
+  lbSets.home = Array.prototype.map.call(stripFigs, function(f){
+    var img = f.querySelector("img");
+    var cap = f.querySelector("figcaption");
+    return { src: img.getAttribute("src"), caption: cap ? cap.textContent : img.alt };
+  });
+  stripFigs.forEach(function(f, i){
+    var img = f.querySelector("img");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lb-open";
+    btn.setAttribute("aria-label", "Enlarge photo: " + img.alt);
+    f.insertBefore(btn, img);
+    btn.appendChild(img);
+    btn.addEventListener("click", function(){ lbOpen(lbSets.home, i); });
+  });
+  selectArtist("luz");
+  document.getElementById("aEstimateBtn").addEventListener("click", function(){
+    rqArtist.value = currentArtist.name;
+    show("request");
+  });
+  document.getElementById("aConsultBtn").addEventListener("click", function(){
+    setBookingArtist(currentArtist.name);
+    show("booking");
+  });
+
+  /* ---------- Articles: the shop's real posts from the live site ---------- */
+  var ARTICLES = [
+    { id:"more-than-ink", title:"More Than Ink: Tattooing as Ritual, Witness, and Healing — with Nyx",
+      date:"December 6, 2026", author:"SLC Ink Office", cover:"assets/articles/nyx-cover.jpg",
+      coverAlt:"Nyx tattooing at The Manor",
+      excerpt:"Some tattoos are decoration. Some are jokes, souvenirs, or beautiful accidents. And then there are the other ones — the ones people get because something in their life has broken open, and they need the outside of their body to tell the truth about what's happening inside it.",
+      body:[
+        ["p","Some tattoos are decoration. Some are jokes, souvenirs, or beautiful accidents. And then there are the other ones — the ones people get because something in their life has broken open, and they need the outside of their body to tell the truth about what's happening inside it."],
+        ["p","Nyx has been tattooing in Salt Lake City since 1999. In more than twenty-five years behind the machine, he has learned something that has very little to do with line weight or shading: a tattoo session is rarely just a tattoo session. Again and again, the people who sit down in his chair are in the middle of something — grief, loss, survival, change — and the tattoo is how they've chosen to mark it."],
+        ["p","For Nyx, that's not a side effect of the work. That is the work."],
+        ["h","A rite, whether we call it one or not"],
+        ["p","Strip away the shop, the machine, and the modern appointment book, and what is left of tattooing is one of the oldest human rituals there is. A person chooses a symbol. They submit, willingly, to pain. They are permanently changed by it, and they walk back into the world carrying a mark that says: this mattered. This happened. I was here for it."],
+        ["p","That structure — intention, ordeal, transformation — is the structure of every rite of passage humans have ever made. Nyx believes tattooing never actually stopped being that, even when we stopped talking about it that way. The ritual is built into the act itself. His job, as he sees it, is to honor it: to slow the session down enough, and hold the space carefully enough, that the meaning a client brought in with them doesn't get lost somewhere between the stencil and the final wipe."],
+        ["h","The artist as witness"],
+        ["p","There is an old figure in almost every culture — the one who stands beside people at the threshold moments of their lives. Births. Deaths. Healings. The passages nobody crosses unchanged. Nyx talks about the tattoo artist's role in terms that are honestly close to that: something shamanic, not in costume or ceremony, but in function."],
+        ["p","People come to him when someone has died, and the tattoo becomes a memorial they can carry. They come after illness, after trauma, after the end of a marriage or the beginning of a life they didn't expect — and the tattoo becomes proof that they came through it. In those sessions, the artist is not just a technician executing a design. He is a witness. He hears the story. He translates it into an image. And then, carefully and permanently, he lays that mark on the person who will carry it for the rest of their life."],
+        ["p","That is not a responsibility Nyx takes lightly. A mark made in a moment of grief will be looked at for decades, on ordinary mornings as much as hard anniversaries. It has to hold up — as art, and as meaning."],
+        ["h","A connection that runs both ways"],
+        ["p","Ask Nyx about the spiritual side of tattooing and he won't describe something one-directional. The connection in a real session runs both ways."],
+        ["p","The client trusts the artist with their skin, their pain, and very often their story — sometimes a story they haven't said out loud to anyone else. The artist, in return, gives the session his full presence. Not just a steady hand, but attention: to what the piece means, to where the client is emotionally that day, to when to talk and when the quiet is doing more work than words could."],
+        ["p","Something passes between people in that exchange. Clients describe leaving different than they arrived — lighter, sometimes, or settled, or simply marked in the way they needed to be. Nyx is honest that after twenty-five years, he doesn't leave those sessions unchanged either. You cannot sit with that much human grief, love, and stubborn hope, week after week, and stay untouched by it. He wouldn't want to."],
+        ["h","Why the room matters"],
+        ["p","It probably doesn't hurt that Nyx works out of a house built in 1901."],
+        ["p","The Manor Tattoo SLC occupies a restored Victorian-era estate at 145 South 400 East — tall windows, ornate woodwork, and a century and a quarter of other people's lives layered into the walls. Tattooing has always belonged in liminal places, spaces a little apart from ordinary life, and a session at The Manor feels like exactly that: you step out of the street, out of the noise, and into a room where something deliberate is about to happen."],
+        ["p","Nyx's work fits the house. His dark, colorful illustrative surrealism — dreamlike, symbolic, a little haunted at the edges — is the visual language of exactly the territory his clients bring him: dreams, omens, memory, the unconscious. But his range runs wide, built over decades, and the piece always bends to the person's story rather than the other way around."],
+        ["h","If you're carrying something"],
+        ["p","So what does all of this mean if you're the one thinking about a tattoo?"],
+        ["p","It means you don't have to have the meaning figured out before you come in — only felt. Some of Nyx's most powerful pieces started as nothing more articulate than: something happened, and I need to mark it. Finding the image for that feeling is the collaboration. It's the conversation before the session, and sometimes during it."],
+        ["p","It also means the experience itself matters, not just the healed result. A tattoo taken on as a rite — chosen carefully, sat for intentionally, carried consciously — tends to age differently in a person's life than one grabbed on impulse. Both have their place. But if yours is the first kind, you deserve an artist who understands what he's actually being asked to do."],
+        ["p","Nyx is often booked months in advance, and for work like this, that wait is part of the point. These are not tattoos to rush."],
+        ["p","Thinking about a piece with Nyx? Send us your idea through the estimate form — and tell us the story behind it, as much or as little of it as you want to share. He'll take it from there."]
+      ] },
+    { id:"apprenticeship-portfolio", title:"Drawing Your Way In: How to Build a Portfolio for a Tattoo Apprenticeship",
+      date:"November 23, 2026", author:"SLC Ink Office", cover:null, coverAlt:"",
+      excerpt:"Every tattoo artist you admire started the same way: not with a machine, but with a pencil and a stack of drawings nobody had asked for yet.",
+      body:[
+        ["p","Every tattoo artist you admire started the same way: not with a machine, but with a pencil and a stack of drawings nobody had asked for yet."],
+        ["p","If you're in high school or college and tattooing is where you want to end up, here's the honest truth from a working shop: the apprenticeship doesn't start the day a shop says yes. It starts years earlier, at your desk, every time you sit down and draw. This guide is about those years — what to draw, how to put it together, what shops actually look for, and how to walk through the door when you're ready."],
+        ["p","One thing up front, because it matters: tattooing is an adult profession. You must be 18 to get tattooed, and apprenticeships are for adults too — licensing, health rules, and the law all work that way, and any shop worth learning from will hold that line. Nothing in this article changes that. What you CAN do right now, at any age, is build the drawing skills and the portfolio that will make a shop take you seriously the day you're old enough to ask."],
+        ["h","What to draw"],
+        ["p","Shops don't want to see that you can copy a tattoo off the internet. They want to see that you can DRAW — original work, in your own hand, that shows control and range. Build toward these:"],
+        ["ul",[["Line work, line work, line work.","Clean, confident, single-weight lines are the foundation of tattooing. Draw designs in pen with no erasing. Wobbly lines you can't hide are exactly the point — they show you where you are."],["The classics.","American traditional designs — eagles, roses, daggers, snakes, pin-up-inspired figures, ships — are the grammar of this trade. Redraw the classics to learn them, then design your own in that language."],["Nature and anatomy.","Flowers, animals, skulls, hands, faces. Tattooers draw the natural world constantly, and it shows who has put in the observation hours."],["Lettering.","Script is a specialty of its own. Practice alphabets by hand — clean, consistent letterforms are rarer than you'd think and shops notice."],["Black and grey shading.","Smooth gradients with pencil or ink teach you the value control that shading in skin demands."],["Finished pieces, not just sketches.","A portfolio of completed, polished designs tells a shop you can take an idea all the way — which is the entire job."]]],
+        ["p","Draw daily. A sketchbook you fill beats a tablet full of half-finished files, and volume is what turns shaky lines into steady ones."],
+        ["h","How to build the portfolio"],
+        ["p","When your drawing is ready to show, presentation is half the impression:"],
+        ["ul",[["Physical portfolio, professionally simple.","A clean black portfolio book with clear sleeves, your best 20–30 finished pieces, strongest work first and last. Shops flip through these by hand — make it easy and make it tidy."],["Finished art only.","No rough sketches, no school worksheets, no traced work, and absolutely no copies of other artists' tattoos presented as your designs. Redrawn classic flash is fine as study work — label it as study work."],["Show range, then show focus.","Range proves you can draw; a clear point of view proves you're becoming an artist. Include both."],["Keep a sketchbook going too.","Many artists will ask what you're working on now. A live sketchbook shows work ethic better than any speech."],["Digital is a supplement, not the portfolio.","An art account online is fine as a bonus. The book in your hands is the main event."]]],
+        ["h","What shops actually look for"],
+        ["p","Here's the part nobody tells you: when a shop considers an apprentice, the art gets you the conversation — everything else gets you the apprenticeship."],
+        ["ul",[["Drawing skill and potential.","Not perfection. Control, consistency, and obvious growth."],["Work ethic.","Apprentices clean, set up, tear down, answer phones, and earn chair time slowly. Shops are watching whether you'll do the unglamorous 90% with the same energy as the drawing."],["Humility and teachability.","You will be told your lines aren't ready, your design doesn't work, do it again. The apprentices who make it treat that as the gift it is."],["Professionalism.","Show up on time, sober, polite, and prepared — to the first meeting and every day after."],["Respect for the craft and the rules.","Bloodborne-pathogen training, licensing, and age laws aren't red tape; they're the profession. A shop that cuts those corners is a shop to walk away from — as a future apprentice and as a future client."]]],
+        ["h","How to approach a shop (when you're 18+)"],
+        ["ul",[["Be a known face first.","Get tattooed by artists you admire (once you're of age), attend shop events, follow the work. Cold walk-ins asking for an apprenticeship are easy to say no to; a respectful regular with a strong book is not."],["Ask for a portfolio review, not a job.","“Would you be willing to look at my portfolio and tell me what to work on?” is the single best sentence an aspiring artist can say. Then actually take the advice, do the work, and come back in a few months."],["Bring the book, dress like it matters, and don't bring an entourage.",""],["Expect “not yet.”","Most artists hear it for a year or more. The ones who get in are the ones who kept drawing and kept showing up."],["Never pay for a “tattoo school” shortcut without serious research,","and never tattoo friends at home. Kitchen work teaches bad habits, spreads real health risks, and can follow your reputation for years. The slow road is the real road."]]],
+        ["h","The bottom line"],
+        ["p","If you're a young artist reading this with a sketchbook nearby, you're already doing the first thing right. Draw every day. Study the classics. Build a book you're proud of. And when you're 18 and your lines are clean, walk into the shops whose work you respect, portfolio in hand, and ask them what to work on next."],
+        ["p","We'll be glad to see the book."]
+      ] }
+    ,
+    { id:"tattooing-in-utah", title:"Tattooing in Utah: History, Culture & Haunted Lore",
+      date:"November 6, 2026", author:"SLC Tattoos", cover:null, coverAlt:"",
+      excerpt:"On paper, Utah should not be tattoo country. This is the Beehive State — a place built on industry, modesty, and pioneer restraint, where the dominant faith has historically counseled against marking the body at all.",
+      body:[
+        ["p","On paper, Utah should not be tattoo country. This is the Beehive State — a place built on industry, modesty, and pioneer restraint, where the dominant faith has historically counseled against marking the body at all. And yet: drive down State Street in Salt Lake City and you'll pass shop after shop, and every year hundreds of artists from around the world set up at the Salt Palace for the Salt Lake City International Tattoo Convention. There's even a claim that floats around local tattoo culture — repeated in a University of Utah–hosted essay on the city's tattoo scene — that Salt Lake is, per capita, one of the most tattooed cities in North America."],
+        ["p","That contradiction is exactly what makes tattooing in Utah interesting. The ink here didn't grow up despite the culture. It grew up inside it, pushing against it, borrowing from it — and what came out looks like nowhere else."],
+        ["h","A short history of tattooing in Utah"],
+        ["p","Utah's early tattooing followed the classic American pattern: itinerant tattooers, sailors and soldiers passing through, carnival and circus work — ink as a trade carried by travelers rather than a storefront business. Documenting those years precisely is hard; as writers who have tried to chronicle Salt Lake's tattoo history have noted, the early record is thin, and old-timers still argue over which of the valley's early shops was truly first. What everyone agrees on is how small the scene was for a long time — and how much those first storefront shops mattered in getting it started."],
+        ["p","The paper trail firms up in the fall of 1982, when the Salt Lake County Board of Health adopted Health Regulation #19, its body art facilities rule — the framework that still governs how tattoo and piercing studios in the county are permitted and inspected today. Regulation didn't kill the scene; if anything, it helped tattooing start its long move from the fringe to the storefront."],
+        ["p","By the early 1990s, that move was underway but far from complete. In 1991, by one longtime artist's account, there were only three tattoo shops in the whole valley — and health procedures were so new that the shops ended up helping educate the regulators. Zoning did the rest of the shaping: because cities tended to allow body art only in certain, often industrial, areas, shops clustered along State Street, which locals came to call tattoo central."],
+        ["p","Then came the mainstreaming, fast. The Salt Lake City International Tattoo Convention held its first event in 2004 and has run annually since, growing into one of the premier tattoo expos in the western United States. The law kept pace — in 2013, Utah's legislature tightened the rules around tattooing minors, requiring written parental consent and documentation. And in a quieter but telling cultural shift, when The Church of Jesus Christ of Latter-day Saints issued its revised For the Strength of Youth guide in 2022, the explicit line discouraging tattoos from earlier editions was gone, replaced with principle-based language inviting young members to ask whether they are honoring their bodies as sacred gifts. Nobody declared tattoos approved — but anyone who grew up here felt the temperature change."],
+        ["p","Today's scene is what that history built: deeply skilled, fiercely local, and far more mainstream than anyone in 1991 would have predicted — while keeping a little of its old outsider edge."],
+        ["h","How Utah culture shapes the ink"],
+        ["p","Spend a day in any Utah shop and you'll see the state's iconography walk through the door."],
+        ["p","Some of it is official. The beehive — Utah's state emblem since 1959, symbol of industry and the state's motto — gets tattooed constantly, in every style from traditional to fine line. So does the sego lily, the state flower since 1911, a desert bloom whose bulbs fed Native peoples and starving pioneers alike; few flowers anywhere carry that much survival story in three petals. The Great Seal of Utah literally pairs the two, beehive flanked by sego lilies, which may explain why they end up paired in tattoos too."],
+        ["p","More of it is landscape. Utahns are an outdoors people, and their tattoos prove it: the Wasatch skyline rendered as a single unbroken line, red rock arches and canyon strata, ponderosa and quaking aspen, elk, bighorn sheep, desert wildflowers. Pioneer and railroad imagery runs deep as well — handcarts, covered wagons, steam locomotives, dates like 1847 — worn by people whose family stories go back to the wagon trains, and by converts to Utah who simply fell for the mythology of the place."],
+        ["p","And then there's the tension, which might be the most Utah ingredient of all. Tattooing here has always existed in dialogue with the state's conservative, faith-centered mainstream — for years it was the visible uniform of the counterculture that gathered in neighborhoods like 9th and 9th, and getting tattooed could be a genuine statement of independence. That friction produced a scene with something to prove, and Utah artists responded by getting very, very good. Even now, a Utah tattoo often carries a small charge of declaration: this is mine, this is who I am, in a place that taught me exactly who I was supposed to be."],
+        ["h","The spooky side"],
+        ["p","A shop like ours — working out of an old house-like building in a city of 19th-century bones — gets asked about ghosts more than you'd expect. Utah earns the question. Salt Lake City is layered with pioneer history, mining money, and sudden death, and its ghost lore is unusually well documented."],
+        ["p","Local lore says the Rio Grande Depot still hosts the Purple Lady — a young woman in a purple sequined dress who, the story goes, rushed onto the tracks after a quarrel with her soldier fiancé threw her engagement ring toward the rails, and was killed by a train. Staff and visitors have reported her for decades. Across town at the Capitol Theatre, the resident spirit is said to be Richard Duffin, a 17-year-old usher who died in a basement fire in 1949 while helping patrons escape; stagehands nicknamed him “George,” and blamed him for elevator antics and the smell of smoke where no fire burned — though the theatre has said he officially departed with a recent renovation. The McCune Mansion, built around 1900 for railroad and mining magnate Alfred McCune, is said to keep a little girl who appears in a drawing-room mirror and rearranges wedding flowers. And the old Portland Cement Works — now home to the Fear Factory haunted attraction — carries documented industrial tragedy: workers died in the plant's machinery in the early 1900s, and the site has been investigated by paranormal teams ever since, including a 2014 visit from the Ghost Adventures crew."],
+        ["p","As for our own corner of 400 East: old Salt Lake buildings keep their secrets, and we'd rather show you than tell you. We wrote up what it's like to work late in this building — the sounds, the stories, the things the artists swear they've seen — in Is The Manor Haunted? Read it with the lights on."],
+        ["p","Why do tattoos and ghost stories pair so well? Maybe because both are about marks that refuse to fade. A tattoo is a story you carry on skin; a haunting is a story a building carries on its walls. Utah is rich in both."],
+        ["h","Get your piece of the story"],
+        ["p","Whether your next tattoo is a sego lily, a Wasatch ridgeline, a beehive, or something with a darker story behind it, our artists would love to hear the idea. Meet the crew on our artists page, or tell us about your project and get an exact estimate — it takes about two minutes, and an artist will price it out for you."]
+      ] },
+    { id:"is-the-manor-haunted", title:"Is The Manor Haunted?",
+      date:"November 3, 2026", author:"SLC Tattoos", cover:"assets/articles/haunted.jpg",
+      coverAlt:"A vintage tattoo room at The Manor, lamplight and flash on the walls",
+      excerpt:"Every old house keeps a few of its secrets. Ours has been keeping them since 1901. Artists, guests, and even paranormal investigators keep reporting things they can't explain at The Manor.",
+      body:[
+        ["p","Every old house keeps a few of its secrets. Ours has been keeping them since 1901."],
+        ["p","The Manor Tattoo SLC works out of a Victorian-era estate at the base of the Avenues in Salt Lake City — tall windows, ornate woodwork, a staircase that has carried more than a century of footsteps. When our collective of artists moved in back in 2019, we restored the house to something close to its former grandeur and got to work. The tattoos, we expected. The rest of it took some getting used to."],
+        ["p","Because the house, by all accounts, is not entirely ours."],
+        ["h","A house with a long memory"],
+        ["p","The documented facts are these: the estate dates to 1901, when Salt Lake City was still young and the Avenues were rising above downtown as the neighborhood of grand homes. Houses like this one were built for large families and large lives, and they were built to last — thick walls, high ceilings, rooms within rooms. Ours survived the whole twentieth century and arrived in the twenty-first with its character intact."],
+        ["p","What the records don't settle is what, exactly, a house holds onto after 120-odd years of people living, gathering, celebrating, and grieving inside it. That's where the documented facts end, and the stories begin."],
+        ["h","Things that move. Sounds that don't belong."],
+        ["p","Ask around the shop and you'll collect the accounts quickly, because they're not rare. Artists have watched supplies and small objects turn up somewhere other than where they were left — not lost, not misplaced, just moved, as if someone tidied up after us and disagreed with our system. Guests and artists alike have heard sounds with no obvious source: footsteps in empty rooms, the sort of noises an old house makes — except when they happen in a rhythm old houses don't usually keep."],
+        ["p","Then there are the presences. More than one person, mid-session or closing up for the night, has described the unmistakable sense of being watched or accompanied in a room they knew to be empty. Nobody here will try to convince you of what it is. We're tattooers, not exorcists. But it happens often enough that new artists get warned about it the way you'd warn someone about a sticky door: not to frighten them, just so they aren't surprised."],
+        ["p","It's become enough of a reputation that the building's listings across the web describe the studio, plainly, as “reportedly haunted,” noting that many visitors have reported paranormal encounters. We didn't write that copy to be cute. It's simply the house's biography at this point."],
+        ["h","The investigators came, too"],
+        ["p","We're not the only ones who've kept notes. Paranormal investigators — ghost hunters, in the plain term — have spent time in the house, including in the shop's earlier years, and they did not leave empty-handed. The teams who've come through reported finding evidence of paranormal activity here: the kind of readings, recordings, and experiences that investigators count as a place being genuinely active rather than merely atmospheric."],
+        ["p","We'll let their findings stand as their findings — reported, not proven, as all such things are. But it's worth noting that the people who arrived with equipment and skepticism left with the same conclusion as the people who arrived with tattoo appointments: something in this house does not entirely keep to itself."],
+        ["h","Come and see for yourself"],
+        ["p","So — is The Manor haunted?"],
+        ["p","Honestly? We don't know, and we'd be suspicious of anyone who claimed certainty either way. What we know is that a 1901 house in Salt Lake City has produced years of consistent, independent reports from artists, guests, and investigators — and that tattooing here, under high ceilings and watchful portraits-of-no-one, is an experience nobody forgets."],
+        ["p","The only way to form your own opinion is to sit in the chair. Book a consultation, get a tattoo, and spend a few hours in the house. If the session is quiet, you'll leave with beautiful work. If it isn't... you'll leave with beautiful work and a story."],
+        ["p","The living artists, we can vouch for. The others, you'll have to meet yourself."]
+      ] }
+  ];
+
+  function articleCardHTML(a){
+    var cover = a.cover
+      ? '<img class="cover" src="' + a.cover + '" alt="' + a.coverAlt + '" loading="lazy">'
+      : '<span class="cover-badge"><img src="assets/manor-logo.png" alt=""></span>';
+    return '<button type="button" class="article-card" data-article="' + a.id + '">' + cover +
+      '<span class="card-body"><span class="article-meta">' + a.date + " · " + a.author + "</span>" +
+      "<h3>" + a.title + "</h3>" +
+      '<span class="excerpt">' + a.excerpt + "</span>" +
+      '<span class="go">Read article →</span></span></button>';
+  }
+  var articleGrid = document.getElementById("articleGrid");
+  if (articleGrid) articleGrid.innerHTML = ARTICLES.map(articleCardHTML).join("");
+  function selectArticle(id){
+    var a = ARTICLES.filter(function(x){ return x.id === id; })[0] || ARTICLES[0];
+    var cover = document.getElementById("artCover");
+    if (a.cover) { cover.src = a.cover; cover.alt = a.coverAlt; cover.style.display = ""; }
+    else { cover.removeAttribute("src"); cover.alt = ""; cover.style.display = "none"; }
+    document.getElementById("artMeta").textContent = a.date + " · " + a.author;
+    document.getElementById("artTitle").textContent = a.title;
+    document.getElementById("artBody").innerHTML = a.body.map(function(b){
+      if (b[0] === "h") return "<h3>" + b[1] + "</h3>";
+      if (b[0] === "ul") return "<ul>" + b[1].map(function(item){
+        if (Array.isArray(item)) return "<li><strong>" + item[0] + "</strong> " + item[1] + "</li>";
+        return "<li>" + item + "</li>";
+      }).join("") + "</ul>";
+      return "<p>" + b[1] + "</p>";
+    }).join("");
+  }
+  document.querySelectorAll("[data-article]").forEach(function(b){
+    b.addEventListener("click", function(){ selectArticle(b.getAttribute("data-article")); show("article"); });
+  });
+  selectArticle(ARTICLES[0].id);
+
+  /* ---------- Touch-up summary ---------- */
+  document.getElementById("tuSubmit").addEventListener("click", function(){
+    var name = document.getElementById("tuName").value.trim();
+    var artist = tuArtist.value;
+    var s = document.getElementById("tuSummary");
+    s.textContent = "Ready to send" + (name ? " for " + name : "") + (artist ? " — " + artist + " gets it on their personal link, with your original photos and dates already attached." : " — pick your original artist above and we'll route it to them.");
+    s.classList.add("show");
+  });
+
+  /* ---------- Booking ---------- */
+  var bk = { artist: "", date: "", time: "" };
+  var bkArtistsEl = document.getElementById("bkArtists");
+  bkArtistsEl.innerHTML = ARTISTS.map(function(a){
+    return '<button type="button" data-bk-artist="' + a.name + '" aria-pressed="false">' + a.name.split(" (")[0] + "</button>";
+  }).join("");
+  function setBookingArtist(name){
+    bk.artist = name;
+    bkArtistsEl.querySelectorAll("[data-bk-artist]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-bk-artist") === name));
+    });
+    document.getElementById("bkSumArtist").textContent = name || "—";
+  }
+  bkArtistsEl.querySelectorAll("[data-bk-artist]").forEach(function(b){
+    b.addEventListener("click", function(){ setBookingArtist(b.getAttribute("data-bk-artist")); });
+  });
+
+  var cal = document.getElementById("bkCal");
+  var dows = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+  var html = dows.map(function(d){ return '<span class="dow">' + d + "</span>"; }).join("");
+  /* Dec 1, 2026 is a Tuesday: two blanks first */
+  html += '<span class="blank"></span><span class="blank"></span>';
+  for (var d = 1; d <= 31; d++){
+    var disabled = d < 8; /* today is Dec 7 in this build's world */
+    html += '<button type="button" data-day="' + d + '"' + (disabled ? " disabled" : "") + ' aria-pressed="false">' + d + "</button>";
+  }
+  cal.innerHTML = html;
+  var dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  cal.querySelectorAll("[data-day]").forEach(function(b){
+    b.addEventListener("click", function(){
+      cal.querySelectorAll("[data-day]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      var day = parseInt(b.getAttribute("data-day"), 10);
+      var dow = new Date(2026, 11, day).getDay();
+      bk.date = dayNames[dow] + ", December " + day;
+      document.getElementById("bkSumDate").textContent = bk.date;
+    });
+  });
+
+  var times = ["10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM"];
+  var bkTimesEl = document.getElementById("bkTimes");
+  bkTimesEl.innerHTML = times.map(function(t){
+    return '<button type="button" data-time="' + t + '" aria-pressed="false">' + t + "</button>";
+  }).join("");
+  bkTimesEl.querySelectorAll("[data-time]").forEach(function(b){
+    b.addEventListener("click", function(){
+      bkTimesEl.querySelectorAll("[data-time]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      bk.time = b.getAttribute("data-time");
+      document.getElementById("bkSumTime").textContent = bk.time;
+    });
+  });
+  setBookingArtist("Tyco");
+
+  /* ---------- Release: signature pad + status ---------- */
+  var pad = document.getElementById("sigPad");
+  var ctx = pad.getContext("2d");
+  ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.strokeStyle = "#211c12";
+  var drawing = false, last = null;
+  function padPos(e){
+    var r = pad.getBoundingClientRect();
+    var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    var y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return { x: x * (pad.width / r.width), y: y * (pad.height / r.height) };
+  }
+  function startDraw(e){ drawing = true; last = padPos(e); e.preventDefault(); }
+  function moveDraw(e){
+    if (!drawing) return;
+    var p = padPos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p; e.preventDefault();
+  }
+  function endDraw(){ drawing = false; }
+  pad.addEventListener("mousedown", startDraw);
+  pad.addEventListener("mousemove", moveDraw);
+  window.addEventListener("mouseup", endDraw);
+  pad.addEventListener("touchstart", startDraw, { passive: false });
+  pad.addEventListener("touchmove", moveDraw, { passive: false });
+  pad.addEventListener("touchend", endDraw);
+  document.getElementById("sigClear").addEventListener("click", function(){
+    ctx.clearRect(0, 0, pad.width, pad.height);
+  });
+  document.getElementById("rlSubmit").addEventListener("click", function(){
+    var pill = document.getElementById("releaseStatus");
+    pill.textContent = "Release signed ✓";
+    pill.classList.add("signed");
+    var s = document.getElementById("rlSummary");
+    s.textContent = "Signed. The release PDF and your ID land inside this appointment — your artist sees the green check on their calendar before you arrive.";
+    s.classList.add("show");
+  });
+
+  /* ---------- Payment: live balance ---------- */
+  function payCalc(){
+    var total = parseFloat(document.getElementById("payFinal").value) || 0;
+    var tip = parseFloat(document.getElementById("payTip").value) || 0;
+    var due = Math.max(0, total - 100) + tip;
+    document.getElementById("payBalance").textContent = "$" + due.toLocaleString();
+  }
+  document.getElementById("payFinal").addEventListener("input", payCalc);
+  document.getElementById("payTip").addEventListener("input", payCalc);
+  payCalc();
+
+  /* ---------- Gift cards ---------- */
+  var gcAmt = 100;
+  function gcRender(){
+    var to = document.getElementById("gcTo").value.trim();
+    var from = document.getElementById("gcFrom").value.trim();
+    var msg = document.getElementById("gcMsg").value.trim();
+    document.getElementById("gcToOut").textContent = to ? "For " + to : "For someone";
+    document.getElementById("gcFromOut").textContent = from ? "From " + from : "";
+    document.getElementById("gcMsgOut").textContent = msg ? "“" + msg + "”" : "";
+    document.getElementById("gcAmtOut").textContent = "$" + gcAmt;
+    document.getElementById("gcBuyAmt").textContent = "$" + gcAmt;
+  }
+  ["gcTo","gcFrom","gcMsg"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", gcRender);
+  });
+  document.querySelectorAll(".gc-amt").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".gc-amt").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      document.getElementById("gcCustom").value = "";
+      gcAmt = parseInt(b.getAttribute("data-amt"), 10);
+      gcRender();
+    });
+  });
+  document.getElementById("gcCustom").addEventListener("input", function(){
+    var v = parseFloat(this.value);
+    if (!isNaN(v) && v > 0){
+      document.querySelectorAll(".gc-amt").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      gcAmt = Math.round(v);
+      gcRender();
+    }
+  });
+  document.getElementById("gcBuy").addEventListener("click", function(){
+    var to = document.getElementById("gcTo").value.trim() || "your recipient";
+    var s = document.getElementById("gcSummary");
+    s.textContent = "A $" + gcAmt + " card for " + to + " — at checkout it pays through Stripe and the card generates instantly with its own code and balance in the shop ledger.";
+    s.classList.add("show");
+  });
+  gcRender();
+})();
+</script>
+</body>
+</html>
