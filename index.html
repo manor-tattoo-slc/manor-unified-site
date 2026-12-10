@@ -367,7 +367,7 @@
   .seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-weight:700;font-size:15px;color:var(--ink-2);min-height:2.5rem}
   .seg button[aria-pressed="true"]{background:var(--dark);color:#f2ead6}
 
-  /* ================= Plug-in note (Beta stand-ins) ================= */
+  /* ================= Coming-soon note ================= */
   .plug-note{font-size:13.5px;color:var(--ink-2);background:var(--paper-2);border:1px dashed var(--line);border-radius:10px;padding:9px 14px;margin-top:14px;max-width:660px}
   .plug-note strong{color:#7a5b12}
 
@@ -731,7 +731,7 @@
   <section class="view" id="view-touchup" aria-label="Touch-up request">
     <div class="wrap">
       <div class="page-head">
-        <h2>Request a Touch-Up</h2>
+        <h2>Request a Touch-Up<span class="beta-tag">Beta</span></h2>
         <p class="sub">Healed piece need a little love? Send us a photo of how it looks today and we'll get you back in with your artist.</p>
       </div>
       <form class="form-card" id="touchupForm">
@@ -771,7 +771,7 @@
       <div class="page-head">
         <h2>Book Your Session<span class="beta-tag">Beta</span></h2>
         <p class="sub">Tattoo, piercing, or consultation — pick your service, who you'd like, a day, and a time. Everything from your estimate carries over, so there's nothing to re-type.</p>
-        <p class="plug-note"><strong>Beta preview:</strong> look around and tap through it — nothing is booked or charged here yet. The finished booking system plugs in right here when it's ready.</p>
+        <p class="plug-note"><strong>Coming soon:</strong> online booking is almost ready — nothing is booked or charged here yet. To book today, call or text us at (385) 645-4072.</p>
       </div>
       <div class="book-grid" id="bkStep1">
         <div style="display:grid;gap:16px">
@@ -836,9 +836,9 @@
           <dl id="bkReviewSummary"></dl>
         </aside>
         <div class="book-panel" id="bkProjectPanel">
-          <div class="book-panel-head"><h3>Your tattoo</h3><button type="button" class="see-work" id="bkProjPreview">Preview: came from a tattoo request</button></div>
+          <div class="book-panel-head"><h3>Your tattoo</h3></div>
           <div class="bk-proj">
-            <p class="bk-from-request" id="bkProjSource" hidden><strong>From your tattoo request</strong> — check it and change anything that's wrong. <span style="color:var(--ink-2)">(Beta sample — in the finished system this fills in from your actual request or bid, photos included, so you never re-type it.)</span></p>
+            <p class="bk-from-request" id="bkProjSource" hidden><strong>From your tattoo request</strong> — check it and change anything that's wrong.</p>
             <p class="book-hint" id="bkProjHint" style="margin:0">Tell your artist about the piece. Coming from a tattoo request or a bid? This will already be filled in for you.</p>
             <label>Tattoo description <span class="req">*</span><textarea id="bkProjDesc" placeholder="Tell us about the piece you're imagining…"></textarea></label>
             <div class="bk-info-grid">
@@ -873,18 +873,18 @@
         <div>
           <button type="button" class="btn bk-continue" id="bkPay" disabled>Pay deposit</button>
           <p class="bk-pay-missing" id="bkPayMissing"></p>
-          <p class="book-hint" id="bkPayNote" style="text-align:center">Beta preview — no payment is attached yet, and nothing will be charged or booked.</p>
+          <p class="book-hint" id="bkPayNote" style="text-align:center">Online payment is coming soon — nothing will be charged or booked here yet.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= RELEASE FORM (live — posts to the shop's release backend) ================= -->
+  <!-- ================= RELEASE FORM (live — live) ================= -->
   <section class="view" id="view-release" aria-label="Release form">
     <div class="wrap">
       <div class="page-head">
         <h2>Release Form</h2>
-        <p class="sub">The shop's real tattoo &amp; piercing release. Fill it out, add a photo of your ID, and sign — no account or sign-in needed. When you submit, a copy of your signed release PDF is emailed to you and filed with the shop.</p>
+        <p class="sub">Fill it out, add a photo of your ID, and sign — no account or sign-in needed. When you submit, a copy of your signed release is emailed to you.</p>
       </div>
 
       <div class="form-card" id="rlCard">
@@ -1042,7 +1042,7 @@
     <div class="wrap">
       <div class="page-head">
         <h2>Gift Cards<span class="beta-tag">Beta</span></h2>
-        <p class="sub">Made by the shop, for the shop. Pick an amount, write who it's for and a special message, and the card is generated the moment you pay — Manor branding and all.</p>
+        <p class="sub">Pick an amount, write who it's for and a special message. Online gift cards are coming soon — until then, call or text us at (385) 645-4072 or stop by the shop.</p>
       </div>
       <div class="gc-grid">
         <form class="form-card" style="margin:0">
@@ -1090,9 +1090,9 @@
             <p class="gc-to" id="gcToOut">For Maya</p>
             <p class="gc-msg" id="gcMsgOut">“Happy birthday — can't wait to see it healed!”</p>
             <p style="font-size:13.5px;color:#cfc4a4;margin-top:6px" id="gcFromOut">From John</p>
-            <p class="gc-code">CODE MANOR-XXXX-XXXX · generated at purchase · balance tracked by the shop · redeemable in-shop</p>
+            <p class="gc-code">Redeemable in-shop at The Manor Tattoo SLC</p>
           </div>
-          <p style="font-size:14px;color:var(--ink-2);margin-top:14px">Delivered by email and printable. When the card is used, the balance comes off automatically at checkout — no paper certificates, no double-spending.</p>
+          <p style="font-size:14px;color:var(--ink-2);margin-top:14px">Delivered by email and printable, and redeemable toward tattoos and piercings at the shop.</p>
         </div>
       </div>
     </div>
@@ -1292,7 +1292,7 @@
     else if (a.flash) h += '<span class="chip">Flash at times</span>';
     return h;
   }
-  /* Short one-line taglines shown on the artist cards (the long Wix bios live on each artist's page) */
+  /* Short one-line taglines shown on the artist cards (the long bios live on each artist's page) */
   var TAGLINES = {
     box:"Traditional & Black and Grey Illustrative",
     fabio:"Master Tattoo Artist",
@@ -1683,9 +1683,7 @@
   });
   selectArticle(ARTICLES[0].id);
 
-  /* ---------- Touch-up photos: real picker + previews (Beta — files
-     stay in the browser; the send connection comes with the other
-     system connections) ---------- */
+  /* ---------- Touch-up photos: real picker + previews  ---------- */
   var tuPhotoFiles = [];
   function tuRenderPhotos(){
     var box = document.getElementById("tuPreviews");
@@ -1721,13 +1719,13 @@
     var name = document.getElementById("tuName").value.trim();
     var artist = tuArtist.value;
     var s = document.getElementById("tuSummary");
-    s.textContent = "Ready to send" + (name ? " for " + name : "") + (tuPhotoFiles.length ? " with " + tuPhotoFiles.length + (tuPhotoFiles.length === 1 ? " photo" : " photos") : "") + (artist ? " — " + artist + " gets it on their personal link, with your original photos and dates already attached." : " — pick your original artist above and we'll route it to them.");
+    s.textContent = "Online touch-up requests are coming soon — nothing was sent yet. To request one today, call or text us at (385) 645-4072" + (artist ? " and we'll get you back in with " + artist + "." : ".");
     s.classList.add("show");
   });
 
   /* ---------- Booking (Beta preview — nothing is booked or charged) ----------
      Tattoo deposit tiers and piercing prices/times mirror the shop's public
-     Acuity page, checked Dec 10, 2026. Public tattoo lengths are whole
+     current booking page. Public tattoo lengths are whole
      hours (plus Small tattoo); a bid booking link can preselect an exact
      quoted half-hour length behind the scenes later. "Any available" exists
      for piercing only — round-robin among available piercers happens in the
@@ -1756,7 +1754,7 @@
     ["Tongue piercing",10,"$60"],["Vertical labret piercing",10,"$70"]
   ];
   var BK_FRIDAY = ["Ear lobe piercing","Eyebrow piercing","Lip piercing","Navel piercing","Nostril piercing","Septum piercing","Tongue piercing"];
-  /* Consultation types/durations mirror the shop's public Acuity page,
+  /* Consultation types/durations mirror the shop's current booking,
      checked Dec 10, 2026: in-person Free Consultation 30 min, Phone 30,
      Email 10, Text 10 — no price on any of them. Who offers what is the
      setup the shop confirmed Dec 6, 2026 (Luz text only, deliberately;
@@ -1935,7 +1933,7 @@
     btn.disabled = m.length > 0;
     bkEl("bkMissing").textContent = m.length ? "Pick " + m.join(", ") + " to continue." : "";
   }
-  /* Agreement text copied from the shop's current Acuity forms, read
+  /* Agreement text from the shop's current booking forms, read
      Dec 10, 2026. Old brand/location-check lines dropped; terms unchanged. */
   var BK_TATTOO_TERMS = "<ul>" +
     "<li>Your deposit is <strong>nonrefundable</strong> and comes off the final price of your tattoo.</li>" +
@@ -1952,7 +1950,7 @@
     "<li>If your piercer is no longer at the studio, your deposit can transfer to another artist here.</li>" +
     "<li>You must be <strong>18 or older</strong> with a valid government-issued photo ID.</li></ul>" +
     "<p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
-  /* Consultation terms from the shop's Acuity consultation form (extracted
+  /* Consultation terms from the shop's consultation form (extracted
      Nov 12, 2026), shortened in the same style. Consultations are free
      today; the fee lines stay so a paid consultation is already covered. */
   var BK_CONSULT_TERMS = "<ul>" +
@@ -2002,31 +2000,6 @@
       bkEl("bkProjPreviews").appendChild(img);
     });
   });
-  /* Beta demo of production behavior: arriving from a tattoo request or a
-     bid carries the whole project over — description, placement, size,
-     color, and reference photos — still editable, never re-typed. */
-  bkEl("bkProjPreview").addEventListener("click", function(){
-    var on = bkEl("bkProjSource").hidden;
-    bkEl("bkProjSource").hidden = !on;
-    bkEl("bkProjHint").hidden = on;
-    bkEl("bkProjPreview").textContent = on ? "Preview: booking from scratch" : "Preview: came from a tattoo request";
-    if (on){
-      bkEl("bkProjDesc").value = "Raven with peonies and a small crescent moon, fine line with soft shading. I'd like it to flow with my arm.";
-      bkEl("bkProjPlacement").value = "Left forearm, outer";
-      bkEl("bkProjSize").value = "About 6 inches";
-      bkEl("bkProjColor").value = "Black & grey";
-      bkEl("bkProjLinks").value = "";
-      var a = ARTISTS.filter(function(x){ return x.name === bk.artist; })[0] || ARTISTS[0];
-      bkEl("bkProjPreviews").innerHTML = a.pieces.slice(0, 2).map(function(pc){
-        return '<img src="assets/work/' + pc[0] + '.jpg" alt="Beta stand-in for a reference photo from your tattoo request">';
-      }).join("");
-    } else {
-      ["bkProjDesc","bkProjPlacement","bkProjSize","bkProjColor","bkProjLinks"].forEach(function(id){ bkEl(id).value = ""; });
-      bkEl("bkProjPhotos").value = "";
-      bkEl("bkProjPreviews").innerHTML = "";
-    }
-    bkPayState();
-  });
   function bkShowReview(){
     var tattoo = bk.service === "tattoo", consult = bk.service === "consultation";
     bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : consult ? "Review & book your consultation" : "Review & payment";
@@ -2051,8 +2024,8 @@
     bkEl("bkPay").textContent = consult ? "Book free consultation (Beta)"
       : (tattoo ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount()) + " (Beta)";
     bkEl("bkPayNote").textContent = consult
-      ? "Beta preview — nothing will be booked yet, and consultations are free."
-      : "Beta preview — no payment is attached yet, and nothing will be charged or booked.";
+      ? "Online booking is coming soon — nothing will be booked here yet. Consultations are free."
+      : "Online payment is coming soon — nothing will be charged or booked here yet.";
     bkPayState();
     bkEl("bkStep1").hidden = true;
     bkEl("bkStep2").hidden = false;
@@ -2065,8 +2038,8 @@
   bkEl("bkAgree").addEventListener("change", bkPayState);
   bkEl("bkPay").addEventListener("click", function(){
     bkEl("bkPayNote").textContent = bk.service === "consultation"
-      ? "That's the end of the Beta test — in the finished system this books the consultation, puts it on your artist's calendar with your tattoo info and photos attached, opens your chat with them, and sets up confirmations and reminders automatically. Nothing was booked."
-      : "That's the end of the Beta test — in the finished system this is where the card payment happens, then your calendar appointment, confirmations, release-form link, and reminders are set up automatically. Nothing was charged or booked.";
+      ? "Online consultation booking is coming soon — nothing was booked. To set one up today, call or text us at (385) 645-4072."
+      : "Online booking is coming soon — nothing was charged or booked. To book today, call or text us at (385) 645-4072.";
   });
 
   var cal = document.getElementById("bkCal");
@@ -2109,12 +2082,12 @@
   setBookingArtist("Tyco");
   bkSummary();
 
-  /* ---------- Release form (live): posts to the shop's Apps Script backend ---------- */
+  /* ---------- Release form (live): live ---------- */
   var RL_ENDPOINT = "https://script.google.com/macros/s/AKfycbx1nOKLU8bydzXLG5dizIwy_3sPM9X7jwDQvHjzctaowZL_7LvxKHNjxn6ElqaBI2o/exec";
   var RL_ARTISTS = ["Box","Fabio","Hans","Luz","Melissa","Nyx","Philan (guest)","Rafael","Stivens","Tyco","Not sure yet"];
   var RL_ID_AGREEMENT = "I AGREE TO THE PHOTOCOPYING OR PHOTOGRAPHING OF MY IDENTIFICATION FOR THE PROTECTION OF SALT LAKE TATTOOING AND PIERCING INC.. I ALSO UNDERSTAND THAT THESE FILES ARE TO BE KEPT CONFIDENTIAL EXCEPT AND ONLY TO BE SHOWN TO THE PARENTS OF MINORS, OFFICERS OF THE LAW OR LEGAL REPRESENTATIVES AS THE RESULT OF LEGAL CONCERNS.";
   var RL_FINAL_CONSENT = "I agree that I have read and understand this form, that the information I have provided is true and complete, and that I consent to the procedure described above.";
-  /* Release + daily item labels: byte-identical to the backend's expected labels (the endpoint positions answers by label). */
+  /* Release + daily item labels: labels must stay exact. */
   var RL_TATTOO_LABELS = [
     "THIS FORM IS FOR THE CONSENT TO APPLICATION OF A TATTOO, AND RELEASE AND WAIVER OF ALL CLAIMS ASSOCIATED TO RECEIVING A TATTOO. BY CONTINUING TO COMPLETE AND SIGN THIS FORM I AGREE TO ALL THE TERMS AND CONDITIONS STATED BELOW.",
     "I acknowledge that by completing this form, I have been given the opportunity to ask any and all questions concerning the procedure and related risks and have received answers to my satisfaction.",
@@ -2396,21 +2369,20 @@
         if (res.status === 200 && parsed && parsed.ok === true) {
           rl.step = "done";
           rlEl("rlDoneMsg").textContent = "Thanks, " + payload.firstName + ". Your release is on file — your artist can look it up by name to confirm.";
-          rlEl("rlDoneEmail").textContent = "A copy of your signed release has been emailed to you at " + payload.email + ", and a copy went to the shop as well. The signed PDF is also filed in the shop's “New Tattoo Release Forms” folder.";
+          rlEl("rlDoneEmail").textContent = "A copy of your signed release has been emailed to you at " + payload.email + ".";
           rlSetError(null);
           rlRender();
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
-          var detail = (parsed && (parsed.error || parsed.message)) || text.slice(0, 200) || "No response from the shop's system.";
-          next.disabled = false;
+            next.disabled = false;
           next.textContent = "Submit release form";
-          rlSetError("Your release could not be sent (" + detail + "). Please try again — if it keeps failing, let the front desk know and they'll help you sign on paper.");
+          rlSetError("Your release could not be sent. Please try again — if it keeps failing, let the front desk know and they'll help you sign on paper.");
         }
       });
     }).catch(function(){
       next.disabled = false;
       next.textContent = "Submit release form";
-      rlSetError("Your release could not be sent — the connection to the shop's system failed. Please check your connection and try again; if it keeps failing, let the front desk know.");
+      rlSetError("Your release could not be sent — Please check your connection and try again; if it keeps failing, let the front desk know.");
     });
   }
   function rlReset(){
@@ -2594,7 +2566,7 @@
   document.getElementById("gcBuy").addEventListener("click", function(){
     var to = document.getElementById("gcTo").value.trim() || "your recipient";
     var s = document.getElementById("gcSummary");
-    s.textContent = "A $" + gcAmt + " card for " + to + " — at checkout it pays through Stripe and the card generates instantly with its own code and balance in the shop ledger.";
+    s.textContent = "Online gift cards are coming soon — nothing was charged. To buy a $" + gcAmt + " card for " + to + " today, call or text us at (385) 645-4072 or stop by the shop.";
     s.classList.add("show");
   });
   gcRender();
