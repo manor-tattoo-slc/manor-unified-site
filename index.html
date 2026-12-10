@@ -58,6 +58,9 @@
   .site-nav{border-top:1px solid rgba(201,162,75,.28)}
   .site-nav button{border:0;background:transparent;color:#e9e0c6;font-weight:600;font-size:14.5px;padding:7px 12px;border-radius:999px;min-height:2.35rem}
   .site-nav button:hover{background:rgba(255,255,255,.09)}
+  .site-nav a.nav-link{color:#e9e0c6;font-weight:600;font-size:14.5px;padding:7px 12px;border-radius:999px;min-height:2.35rem;text-decoration:none;display:inline-flex;align-items:center;box-sizing:border-box}
+  .site-nav a.nav-link:hover{background:rgba(255,255,255,.09)}
+  .more-menu a.nav-link{display:flex;justify-content:space-between;gap:10px;text-align:left;border-radius:8px;padding:9px 12px;width:100%}
   .site-nav button[aria-current="page"]{background:var(--gold);color:#221a05}
   .nav-badge{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.18);color:#ffe1a1;border-radius:999px;padding:2px 6px;margin-left:5px;vertical-align:2px;white-space:nowrap}
   .site-nav button[aria-current="page"] .nav-badge{background:rgba(34,26,5,.16);color:#5c4405}
@@ -81,6 +84,7 @@
     .mobile-panel.open{display:grid;gap:2px;max-width:1160px;margin:0 auto;padding:4px 14px 12px}
     .mobile-panel button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-size:15.5px;padding:9px 12px;width:100%;border-radius:10px}
     .mobile-panel button .nav-badge{margin-left:0}
+    .mobile-panel a.nav-link{display:flex;justify-content:space-between;gap:10px;text-align:left;font-size:15.5px;padding:9px 12px;width:100%;border-radius:10px}
   }
   @media (max-width:400px){
     .nav-mobile{gap:1px;padding:4px 3px;flex-wrap:nowrap}
@@ -215,6 +219,12 @@
   .sig-wrap{border:1.5px dashed var(--line);border-radius:10px;background:#fff}
   #sigPad{width:100%;height:150px;display:block;touch-action:none;cursor:crosshair}
   .upload-box{border:1.5px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--ink-2);font-size:14.5px;background:#fff}
+  label.upload-box{display:block;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:600}
+  label.upload-box:hover{border-color:var(--gold);color:var(--ink)}
+  .tu-previews{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+  .tu-thumb{position:relative;width:92px;height:92px}
+  .tu-thumb img{width:92px;height:92px;object-fit:cover;border-radius:9px;border:1px solid var(--line);display:block}
+  .tu-thumb button{position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;line-height:1;cursor:pointer;padding:0}
   .summary-line{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;display:none}
   .summary-line.show{display:block}
   .money-rows{display:grid;gap:9px;margin:6px 0 4px}
@@ -377,12 +387,6 @@
   .lb-next{right:12px;top:50%;transform:translateY(-50%)}
   @media (max-width:560px){ .lb-prev{left:6px} .lb-next{right:6px} }
 
-  /* ================= Merch ================= */
-  .merch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:50px}
-  @media (max-width:820px){ .merch-grid{grid-template-columns:1fr} }
-  .merch-item{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:22px;box-shadow:0 4px 14px rgba(30,22,8,.06)}
-  .merch-item h3{font-size:20px;margin-bottom:6px}
-  .merch-item p{color:var(--ink-2);font-size:15px}
 
   /* ================= Footer ================= */
   .site-footer{background:var(--dark);color:#cfc4a4;margin-top:0}
@@ -396,6 +400,8 @@
   .site-footer nav{display:grid;gap:6px}
   .site-footer nav button{background:none;border:0;color:#cfc4a4;font-size:14.5px;text-align:left;padding:2px 0;min-height:0;cursor:pointer}
   .site-footer nav button:hover{color:#fff}
+  .site-footer nav a{color:#cfc4a4;font-size:14.5px;padding:2px 0;text-decoration:none}
+  .site-footer nav a:hover{color:#fff;text-decoration:none}
   .foot-bottom{border-top:1px solid rgba(201,162,75,.25);padding:13px 0 calc(13px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));font-size:13px;color:#8d8163}
   .foot-bottom .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;padding-top:0;padding-bottom:0}
 
@@ -435,7 +441,7 @@
       <span class="more-wrap" id="moreWrap">
         <button type="button" class="more-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false">More <span class="caret" aria-hidden="true">▾</span></button>
         <span class="more-menu" role="menu">
-          <button type="button" data-nav="merch" role="menuitem">Merch <span class="nav-badge">Beta</span></button>
+          <a class="nav-link" href="https://the-manor-tattoo-slc.printify.me" target="_blank" rel="noopener" role="menuitem">Merch</a>
           <button type="button" data-nav="release" role="menuitem">Release Form</button>
           <button type="button" data-nav="touchup" role="menuitem">Touch-Ups</button>
         </span>
@@ -454,7 +460,7 @@
       <button type="button" data-nav="request">Get an Estimate</button>
       <button type="button" data-nav="booking">Booking <span class="nav-badge">Beta</span></button>
       <button type="button" data-nav="giftcards">Gift Cards <span class="nav-badge">Beta</span></button>
-      <button type="button" data-nav="merch">Merch <span class="nav-badge">Beta</span></button>
+      <a class="nav-link" href="https://the-manor-tattoo-slc.printify.me" target="_blank" rel="noopener">Merch</a>
       <button type="button" data-nav="articles">Articles</button>
       <button type="button" data-nav="release">Release Form</button>
       <button type="button" data-nav="touchup">Touch-Ups</button>
@@ -743,8 +749,11 @@
           <p class="hint">We recommend letting your tattoo heal for at least a month before requesting a touch-up.</p>
         </div>
         <div class="field">
-          <span class="flabel">Photo of the piece today</span>
-          <div class="upload-box">Choose a photo — good light, straight-on, no filter</div>
+          <span class="flabel">Photos of the piece today</span>
+          <label class="upload-box" for="tuPhotos">Choose photos — good light, straight-on, no filter</label>
+          <input type="file" id="tuPhotos" accept="image/*" multiple hidden>
+          <div class="tu-previews" id="tuPreviews"></div>
+          <p class="hint" id="tuPhotoCount" role="status"></p>
         </div>
         <div class="field">
           <label for="tuNotes">Anything we should know?</label>
@@ -1043,7 +1052,7 @@
           </div>
           <div class="field">
             <label for="gcFrom">From</label>
-            <input type="text" id="gcFrom" value="Jake" maxlength="40">
+            <input type="text" id="gcFrom" value="John" maxlength="40">
           </div>
           <div class="field">
             <label for="gcMsg">Special message</label>
@@ -1080,7 +1089,7 @@
             <div class="gc-amt-big" id="gcAmtOut">$100</div>
             <p class="gc-to" id="gcToOut">For Maya</p>
             <p class="gc-msg" id="gcMsgOut">“Happy birthday — can't wait to see it healed!”</p>
-            <p style="font-size:13.5px;color:#cfc4a4;margin-top:6px" id="gcFromOut">From Jake</p>
+            <p style="font-size:13.5px;color:#cfc4a4;margin-top:6px" id="gcFromOut">From John</p>
             <p class="gc-code">CODE MANOR-XXXX-XXXX · generated at purchase · balance tracked by the shop · redeemable in-shop</p>
           </div>
           <p style="font-size:14px;color:var(--ink-2);margin-top:14px">Delivered by email and printable. When the card is used, the balance comes off automatically at checkout — no paper certificates, no double-spending.</p>
@@ -1089,30 +1098,6 @@
     </div>
   </section>
 
-  <!-- ================= MERCH ================= -->
-  <section class="view" id="view-merch" aria-label="Merch">
-    <div class="wrap">
-      <div class="page-head">
-        <h2>Merch<span class="beta-tag">Beta</span></h2>
-        <p class="sub">Manor gear is on its way to this page — apparel, prints, and aftercare, sold right here on the site.</p>
-        <p class="plug-note"><strong>Beta preview:</strong> the shop's merch plugs in here — product photos, prices, and checkout land with the store launch.</p>
-      </div>
-      <div class="merch-grid" style="margin-top:18px">
-        <div class="merch-item">
-          <h3>Apparel</h3>
-          <p>Manor tees and hoodies with the badge — the same artwork as the sign out front.</p>
-        </div>
-        <div class="merch-item">
-          <h3>Prints &amp; Flash</h3>
-          <p>Art prints and flash sheets from the resident artists, when they put them up.</p>
-        </div>
-        <div class="merch-item">
-          <h3>Aftercare</h3>
-          <p>The aftercare the shop sends you home with, restocked here for healing pieces.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= ARTICLES INDEX ================= -->
   <section class="view" id="view-articles" aria-label="Articles">
@@ -1171,7 +1156,7 @@
         <button type="button" data-nav="request">Get an Estimate</button>
         <button type="button" data-nav="booking">Book Online</button>
         <button type="button" data-nav="giftcards">Gift Cards</button>
-        <button type="button" data-nav="merch">Merch</button>
+        <a href="https://the-manor-tattoo-slc.printify.me" target="_blank" rel="noopener">Merch</a>
         <button type="button" data-nav="release">Release Form</button>
         <button type="button" data-nav="touchup">Touch-Ups</button>
       </nav>
@@ -1589,7 +1574,8 @@
         ["p","Thinking about a piece with Nyx? Send us your idea through the estimate form — and tell us the story behind it, as much or as little of it as you want to share. He'll take it from there."]
       ] },
     { id:"apprenticeship-portfolio", title:"Drawing Your Way In: How to Build a Portfolio for a Tattoo Apprenticeship",
-      date:"November 23, 2026", author:"SLC Ink Office", cover:null, coverAlt:"",
+      date:"November 23, 2026", author:"SLC Ink Office", cover:"assets/work/box-seraphim-full-back-wings-tattoo.jpg",
+      coverAlt:"Box's seraphim full-back tattoo, eyes on the wings — the drawing skill a portfolio has to show",
       excerpt:"Every tattoo artist you admire started the same way: not with a machine, but with a pencil and a stack of drawings nobody had asked for yet.",
       body:[
         ["p","Every tattoo artist you admire started the same way: not with a machine, but with a pencil and a stack of drawings nobody had asked for yet."],
@@ -1613,7 +1599,8 @@
       ] }
     ,
     { id:"tattooing-in-utah", title:"Tattooing in Utah: History, Culture & Haunted Lore",
-      date:"November 6, 2026", author:"SLC Tattoos", cover:null, coverAlt:"",
+      date:"November 6, 2026", author:"SLC Tattoos", cover:"assets/work/fabio-red-rock-canyon-color-arm-tattoo.jpg",
+      coverAlt:"A color Delicate Arch and red rock canyon tattoo by Fabio — Utah landscape worn on skin",
       excerpt:"On paper, Utah should not be tattoo country. This is the Beehive State — a place built on industry, modesty, and pioneer restraint, where the dominant faith has historically counseled against marking the body at all.",
       body:[
         ["p","On paper, Utah should not be tattoo country. This is the Beehive State — a place built on industry, modesty, and pioneer restraint, where the dominant faith has historically counseled against marking the body at all. And yet: drive down State Street in Salt Lake City and you'll pass shop after shop, and every year hundreds of artists from around the world set up at the Salt Palace for the Salt Lake City International Tattoo Convention. There's even a claim that floats around local tattoo culture — repeated in a University of Utah–hosted essay on the city's tattoo scene — that Salt Lake is, per capita, one of the most tattooed cities in North America."],
@@ -1696,12 +1683,45 @@
   });
   selectArticle(ARTICLES[0].id);
 
+  /* ---------- Touch-up photos: real picker + previews (Beta — files
+     stay in the browser; the send connection comes with the other
+     system connections) ---------- */
+  var tuPhotoFiles = [];
+  function tuRenderPhotos(){
+    var box = document.getElementById("tuPreviews");
+    box.innerHTML = "";
+    tuPhotoFiles.forEach(function(item, i){
+      var thumb = document.createElement("span"); thumb.className = "tu-thumb";
+      var img = document.createElement("img");
+      img.src = item.url; img.alt = "Touch-up photo " + (i + 1) + " preview";
+      var rm = document.createElement("button");
+      rm.type = "button"; rm.textContent = "×";
+      rm.setAttribute("aria-label", "Remove photo " + (i + 1));
+      rm.addEventListener("click", function(){
+        URL.revokeObjectURL(item.url);
+        tuPhotoFiles.splice(i, 1);
+        tuRenderPhotos();
+      });
+      thumb.appendChild(img); thumb.appendChild(rm); box.appendChild(thumb);
+    });
+    document.getElementById("tuPhotoCount").textContent = tuPhotoFiles.length
+      ? tuPhotoFiles.length + (tuPhotoFiles.length === 1 ? " photo" : " photos") + " attached — tap the box to add more, × to remove one."
+      : "";
+  }
+  document.getElementById("tuPhotos").addEventListener("change", function(e){
+    Array.prototype.forEach.call(e.target.files, function(file){
+      tuPhotoFiles.push({ file:file, url:URL.createObjectURL(file) });
+    });
+    e.target.value = "";
+    tuRenderPhotos();
+  });
+
   /* ---------- Touch-up summary ---------- */
   document.getElementById("tuSubmit").addEventListener("click", function(){
     var name = document.getElementById("tuName").value.trim();
     var artist = tuArtist.value;
     var s = document.getElementById("tuSummary");
-    s.textContent = "Ready to send" + (name ? " for " + name : "") + (artist ? " — " + artist + " gets it on their personal link, with your original photos and dates already attached." : " — pick your original artist above and we'll route it to them.");
+    s.textContent = "Ready to send" + (name ? " for " + name : "") + (tuPhotoFiles.length ? " with " + tuPhotoFiles.length + (tuPhotoFiles.length === 1 ? " photo" : " photos") : "") + (artist ? " — " + artist + " gets it on their personal link, with your original photos and dates already attached." : " — pick your original artist above and we'll route it to them.");
     s.classList.add("show");
   });
 
@@ -1739,7 +1759,7 @@
   /* Consultation types/durations mirror the shop's public Acuity page,
      checked Dec 10, 2026: in-person Free Consultation 30 min, Phone 30,
      Email 10, Text 10 — no price on any of them. Who offers what is the
-     setup Jake confirmed Dec 6, 2026 (Luz text only, deliberately;
+     setup the shop confirmed Dec 6, 2026 (Luz text only, deliberately;
      Fabio and Tyco in person only; everyone but Luz has in-person).
      A missing type is an artist's choice, never a gap to "fix". */
   var BK_CONSULT_TYPES = {
