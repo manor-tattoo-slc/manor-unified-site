@@ -2293,9 +2293,14 @@
     }
     box.innerHTML = "<h3>Checking your test payment…</h3><p class=\"book-hint\">Waiting for Stripe to confirm — the return trip alone never confirms a booking.</p>";
     bkTestPost("/bookings/status", { ref:ref }).then(function(d){
-      if (d.status === "Confirmed"){
+      if (d.status === "Confirmed" && !d.googleSynced && !d.googleSyncWarning && (tries || 0) < 15){
+        box.innerHTML = "<h3>Test payment confirmed — putting it on your Google calendar…</h3><p class=\"book-hint\">One moment.</p>";
+        setTimeout(function(){ bkTestStatus(ref, state, (tries || 0) + 1); }, 2000);
+      } else if (d.status === "Confirmed"){
         box.innerHTML = "<h3>Test booking recorded ✓</h3><p class=\"book-hint\"><strong>" + d.ref + "</strong> · Nyx · " + d.hours + " hour" + (d.hours === 1 ? "" : "s") +
-          " · " + d.startLabel + " · $" + d.deposit + " test deposit paid. No real money moved, and no text or email is sent for test bookings yet — confirmations and reminders are the next build step.</p>";
+          " · " + d.startLabel + " · $" + d.deposit + " test deposit paid. No real money moved. " +
+          (d.googleSynced ? "It is on your Google calendar now, titled TEST — check there to see it. " : "The Google calendar copy has not landed yet — the auto-resync retries every 10 minutes; tell Mo if it never appears. ") +
+          "No text or email is sent yet — confirmations and reminders are the next build step.</p>";
       } else if ((tries || 0) < 15){
         setTimeout(function(){ bkTestStatus(ref, state, (tries || 0) + 1); }, 2000);
       } else {
