@@ -279,6 +279,15 @@
   .dark-form .field .hint{color:#a99c76}
   .dark-form .upload-box{background:#241d10;border-color:#4a3d1e;color:#cfc4a4}
   .dark-form .btn{width:100%;margin-top:6px}
+  .dark-form .inactive-note{border:1px solid rgba(201,162,75,.55);background:#241d10;border-radius:10px;padding:13px 15px;margin:-6px 0 22px;color:#e9e1cb;font-size:14.5px}
+  .dark-form .inactive-note a{color:var(--gold);font-weight:700}
+  .dark-form .field input[type="file"]{width:100%;border:1px dashed #4a3d1e;border-radius:10px;padding:13px;font:inherit;background:#241d10;color:#f2ead6}
+  .dark-form .rq-previews{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+  .dark-form .rq-previews img{width:92px;height:92px;object-fit:cover;border-radius:9px;border:1px solid #4a3d1e}
+  .dark-form .rq-under18{border:1px solid rgba(201,162,75,.55);background:#241d10;border-radius:10px;padding:14px 16px;color:#e9e1cb;margin-bottom:18px}
+  .dark-form .rq-contact-title{margin-top:30px}
+  .dark-form .btn:disabled{opacity:.45;cursor:not-allowed}
+  [hidden]{display:none!important}
 
   /* ================= Booking ================= */
   .book-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;margin:18px 0 50px}
@@ -559,74 +568,123 @@
     <div class="dark-band">
       <div class="wrap">
         <form class="dark-form" id="requestForm">
-          <h2>Your next tattoo starts here!</h2>
+          <h2>Your next tattoo starts here!<span class="beta-tag">Beta</span></h2>
           <p class="intro">Just enter the details of your tattoo idea below — the more you tell us, the better the estimates you get back.</p>
+          <div class="inactive-note"><strong>This website form is not active yet.</strong> Anything typed here stays on this page and is not sent. To send a request now, use the <a href="https://manor-request-system.onrender.com/estimate" target="_blank" rel="noopener">current live tattoo request form</a>.</div>
 
           <div class="field">
             <span class="flabel" id="lbl-age">Are you 18 or older? *</span>
             <div class="radio-row" role="radiogroup" aria-labelledby="lbl-age">
-              <label><input type="radio" name="age" value="yes"> Yes</label>
-              <label><input type="radio" name="age" value="no"> No</label>
+              <label><input type="radio" name="rqIsOver18" value="yes"> Yes</label>
+              <label><input type="radio" name="rqIsOver18" value="no"> No</label>
             </div>
           </div>
-
-          <div class="field">
-            <label for="rqType">Project type *</label>
-            <select id="rqType">
-              <option value="">Choose one…</option>
-              <option>New tattoo</option>
-              <option>Cover-up</option>
-              <option>Rework / touch-up of existing work</option>
-              <option>Continuation of a piece in progress</option>
-            </select>
+          <div id="rqUnder18" class="rq-under18" hidden>
+            We're sorry — the shop cannot tattoo anyone under 18, and we can't take this request.
+            Please come back and send it in once you've turned 18. You're welcome to call us at (385) 645-4072 with any questions.
           </div>
 
-          <div class="field">
-            <label for="rqDesc">Tattoo description *</label>
-            <textarea id="rqDesc" placeholder="Tell us about the piece you're imagining…"></textarea>
-          </div>
+          <div id="rqRestOfForm">
+            <div class="field">
+              <label for="rqType">Project type *</label>
+              <select id="rqType" required>
+                <option value="">Choose one…</option>
+                <option>New tattoo</option>
+                <option>Cover-up</option>
+                <option>Re-work / touch-up of existing tattoo</option>
+                <option>Continuation of a project</option>
+                <option>Other</option>
+              </select>
+            </div>
 
-          <div class="field">
-            <label for="rqDesign">Do you have a design ready? *</label>
-            <select id="rqDesign">
-              <option value="">Choose one…</option>
-              <option>Yes — I have the design</option>
-              <option>I have reference photos</option>
-              <option>No — I need design help</option>
-            </select>
-          </div>
+            <div class="field">
+              <label for="rqDesc">Tattoo description *</label>
+              <textarea id="rqDesc" required placeholder="Tell us about the piece you're imagining…"></textarea>
+            </div>
 
-          <div class="field">
-            <span class="flabel">Reference images</span>
-            <div class="upload-box">Choose files — photos of the design, the placement, or work you like<br><span style="font-size:13px">Large photos are shrunk automatically before sending.</span></div>
-          </div>
+            <div class="field">
+              <label for="rqDesign">Do you have a design ready? *</label>
+              <select id="rqDesign" required>
+                <option value="">Choose one…</option>
+                <option>Yes — I have a design</option>
+                <option>I have reference images</option>
+                <option>No — I need help designing it</option>
+              </select>
+            </div>
 
-          <div class="field">
-            <label for="rqPlacement">Placement &amp; size</label>
-            <input type="text" id="rqPlacement" placeholder="e.g. Left forearm, about 5 inches">
-          </div>
+            <div class="field">
+              <label for="rqImages">Reference images</label>
+              <input type="file" id="rqImages" accept="image/*" multiple>
+              <div class="rq-previews" id="rqPreviews"></div>
+              <p class="hint">Large photos are shrunk automatically before sending.</p>
+            </div>
 
-          <div class="field">
-            <label for="rqArtist">Preferred artist</label>
-            <select id="rqArtist"><option value="">No preference — match me</option></select>
-          </div>
+            <div class="field">
+              <label for="rqReferenceLinks">Reference links</label>
+              <textarea id="rqReferenceLinks" style="min-height:56px" placeholder="Links to reference images or inspiration (optional)"></textarea>
+            </div>
 
-          <div class="field">
-            <label for="rqName">Your name *</label>
-            <input type="text" id="rqName" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="rqPhone">Phone *</label>
-            <input type="tel" id="rqPhone" autocomplete="tel">
-            <p class="hint">Artists send their bids and booking links by text.</p>
-          </div>
-          <div class="field">
-            <label for="rqEmail">Email</label>
-            <input type="email" id="rqEmail" autocomplete="email">
-          </div>
+            <div class="field">
+              <label for="rqPlacement">Placement on the body *</label>
+              <input type="text" id="rqPlacement" required>
+            </div>
 
-          <a class="btn" href="https://manor-request-system.onrender.com/estimate" target="_blank" rel="noopener">Send request</a>
-          <p class="hint" style="text-align:center;margin-top:10px">Submitting opens the shop's live request form with these same fields.</p>
+            <div class="field">
+              <label for="rqSize">Size (approximate, e.g. inches) *</label>
+              <input type="text" id="rqSize" required>
+            </div>
+
+            <div class="field">
+              <label for="rqColor">Color or black &amp; grey *</label>
+              <select id="rqColor" required>
+                <option value="">Choose one…</option>
+                <option>Color</option>
+                <option>Black &amp; grey</option>
+                <option>Both</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="rqTimeline">When would you like to get it done? *</label>
+              <input type="text" id="rqTimeline" required>
+            </div>
+
+            <div class="field">
+              <label for="rqArtist">Preferred artist *</label>
+              <select id="rqArtist" required>
+                <option value="">Choose one…</option>
+                <option>No preference</option>
+                <option>Luz</option><option>Melissa</option><option>Rafael</option>
+                <option>Nyx</option>
+                <option>Stivens</option><option>Hans</option><option>Fabio</option><option>Box</option><option>Tyco</option><option>Philan</option>
+              </select>
+            </div>
+
+            <div class="field" id="rqSourceField">
+              <label for="rqSource">How did you hear about us?</label>
+              <input type="text" id="rqSource">
+            </div>
+
+            <h2 class="rq-contact-title">Your contact info</h2>
+            <p class="intro">Last step — this is where your artist will send your estimate.</p>
+
+            <div class="field">
+              <label for="rqName">Full name *</label>
+              <input type="text" id="rqName" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="rqPhone">Phone *</label>
+              <input type="tel" id="rqPhone" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="rqEmail">Email *</label>
+              <input type="email" id="rqEmail" autocomplete="email" required>
+            </div>
+
+            <button class="btn" type="submit" id="rqSubmitBtn" disabled>Send it!</button>
+            <p class="hint" style="text-align:center;margin-top:10px">Beta only — this website form does not send yet. <a href="https://manor-request-system.onrender.com/estimate" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Use the current live form</a> to send a request now.</p>
+          </div>
         </form>
       </div>
     </div>
@@ -1170,7 +1228,6 @@
   var rqArtist = document.getElementById("rqArtist");
   var tuArtist = document.getElementById("tuArtist");
   ARTISTS.forEach(function(a){
-    var o1 = document.createElement("option"); o1.textContent = a.name; rqArtist.appendChild(o1);
     var o2 = document.createElement("option"); o2.textContent = a.name; tuArtist.appendChild(o2);
   });
 
@@ -1284,6 +1341,94 @@
     setBookingArtist(currentArtist.name);
     show("booking");
   });
+
+  /* ---------- Tattoo request form (matched fields, inactive) ----------
+     This mirrors the live form's local behavior only. It has no submission
+     code and sends nothing; the connection is deliberately left for later. */
+  var rqDetectedSource = null;
+  (function initRequestSource(){
+    var labels = {
+      "ig-bio":"Instagram bio", "ig-story":"Instagram story", "ig-post":"Instagram post",
+      "fb-page":"Facebook page", "google-slc":"Google — SLC Tattoos",
+      "google-manor":"Google — The Manor", "website":"Shop website", "yelp":"Yelp"
+    };
+    var referrers = [
+      ["instagram.com","Instagram"], ["facebook.com","Facebook"], ["fb.com","Facebook"],
+      ["google.","Google"], ["slctattoos.com","Shop website"],
+      ["themanortattoo.com","Shop website"], ["yelp.","Yelp"],
+      ["nextdoor.","Nextdoor"], ["pinterest.","Pinterest"], ["bing.","Bing"],
+      ["duckduckgo.","DuckDuckGo"]
+    ];
+    function labelForTag(tag){
+      var clean = String(tag || "").replace(/[^A-Za-z0-9\- ]/g, "").trim().slice(0, 40);
+      return clean ? (labels[clean.toLowerCase()] || clean) : null;
+    }
+    function sourceFromReferrer(){
+      if (!document.referrer) return null;
+      var host = "";
+      try { host = new URL(document.referrer).hostname || ""; } catch (_) { return null; }
+      if (!host) return null;
+      for (var i = 0; i < referrers.length; i++) {
+        if (host.indexOf(referrers[i][0]) !== -1) return referrers[i][1];
+      }
+      return host;
+    }
+    var params = new URLSearchParams(window.location.search);
+    var explicit = params.get("src") || params.get("utm_source");
+    if (explicit) rqDetectedSource = labelForTag(explicit);
+    if (!rqDetectedSource) {
+      try { rqDetectedSource = sessionStorage.getItem("detectedSource") || null; } catch (_) {}
+    }
+    if (!rqDetectedSource) rqDetectedSource = sourceFromReferrer();
+    if (rqDetectedSource) {
+      try { sessionStorage.setItem("detectedSource", rqDetectedSource); } catch (_) {}
+      document.getElementById("rqSourceField").hidden = true;
+    }
+  })();
+
+  document.querySelectorAll('input[name="rqIsOver18"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      var checked = document.querySelector('input[name="rqIsOver18"]:checked');
+      var no = checked && checked.value === "no";
+      document.getElementById("rqUnder18").hidden = !no;
+      document.getElementById("rqRestOfForm").hidden = !!no;
+    });
+  });
+
+  var rqImagePayloads = [];
+  function rqProcessImage(file){
+    return new Promise(function(resolve){
+      var img = new Image();
+      img.onload = function(){
+        var max = 1600, width = img.width, height = img.height;
+        if (Math.max(width, height) > max) {
+          var scale = max / Math.max(width, height);
+          width = Math.round(width * scale); height = Math.round(height * scale);
+        }
+        var canvas = document.createElement("canvas");
+        canvas.width = width; canvas.height = height;
+        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+        var dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        URL.revokeObjectURL(img.src);
+        resolve({ filename:file.name.replace(/\.[^.]+$/, "") + ".jpg", contentType:"image/jpeg", dataBase64:dataUrl.split(",")[1] });
+      };
+      img.onerror = function(){ resolve(null); };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+  document.getElementById("rqImages").addEventListener("change", function(e){
+    var previews = document.getElementById("rqPreviews");
+    previews.innerHTML = "";
+    rqImagePayloads = [];
+    Array.prototype.forEach.call(e.target.files, function(file){
+      var preview = document.createElement("img");
+      preview.src = URL.createObjectURL(file);
+      preview.alt = "Reference image preview";
+      previews.appendChild(preview);
+      rqProcessImage(file).then(function(payload){ if (payload) rqImagePayloads.push(payload); });
+    });
+  });
+  document.getElementById("requestForm").addEventListener("submit", function(e){ e.preventDefault(); });
 
   /* ---------- Articles: the shop's real posts from the live site ---------- */
   var ARTICLES = [
