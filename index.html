@@ -330,6 +330,16 @@
   @media (max-width:620px){ .bk-info-grid{grid-template-columns:1fr} }
   .bk-info-grid label{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);display:grid;gap:5px}
   .bk-info-grid input{padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:600;background:#fff;color:var(--ink)}
+  .bk-proj{display:grid;gap:13px}
+  .bk-proj label{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);display:grid;gap:5px}
+  .bk-proj input,.bk-proj textarea,.bk-proj select{padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:600;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+  .bk-proj textarea{min-height:84px;resize:vertical}
+  .bk-proj input[type=file]{font-weight:500}
+  .bk-proj .req{color:#7a5b12}
+  .bk-previews{display:flex;flex-wrap:wrap;gap:9px}
+  .bk-previews img{width:92px;height:92px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+  .bk-from-request{font-size:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink)}
+  .bk-pay-missing{font-size:13.5px;color:#7a5b12;font-weight:700;margin-top:8px;text-align:center}
 
   /* ================= Gift cards ================= */
   .gc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin:18px 0 50px}
@@ -751,16 +761,17 @@
     <div class="wrap">
       <div class="page-head">
         <h2>Book Your Session<span class="beta-tag">Beta</span></h2>
-        <p class="sub">Tattoo or piercing — pick your service, who you'd like, a day, and a time. Everything from your estimate carries over, so there's nothing to re-type.</p>
+        <p class="sub">Tattoo, piercing, or consultation — pick your service, who you'd like, a day, and a time. Everything from your estimate carries over, so there's nothing to re-type.</p>
         <p class="plug-note"><strong>Beta preview:</strong> look around and tap through it — nothing is booked or charged here yet. The finished booking system plugs in right here when it's ready.</p>
       </div>
       <div class="book-grid" id="bkStep1">
         <div style="display:grid;gap:16px">
           <div class="book-panel">
-            <h3>1 · Tattoo or piercing?</h3>
+            <h3>1 · What are you booking?</h3>
             <div class="pick-row" id="bkService">
               <button type="button" data-bk-service="tattoo" aria-pressed="true">Tattoo</button>
               <button type="button" data-bk-service="piercing" aria-pressed="false">Piercing</button>
+              <button type="button" data-bk-service="consultation" aria-pressed="false">Consultation</button>
             </div>
           </div>
           <div class="book-panel" id="bkArtistPanel">
@@ -778,7 +789,12 @@
             <select class="bk-select" id="bkPiercing" aria-label="Choose your piercing"></select>
             <p class="book-hint" id="bkPiercingHint">Prices and times match our current booking page.</p>
           </div>
-          <div class="book-panel">
+          <div class="book-panel" id="bkConsultPanel" hidden>
+            <h3>3 · How would you like to consult?</h3>
+            <div class="pick-row" id="bkConsultTypes"></div>
+            <p class="book-hint" id="bkConsultHint"></p>
+          </div>
+          <div class="book-panel" id="bkDayPanel">
             <h3 id="bkDayTitle">4 · Choose a day</h3>
             <div class="cal-head"><strong>December 2026</strong><span style="font-size:13px;color:var(--ink-2)">Open daily 9 AM–10 PM</span></div>
             <div class="cal" id="bkCal" role="group" aria-label="December 2026 calendar"></div>
@@ -800,7 +816,7 @@
           </dl>
           <button type="button" class="btn bk-continue" id="bkContinue" disabled>Continue to deposit</button>
           <p class="bk-missing" id="bkMissing"></p>
-          <p style="font-size:13.5px;color:#a99c76;margin-top:14px">Your release form lives inside this appointment — you'll get a text link to sign it before your session.</p>
+          <p id="bkSumNote" style="font-size:13.5px;color:#a99c76;margin-top:14px">Your release form lives inside this appointment — you'll get a text link to sign it before your session.</p>
         </aside>
       </div>
       <div class="bk-review" id="bkStep2" hidden>
@@ -810,6 +826,26 @@
           <h3>Your appointment</h3>
           <dl id="bkReviewSummary"></dl>
         </aside>
+        <div class="book-panel" id="bkProjectPanel">
+          <div class="book-panel-head"><h3>Your tattoo</h3><button type="button" class="see-work" id="bkProjPreview">Preview: came from a tattoo request</button></div>
+          <div class="bk-proj">
+            <p class="bk-from-request" id="bkProjSource" hidden><strong>From your tattoo request</strong> — check it and change anything that's wrong. <span style="color:var(--ink-2)">(Beta sample — in the finished system this fills in from your actual request or bid, photos included, so you never re-type it.)</span></p>
+            <p class="book-hint" id="bkProjHint" style="margin:0">Tell your artist about the piece. Coming from a tattoo request or a bid? This will already be filled in for you.</p>
+            <label>Tattoo description <span class="req">*</span><textarea id="bkProjDesc" placeholder="Tell us about the piece you're imagining…"></textarea></label>
+            <div class="bk-info-grid">
+              <label>Placement on the body <span class="req">*</span><input id="bkProjPlacement" type="text" placeholder="e.g. Left forearm"></label>
+              <label>Size (approximate, e.g. inches) <span class="req">*</span><input id="bkProjSize" type="text" placeholder="e.g. About 6 inches"></label>
+            </div>
+            <label>Color or black &amp; grey<select id="bkProjColor"><option value="">Choose one…</option><option>Color</option><option>Black &amp; grey</option><option>Both</option><option>Not sure</option></select></label>
+            <label>Reference photos (optional)<input type="file" id="bkProjPhotos" accept="image/*" multiple></label>
+            <div class="bk-previews" id="bkProjPreviews"></div>
+            <label>Reference links (optional)<input id="bkProjLinks" type="text" placeholder="Links to reference images or inspiration"></label>
+          </div>
+        </div>
+        <div class="book-panel" id="bkNotesPanel" hidden>
+          <h3>Anything we should know?</h3>
+          <div class="bk-proj"><label>Notes (optional)<textarea id="bkPiercingNotes" placeholder="Jewelry ideas, allergies, questions…"></textarea></label></div>
+        </div>
         <div class="book-panel">
           <h3>Your info</h3>
           <p class="book-hint" style="margin:0 0 14px">Coming from an estimate? This will already be filled in for you.</p>
@@ -827,6 +863,7 @@
         </div>
         <div>
           <button type="button" class="btn bk-continue" id="bkPay" disabled>Pay deposit</button>
+          <p class="bk-pay-missing" id="bkPayMissing"></p>
           <p class="book-hint" id="bkPayNote" style="text-align:center">Beta preview — no payment is attached yet, and nothing will be charged or booked.</p>
         </div>
       </div>
@@ -1714,30 +1751,73 @@
     ["Tongue piercing",10,"$60"],["Vertical labret piercing",10,"$70"]
   ];
   var BK_FRIDAY = ["Ear lobe piercing","Eyebrow piercing","Lip piercing","Navel piercing","Nostril piercing","Septum piercing","Tongue piercing"];
-  var bk = { service:"tattoo", artist:"", piercer:"Any available", length:null, piercing:null, date:"", time:"" };
+  /* Consultation types/durations mirror the shop's public Acuity page,
+     checked Dec 10, 2026: in-person Free Consultation 30 min, Phone 30,
+     Email 10, Text 10 — no price on any of them. Who offers what is the
+     setup Jake confirmed Dec 6, 2026 (Luz text only, deliberately;
+     Fabio and Tyco in person only; everyone but Luz has in-person).
+     A missing type is an artist's choice, never a gap to "fix". */
+  var BK_CONSULT_TYPES = {
+    inperson:{ label:"In person", mins:30, hint:"At the shop — 145 South 400 East, Salt Lake City." },
+    phone:{ label:"Phone", mins:30, hint:"Your artist calls you at the time you pick." },
+    text:{ label:"Text", mins:10, hint:"Your artist texts you at the time you pick." },
+    email:{ label:"Email", mins:10, hint:"Your artist emails you about the piece." }
+  };
+  var BK_CONSULTS = {
+    Box:["inperson","text","email"],
+    Fabio:["inperson"],
+    Hans:["inperson","text"],
+    Luz:["text"],
+    Melissa:["inperson","text","email"],
+    Nyx:["inperson","phone","text","email"],
+    Rafael:["inperson","text"],
+    Stivens:["inperson","phone","text","email"],
+    Tyco:["inperson"]
+  };
+  var bk = { service:"tattoo", artist:"", piercer:"Any available", length:null, piercing:null, consult:null, date:"", time:"" };
   function bkEl(id){ return document.getElementById(id); }
   var bkArtistsEl = bkEl("bkArtists");
 
   function bkRenderPeople(){
-    var people = bk.service === "tattoo"
-      ? ARTISTS.map(function(a){ return a.name; })
-      : ["Any available","Hans","Stivens"];
-    var friday = bk.service === "piercing" && bk.piercing && bk.piercing.friday;
+    var piercing = bk.service === "piercing";
+    var people = piercing ? ["Any available","Hans","Stivens"]
+      : ARTISTS.map(function(a){ return a.name; });
+    var friday = piercing && bk.piercing && bk.piercing.friday;
     bkArtistsEl.innerHTML = people.map(function(name){
-      var chosen = bk.service === "tattoo" ? bk.artist : bk.piercer;
+      var chosen = piercing ? bk.piercer : bk.artist;
       var disabled = friday && name !== "Hans";
       return '<button type="button" data-bk-person="' + name + '" aria-pressed="' + String(name === chosen) + '"' + (disabled ? " disabled" : "") + ">" + name + "</button>";
     }).join("");
     bkArtistsEl.querySelectorAll("[data-bk-person]").forEach(function(b){
       b.addEventListener("click", function(){
-        if (bk.service === "tattoo") setBookingArtist(b.getAttribute("data-bk-person"));
-        else { bk.piercer = b.getAttribute("data-bk-person"); bkRenderPeople(); bkSummary(); }
+        var name = b.getAttribute("data-bk-person");
+        if (bk.service === "piercing"){ bk.piercer = name; bkRenderPeople(); bkSummary(); }
+        else if (bk.service === "consultation"){ bk.artist = name; bkRenderPeople(); bkRenderConsultTypes(); bkSummary(); }
+        else setBookingArtist(name);
       });
     });
-    bkEl("bkSeeWork").style.display = bk.service === "tattoo" ? "" : "none";
-    bkEl("bkArtistHint").textContent = bk.service === "tattoo" ? "" :
+    bkEl("bkSeeWork").style.display = piercing ? "none" : "";
+    bkEl("bkArtistHint").textContent = !piercing ? "" :
       friday ? "Friday specials are with Hans, on Fridays." :
       "Any available is fine for most piercings — we'll confirm who you're with. Pick a name if you have a preference.";
+  }
+  function bkRenderConsultTypes(){
+    var offered = BK_CONSULTS[bk.artist] || [];
+    if (bk.consult && offered.indexOf(bk.consult) < 0) bk.consult = null;
+    bkEl("bkConsultTypes").innerHTML = offered.map(function(id){
+      var t = BK_CONSULT_TYPES[id];
+      return '<button type="button" data-bk-consult="' + id + '" aria-pressed="' + String(bk.consult === id) + '">' + t.label + " · " + t.mins + " min · Free</button>";
+    }).join("");
+    bkEl("bkConsultTypes").querySelectorAll("[data-bk-consult]").forEach(function(b){
+      b.addEventListener("click", function(){
+        bk.consult = b.getAttribute("data-bk-consult");
+        bkRenderConsultTypes(); bkSummary();
+      });
+    });
+    bkEl("bkConsultHint").textContent = !bk.artist ? "Pick an artist first — each artist consults their own way." :
+      bk.artist === "Luz" ? "Luz consults by text only." :
+      bk.consult ? BK_CONSULT_TYPES[bk.consult].hint :
+      "These are the ways " + bk.artist + " consults. Consultations are free.";
   }
   function setBookingArtist(name){
     bk.artist = name;
@@ -1785,42 +1865,59 @@
     document.querySelectorAll("[data-bk-service]").forEach(function(b){
       b.setAttribute("aria-pressed", String(b.getAttribute("data-bk-service") === service));
     });
-    var tattoo = service === "tattoo";
-    bkEl("bkLengthPanel").hidden = !tattoo;
-    bkEl("bkPiercingPanel").hidden = tattoo;
-    /* Piercing order: service, piercing, piercer. Tattoo: service, artist, length. */
+    bkEl("bkLengthPanel").hidden = service !== "tattoo";
+    bkEl("bkPiercingPanel").hidden = service !== "piercing";
+    bkEl("bkConsultPanel").hidden = service !== "consultation";
+    /* Piercing order: service, piercing, piercer.
+       Tattoo/consultation: service, artist, then length or consult type. */
     var panels = bkEl("bkArtistPanel").parentNode;
-    if (tattoo) panels.insertBefore(bkEl("bkArtistPanel"), bkEl("bkLengthPanel"));
-    else panels.insertBefore(bkEl("bkPiercingPanel"), bkEl("bkArtistPanel"));
-    bkEl("bkArtistTitle").textContent = tattoo ? "2 · Choose your artist" : "3 · Choose your piercer";
-    bkRenderPeople(); bkSummary();
+    if (service === "piercing"){
+      panels.insertBefore(bkEl("bkPiercingPanel"), bkEl("bkDayPanel"));
+      panels.insertBefore(bkEl("bkArtistPanel"), bkEl("bkDayPanel"));
+    } else {
+      panels.insertBefore(bkEl("bkArtistPanel"), bkEl("bkDayPanel"));
+      panels.insertBefore(bkEl(service === "tattoo" ? "bkLengthPanel" : "bkConsultPanel"), bkEl("bkDayPanel"));
+    }
+    bkEl("bkArtistTitle").textContent = service === "piercing" ? "3 · Choose your piercer" : "2 · Choose your artist";
+    bkRenderPeople();
+    if (service === "consultation") bkRenderConsultTypes();
+    bkSummary();
   }
   document.querySelectorAll("[data-bk-service]").forEach(function(b){
     b.addEventListener("click", function(){ setBkService(b.getAttribute("data-bk-service")); });
   });
 
   function bkSummary(){
-    var tattoo = bk.service === "tattoo";
-    bkEl("bkSumService").textContent = tattoo ? "Tattoo" : "Piercing";
-    bkEl("bkSumArtistLabel").textContent = tattoo ? "Artist" : "Piercer";
-    bkEl("bkSumArtist").textContent = tattoo ? (bk.artist || "—") :
+    var tattoo = bk.service === "tattoo", consult = bk.service === "consultation";
+    bkEl("bkSumService").textContent = tattoo ? "Tattoo" : consult ? "Consultation" : "Piercing";
+    bkEl("bkSumArtistLabel").textContent = bk.service === "piercing" ? "Piercer" : "Artist";
+    bkEl("bkSumArtist").textContent = bk.service !== "piercing" ? (bk.artist || "—") :
       bk.piercer === "Any available" ? "Any available — we'll confirm who" : bk.piercer;
-    bkEl("bkSumWhatLabel").textContent = tattoo ? "Length" : "Piercing";
+    bkEl("bkSumWhatLabel").textContent = tattoo ? "Length" : consult ? "Consultation" : "Piercing";
     bkEl("bkSumWhat").textContent = tattoo
       ? (bk.length ? bk.length.what : "Pick a length")
-      : (bk.piercing ? bk.piercing.name + " · " + bk.piercing.mins + " min" : "Pick a piercing");
+      : consult
+        ? (bk.consult ? BK_CONSULT_TYPES[bk.consult].label + " · " + BK_CONSULT_TYPES[bk.consult].mins + " min" : "Pick how you'd like to consult")
+        : (bk.piercing ? bk.piercing.name + " · " + bk.piercing.mins + " min" : "Pick a piercing");
     bkEl("bkSumPayLabel").textContent = tattoo ? "Deposit to hold" : "Price";
     bkEl("bkSumPay").textContent = tattoo
       ? (bk.length ? "$" + bk.length.deposit + " · paid by card when you confirm" : "Pick a length")
+      : consult ? "Free"
       : (bk.piercing ? bk.piercing.price : "Pick a piercing");
+    bkEl("bkSumNote").textContent = consult
+      ? "Your tattoo info and reference photos travel with the consultation, and booking it opens your chat with your artist."
+      : "Your release form lives inside this appointment — you'll get a text link to sign it before your session.";
     bkContinueState();
   }
   function bkAmount(){
-    return bk.service === "tattoo" ? (bk.length ? "$" + bk.length.deposit : "") : (bk.piercing ? bk.piercing.price : "");
+    return bk.service === "tattoo" ? (bk.length ? "$" + bk.length.deposit : "")
+      : bk.service === "consultation" ? "Free"
+      : (bk.piercing ? bk.piercing.price : "");
   }
   function bkMissing(){
     var m = [];
     if (bk.service === "tattoo"){ if (!bk.artist) m.push("an artist"); if (!bk.length) m.push("a length"); }
+    else if (bk.service === "consultation"){ if (!bk.artist) m.push("an artist"); if (!bk.consult) m.push("how you'd like to consult"); }
     else if (!bk.piercing) m.push("a piercing");
     if (!bk.date) m.push("a day");
     if (!bk.time) m.push("a time");
@@ -1828,7 +1925,8 @@
   }
   function bkContinueState(){
     var btn = bkEl("bkContinue"), m = bkMissing(), amt = bkAmount();
-    btn.textContent = (bk.service === "tattoo" ? "Continue to deposit" : "Continue to payment") + (amt ? " · " + amt : "");
+    btn.textContent = (bk.service === "tattoo" ? "Continue to deposit"
+      : bk.service === "consultation" ? "Continue to review" : "Continue to payment") + (amt ? " · " + amt : "");
     btn.disabled = m.length > 0;
     bkEl("bkMissing").textContent = m.length ? "Pick " + m.join(", ") + " to continue." : "";
   }
@@ -1849,7 +1947,18 @@
     "<li>If your piercer is no longer at the studio, your deposit can transfer to another artist here.</li>" +
     "<li>You must be <strong>18 or older</strong> with a valid government-issued photo ID.</li></ul>" +
     "<p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
+  /* Consultation terms from the shop's Acuity consultation form (extracted
+     Nov 12, 2026), shortened in the same style. Consultations are free
+     today; the fee lines stay so a paid consultation is already covered. */
+  var BK_CONSULT_TERMS = "<ul>" +
+    "<li>This consultation is <strong>free</strong>. Any consultation fee or deposit is <strong>nonrefundable</strong> — and if you paid a consultation fee and go on to book the tattoo, it applies to your deposit.</li>" +
+    "<li>No artwork is prepared without a deposit.</li>" +
+    "<li>Need to move it? Give us at least <strong>24 hours' notice</strong>.</li>" +
+    "<li>You must be <strong>18 or older</strong> with a valid government-issued photo ID.</li></ul>" +
+    "<p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
   function bkAgreementHTML(){
+    if (bk.service === "consultation")
+      return "<p>A consultation is time with your artist to talk through the piece — design, placement, size, and cost. It isn't the tattoo appointment itself.</p><p>By booking, you agree to the following:</p>" + BK_CONSULT_TERMS;
     if (bk.service === "piercing")
       return "<p>By paying, you agree to the following:</p>" + BK_PIERCING_TERMS;
     var intro = bk.length && bk.length.id === "small"
@@ -1858,14 +1967,71 @@
     return intro + "<p>By paying your deposit, you agree to the following:</p>" + BK_TATTOO_TERMS +
       "<p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
   }
+  function bkProjectMissing(){
+    if (bk.service === "piercing") return [];
+    var m = [];
+    if (!bkEl("bkProjDesc").value.trim()) m.push("a tattoo description");
+    if (!bkEl("bkProjPlacement").value.trim()) m.push("the placement");
+    if (!bkEl("bkProjSize").value.trim()) m.push("the size");
+    return m;
+  }
+  function bkPayState(){
+    var m = bkProjectMissing();
+    var agreed = bkEl("bkAgree").checked;
+    bkEl("bkPay").disabled = m.length > 0 || !agreed;
+    var parts = [];
+    if (m.length) parts.push("Add " + m.join(", ") + " above");
+    if (!agreed) parts.push("tick the agreement box");
+    bkEl("bkPayMissing").textContent = parts.length
+      ? parts.join(" and ").replace(/^./, function(c){ return c.toUpperCase(); }) + " to continue." : "";
+  }
+  ["bkProjDesc","bkProjPlacement","bkProjSize","bkProjColor","bkProjLinks"].forEach(function(id){
+    bkEl(id).addEventListener("input", bkPayState);
+    bkEl(id).addEventListener("change", bkPayState);
+  });
+  bkEl("bkProjPhotos").addEventListener("change", function(e){
+    Array.prototype.forEach.call(e.target.files, function(file){
+      var img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.alt = "Your reference photo";
+      bkEl("bkProjPreviews").appendChild(img);
+    });
+  });
+  /* Beta demo of production behavior: arriving from a tattoo request or a
+     bid carries the whole project over — description, placement, size,
+     color, and reference photos — still editable, never re-typed. */
+  bkEl("bkProjPreview").addEventListener("click", function(){
+    var on = bkEl("bkProjSource").hidden;
+    bkEl("bkProjSource").hidden = !on;
+    bkEl("bkProjHint").hidden = on;
+    bkEl("bkProjPreview").textContent = on ? "Preview: booking from scratch" : "Preview: came from a tattoo request";
+    if (on){
+      bkEl("bkProjDesc").value = "Raven with peonies and a small crescent moon, fine line with soft shading. I'd like it to flow with my arm.";
+      bkEl("bkProjPlacement").value = "Left forearm, outer";
+      bkEl("bkProjSize").value = "About 6 inches";
+      bkEl("bkProjColor").value = "Black & grey";
+      bkEl("bkProjLinks").value = "";
+      var a = ARTISTS.filter(function(x){ return x.name === bk.artist; })[0] || ARTISTS[0];
+      bkEl("bkProjPreviews").innerHTML = a.pieces.slice(0, 2).map(function(pc){
+        return '<img src="assets/work/' + pc[0] + '.jpg" alt="Beta stand-in for a reference photo from your tattoo request">';
+      }).join("");
+    } else {
+      ["bkProjDesc","bkProjPlacement","bkProjSize","bkProjColor","bkProjLinks"].forEach(function(id){ bkEl(id).value = ""; });
+      bkEl("bkProjPhotos").value = "";
+      bkEl("bkProjPreviews").innerHTML = "";
+    }
+    bkPayState();
+  });
   function bkShowReview(){
-    var tattoo = bk.service === "tattoo";
-    bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : "Review & payment";
-    bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : "Piercing agreement";
+    var tattoo = bk.service === "tattoo", consult = bk.service === "consultation";
+    bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : consult ? "Review & book your consultation" : "Review & payment";
+    bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : consult ? "Consultation agreement" : "Piercing agreement";
+    bkEl("bkProjectPanel").hidden = bk.service === "piercing";
+    bkEl("bkNotesPanel").hidden = bk.service !== "piercing";
     var rows = [
-      ["Service", tattoo ? "Tattoo" : "Piercing"],
-      [tattoo ? "Artist" : "Piercer", bkEl("bkSumArtist").textContent],
-      [tattoo ? "Length" : "Piercing", bkEl("bkSumWhat").textContent],
+      ["Service", tattoo ? "Tattoo" : consult ? "Consultation" : "Piercing"],
+      [bk.service === "piercing" ? "Piercer" : "Artist", bkEl("bkSumArtist").textContent],
+      [tattoo ? "Length" : consult ? "Consultation" : "Piercing", bkEl("bkSumWhat").textContent],
       ["Date", bk.date], ["Time", bk.time],
       [tattoo ? "Deposit to hold" : "Price", bkAmount()]
     ];
@@ -1874,9 +2040,15 @@
     }).join("");
     bkEl("bkAgreement").innerHTML = bkAgreementHTML();
     bkEl("bkAgree").checked = false;
-    bkEl("bkPay").disabled = true;
-    bkEl("bkPay").textContent = (tattoo ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount()) + " (Beta)";
-    bkEl("bkPayNote").textContent = "Beta preview — no payment is attached yet, and nothing will be charged or booked.";
+    bkEl("bkAgreeLabel").textContent = consult
+      ? "I have read and agree to the consultation terms above."
+      : "I have read and agree to the deposit terms above.";
+    bkEl("bkPay").textContent = consult ? "Book free consultation (Beta)"
+      : (tattoo ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount()) + " (Beta)";
+    bkEl("bkPayNote").textContent = consult
+      ? "Beta preview — nothing will be booked yet, and consultations are free."
+      : "Beta preview — no payment is attached yet, and nothing will be charged or booked.";
+    bkPayState();
     bkEl("bkStep1").hidden = true;
     bkEl("bkStep2").hidden = false;
     window.scrollTo(0, 0);
@@ -1885,9 +2057,11 @@
   bkEl("bkBack").addEventListener("click", function(){
     bkEl("bkStep2").hidden = true; bkEl("bkStep1").hidden = false; window.scrollTo(0, 0);
   });
-  bkEl("bkAgree").addEventListener("change", function(){ bkEl("bkPay").disabled = !bkEl("bkAgree").checked; });
+  bkEl("bkAgree").addEventListener("change", bkPayState);
   bkEl("bkPay").addEventListener("click", function(){
-    bkEl("bkPayNote").textContent = "That's the end of the Beta test — in the finished system this is where the card payment happens, then your calendar appointment, confirmations, release-form link, and reminders are set up automatically. Nothing was charged or booked.";
+    bkEl("bkPayNote").textContent = bk.service === "consultation"
+      ? "That's the end of the Beta test — in the finished system this books the consultation, puts it on your artist's calendar with your tattoo info and photos attached, opens your chat with them, and sets up confirmations and reminders automatically. Nothing was booked."
+      : "That's the end of the Beta test — in the finished system this is where the card payment happens, then your calendar appointment, confirmations, release-form link, and reminders are set up automatically. Nothing was charged or booked.";
   });
 
   var cal = document.getElementById("bkCal");
