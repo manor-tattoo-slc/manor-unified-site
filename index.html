@@ -605,9 +605,8 @@
     <div class="dark-band">
       <div class="wrap">
         <form class="dark-form" id="requestForm">
-          <h2>Your next tattoo starts here!<span class="beta-tag">Beta</span></h2>
+          <h2>Your next tattoo starts here!</h2>
           <p class="intro">Just enter the details of your tattoo idea below — the more you tell us, the better the estimates you get back.</p>
-          <div class="inactive-note"><strong>This website form is not active yet.</strong> Anything typed here stays on this page and is not sent. To send a request now, use the <a href="https://manor-request-system.onrender.com/estimate" target="_blank" rel="noopener">current live tattoo request form</a>.</div>
 
           <div class="field">
             <span class="flabel" id="lbl-age">Are you 18 or older? *</span>
@@ -719,10 +718,14 @@
               <input type="email" id="rqEmail" autocomplete="email" required>
             </div>
 
-            <button class="btn" type="submit" id="rqSubmitBtn" disabled>Send it!</button>
-            <p class="hint" style="text-align:center;margin-top:10px">Beta only — this website form does not send yet. <a href="https://manor-request-system.onrender.com/estimate" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Use the current live form</a> to send a request now.</p>
+            <button class="btn" type="submit" id="rqSubmitBtn">Send it!</button>
+            <p class="hint" id="rqError" role="alert" style="text-align:center;color:#f0b4a0"></p>
           </div>
         </form>
+        <div class="dark-form" id="rqConfirmation" hidden>
+          <h2>Your request is in.</h2>
+          <p class="intro">Our artists are reviewing it now, and estimates or consultation offers will come to you by email and text as they come in. When you get an estimate you like, it will include the link to book. No need to do anything else right now — if we need more detail, we will reach out.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -731,21 +734,26 @@
   <section class="view" id="view-touchup" aria-label="Touch-up request">
     <div class="wrap">
       <div class="page-head">
-        <h2>Request a Touch-Up<span class="beta-tag">Beta</span></h2>
+        <h2>Request a Touch-Up</h2>
         <p class="sub">Healed piece need a little love? Send us a photo of how it looks today and we'll get you back in with your artist.</p>
       </div>
       <form class="form-card" id="touchupForm">
         <div class="field">
-          <label for="tuName">Your name</label>
-          <input type="text" id="tuName" autocomplete="name">
+          <label for="tuName">Your name *</label>
+          <input type="text" id="tuName" autocomplete="name" required>
         </div>
         <div class="field">
-          <label for="tuArtist">Who did the original tattoo?</label>
+          <label for="tuEmail">Email *</label>
+          <input type="email" id="tuEmail" autocomplete="email" required>
+          <p class="hint">Your artist's answer and the booking link come back by email, so use an email you check.</p>
+        </div>
+        <div class="field">
+          <label for="tuArtist">Who did the original tattoo? *</label>
           <select id="tuArtist"><option value="">Choose your artist…</option></select>
         </div>
         <div class="field">
-          <label for="tuWhen">When was the original tattoo done?</label>
-          <input type="text" id="tuWhen" placeholder="e.g. About 3 months ago">
+          <label for="tuWhen">When was the original tattoo done? *</label>
+          <input type="text" id="tuWhen" required placeholder="e.g. About 3 months ago">
           <p class="hint">We recommend letting your tattoo heal for at least a month before requesting a touch-up.</p>
         </div>
         <div class="field">
@@ -756,8 +764,8 @@
           <p class="hint" id="tuPhotoCount" role="status"></p>
         </div>
         <div class="field">
-          <label for="tuNotes">Anything we should know?</label>
-          <textarea id="tuNotes" placeholder="Where it faded, what you'd like adjusted…"></textarea>
+          <label for="tuNotes">What needs touching up? *</label>
+          <textarea id="tuNotes" required placeholder="Where it faded, what you'd like adjusted…"></textarea>
         </div>
         <button type="button" class="btn dark" id="tuSubmit">Send touch-up request</button>
         <p class="summary-line" id="tuSummary" role="status"></p>
@@ -1453,9 +1461,10 @@
     show("booking");
   });
 
-  /* ---------- Tattoo request form (matched fields, inactive) ----------
-     This mirrors the live form's local behavior only. It has no submission
-     code and sends nothing; the connection is deliberately left for later. */
+  /* ---------- Tattoo request form ----------
+     Second door into the same shop request system as the existing form:
+     same endpoint, fields, and notifications. The existing form stays
+     exactly as it is. */
   var rqDetectedSource = null;
   (function initRequestSource(){
     var labels = {
@@ -1539,7 +1548,40 @@
       rqProcessImage(file).then(function(payload){ if (payload) rqImagePayloads.push(payload); });
     });
   });
-  document.getElementById("requestForm").addEventListener("submit", function(e){ e.preventDefault(); });
+  document.getElementById("requestForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = document.getElementById("rqError"); err.textContent = "";
+    var checked = document.querySelector('input[name="rqIsOver18"]:checked');
+    if (!checked || checked.value !== "yes") { err.textContent = "Please confirm you are 18 or older."; return; }
+    var btn = document.getElementById("rqSubmitBtn");
+    btn.disabled = true; btn.textContent = "Sending your request…";
+    var slow = setTimeout(function(){ btn.textContent = "Still sending… your request is not saved until the confirmation appears."; }, 20000);
+    var v = function(id){ return document.getElementById(id).value; };
+    fetch("https://manor-request-system.onrender.com/api/requests", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        isOver18:true, projectType:v("rqType"), description:v("rqDesc"),
+        designStatus:v("rqDesign"), referenceLinks:v("rqReferenceLinks") || null,
+        images:rqImagePayloads, placement:v("rqPlacement"), size:v("rqSize"),
+        colorPreference:v("rqColor"), timeline:v("rqTimeline"),
+        preferredArtist:v("rqArtist"), source:v("rqSource") || null,
+        siteSource:"manor", detectedSource:rqDetectedSource || null,
+        submissionDoor:"website",
+        fullName:v("rqName"), phone:v("rqPhone"), email:v("rqEmail")
+      })
+    }).then(function(res){
+      return res.json().then(function(data){
+        if (!res.ok) throw new Error("bad");
+        document.getElementById("requestForm").hidden = true;
+        document.getElementById("rqConfirmation").hidden = false;
+        window.scrollTo({ top:0, behavior:"smooth" });
+      });
+    }).catch(function(){
+      err.textContent = "Your request could not be sent. Please check everything is filled in and try again — or call or text us at (385) 645-4072.";
+    }).then(function(){
+      clearTimeout(slow); btn.disabled = false; btn.textContent = "Send it!";
+    });
+  });
 
   /* ---------- Articles: the shop's real posts from the live site ---------- */
   var ARTICLES = [
@@ -1714,13 +1756,41 @@
     tuRenderPhotos();
   });
 
-  /* ---------- Touch-up summary ---------- */
+  /* ---------- Touch-up send: second door into the same touch-up
+     system as the existing form, which stays exactly as it is. ---------- */
   document.getElementById("tuSubmit").addEventListener("click", function(){
-    var name = document.getElementById("tuName").value.trim();
-    var artist = tuArtist.value;
     var s = document.getElementById("tuSummary");
-    s.textContent = "Online touch-up requests are coming soon — nothing was sent yet. To request one today, call or text us at (385) 645-4072" + (artist ? " and we'll get you back in with " + artist + "." : ".");
-    s.classList.add("show");
+    var name = document.getElementById("tuName").value.trim();
+    var email = document.getElementById("tuEmail").value.trim();
+    var artist = tuArtist.value;
+    var when = document.getElementById("tuWhen").value.trim();
+    var desc = document.getElementById("tuNotes").value.trim();
+    if (!name || !email || !artist || !when || !desc) {
+      s.textContent = "Please fill in your name, email, original artist, when it was done, and what needs touching up.";
+      s.classList.add("show"); return;
+    }
+    var btn = document.getElementById("tuSubmit");
+    btn.disabled = true; btn.textContent = "Sending…";
+    Promise.all(tuPhotoFiles.map(function(item){ return rqProcessImage(item.file); }))
+    .then(function(payloads){
+      return fetch("https://manor-request-system.onrender.com/api/touchups", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+          artist:artist, clientName:name, clientEmail:email,
+          description:desc, originalWhen:when,
+          images:payloads.filter(Boolean), submissionDoor:"website"
+        })
+      });
+    }).then(function(res){
+      if (!res.ok) throw new Error("bad");
+      document.getElementById("touchupForm").innerHTML =
+        "<h3>Your touch-up request is in.</h3><p>We emailed you a confirmation too. Once your artist confirms the piece is healed and how long to book, we will email you the booking link. Touch-ups of work done at our shop are free.</p>";
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }).catch(function(){
+      s.textContent = "Your touch-up request could not be sent. Please try again — or call or text us at (385) 645-4072.";
+      s.classList.add("show");
+      btn.disabled = false; btn.textContent = "Send touch-up request";
+    });
   });
 
   /* ---------- Booking (Beta preview — nothing is booked or charged) ----------
