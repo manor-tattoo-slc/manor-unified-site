@@ -346,6 +346,11 @@
   .bk-proj textarea{min-height:84px;resize:vertical}
   .bk-proj input[type=file]{font-weight:500}
   .bk-proj .req{color:#7a5b12}
+  .bk-gift-row{display:flex;gap:10px;flex-wrap:wrap}
+  .bk-gift-row input{flex:1 1 200px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--ink);box-sizing:border-box}
+  .bk-gift-msg{font-size:14px;font-weight:700;margin:10px 0 0}
+  .bk-gift-msg.ok{color:#3d6b35}
+  .bk-gift-msg.bad{color:#9a3b2e}
   .bk-previews{display:flex;flex-wrap:wrap;gap:9px}
   .bk-previews img{width:92px;height:92px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
   .bk-from-request{font-size:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink)}
@@ -881,6 +886,15 @@
             <label>Phone<input id="bkPhone" type="tel" autocomplete="tel"></label>
             <label>Email<input id="bkEmail" type="email" autocomplete="email"></label>
           </div>
+        </div>
+        <div class="book-panel" id="bkGiftPanel">
+          <h3>Gift card <span style="font-weight:600;font-size:13px;color:var(--ink-2)">(optional)</span></h3>
+          <p class="book-hint" style="margin:0 0 12px" id="bkGiftHint">Have a gift card code? Put it in here and it comes off your deposit.</p>
+          <div class="bk-gift-row">
+            <input id="bkGiftCode" type="text" placeholder="Gift card code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Gift card code">
+            <button type="button" class="btn" id="bkGiftApply">Apply</button>
+          </div>
+          <p class="bk-gift-msg" id="bkGiftMsg" aria-live="polite"></p>
         </div>
         <div class="book-panel">
           <h3 id="bkAgreementTitle">Deposit agreement</h3>
@@ -1878,6 +1892,7 @@
     Stivens:["inperson","phone","text","email"],
     Tyco:["inperson"]
   };
+  var bkGift = null; /* applied gift card answer from the server, test door only */
   var bkTest = { active:false, ready:false, days:[], slot:null, nextFrom:null, code:rqTestCode || sessionStorage.getItem("bkTestCode") || null };
   var bkImagePayloads = [];
   var bk = { service:"tattoo", artist:"", piercer:"Any available", length:null, piercing:null, consult:null, date:"", time:"" };
@@ -2116,6 +2131,12 @@
     bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : consult ? "Consultation agreement" : "Piercing agreement";
     bkEl("bkProjectPanel").hidden = bk.service === "piercing";
     bkEl("bkNotesPanel").hidden = bk.service !== "piercing";
+    bkEl("bkGiftPanel").hidden = consult;
+    bkGift = null; bkEl("bkGiftCode").value = "";
+    bkEl("bkGiftMsg").textContent = ""; bkEl("bkGiftMsg").className = "bk-gift-msg";
+    bkEl("bkGiftHint").textContent = bkTest.active
+      ? "TEST: try a test gift code here — it comes off the test deposit, no real card or money involved."
+      : "Gift cards will work right here when online booking opens — codes can't be used on the website just yet.";
     var rows = [
       ["Service", tattoo ? "Tattoo" : consult ? "Consultation" : "Piercing"],
       [bk.service === "piercing" ? "Piercer" : "Artist", bkEl("bkSumArtist").textContent],
@@ -2264,6 +2285,35 @@
     }).catch(function(e){ bkEl("bkDayHint").textContent = "Availability could not load: " + e.message; });
   }
   bkEl("bkLater").addEventListener("click", function(){ if (bkTest.nextFrom) bkTestAvailability(bkTest.nextFrom); });
+  function bkTestPayLabel(){
+    if (!bkTest.active) return;
+    bkEl("bkPay").textContent = bkGift && bkGift.remaining === 0
+      ? "Book it — $0 due, gift card covers the deposit (TEST)"
+      : "Pay $" + (bkGift ? bkGift.remaining : bk.length.deposit) + " deposit — TEST card only";
+  }
+  bkEl("bkGiftApply").addEventListener("click", function(){
+    var msg = bkEl("bkGiftMsg"), code = bkEl("bkGiftCode").value.trim();
+    bkGift = null;
+    if (!code){ msg.className = "bk-gift-msg"; msg.textContent = ""; bkTestPayLabel(); return; }
+    if (!bkTest.active){
+      msg.className = "bk-gift-msg bad";
+      msg.textContent = "Gift cards can't be used on the website just yet — online booking is coming soon. To book with a gift card today, call or text us at (385) 645-4072.";
+      return;
+    }
+    msg.className = "bk-gift-msg"; msg.textContent = "Checking that code…";
+    bkTestPost("/gift-card", { giftCardCode:code, hours:bkTestHours() }).then(function(d){
+      if (!d.valid){ msg.className = "bk-gift-msg bad"; msg.textContent = d.error; bkTestPayLabel(); return; }
+      bkGift = d;
+      msg.className = "bk-gift-msg ok";
+      msg.textContent = d.remaining === 0
+        ? "✓ Gift card applied — $" + d.applied + " covers the whole $" + d.deposit + " deposit. $0 due, no card needed."
+        : "✓ Gift card applied — $" + d.applied + " off the $" + d.deposit + " deposit. $" + d.remaining + " still due on the next screen.";
+      bkTestPayLabel();
+    }).catch(function(e){ msg.className = "bk-gift-msg bad"; msg.textContent = e.message; });
+  });
+  bkEl("bkGiftCode").addEventListener("input", function(){
+    if (bkGift){ bkGift = null; bkEl("bkGiftMsg").textContent = ""; bkTestPayLabel(); }
+  });
   function bkTestSubmit(){
     if (!bkTest.ready){ bkEl("bkPayNote").textContent = "Test payments are not switched on yet — nothing was booked or charged."; return; }
     if (!bkTest.slot){ bkEl("bkPayNote").textContent = "Pick a real day and time first."; return; }
@@ -2272,12 +2322,18 @@
       service:"tattoo", artist:"Nyx", hours:bkTestHours(), start:bkTest.slot.start,
       clientName:(bkEl("bkFirst").value.trim() + " " + bkEl("bkLast").value.trim()).trim(),
       clientPhone:bkEl("bkPhone").value.trim(), clientEmail:bkEl("bkEmail").value.trim(),
-      policyAck:bkEl("bkAgree").checked, images:bkImagePayloads,
+      policyAck:bkEl("bkAgree").checked, images:bkImagePayloads, giftCardCode:bkEl("bkGiftCode").value.trim() || undefined,
       returnUrl:window.location.origin + window.location.pathname,
       project:{ description:bkEl("bkProjDesc").value, placement:bkEl("bkProjPlacement").value,
         size:bkEl("bkProjSize").value, colorPreference:bkEl("bkProjColor").value,
         referenceLinks:bkEl("bkProjLinks").value }
     }).then(function(d){
+      if (!d.booking.payUrl){
+        /* Gift card covered it all: already confirmed, no checkout trip. */
+        bkEl("bkStep2").hidden = true; bkEl("bkStep1").hidden = false; window.scrollTo(0, 0);
+        bkTestStatus(d.booking.ref, "gift", 0);
+        return;
+      }
       bkEl("bkPayNote").textContent = "Test slot held (" + d.booking.ref + ") — taking you to Stripe test checkout…";
       window.location.href = d.booking.payUrl;
     }).catch(function(e){
@@ -2291,14 +2347,20 @@
       box.innerHTML = "<h3>Test checkout cancelled</h3><p class=\"book-hint\">Nothing was charged. The held slot releases on its own. Pick a time below to try again.</p>";
       return;
     }
-    box.innerHTML = "<h3>Checking your test payment…</h3><p class=\"book-hint\">Waiting for Stripe to confirm — the return trip alone never confirms a booking.</p>";
+    box.innerHTML = state === "gift"
+      ? "<h3>Booking your test session…</h3><p class=\"book-hint\">Gift card covered the deposit — putting it on your Google calendar.</p>"
+      : "<h3>Checking your test payment…</h3><p class=\"book-hint\">Waiting for Stripe to confirm — the return trip alone never confirms a booking.</p>";
     bkTestPost("/bookings/status", { ref:ref }).then(function(d){
       if (d.status === "Confirmed" && !d.googleSynced && !d.googleSyncWarning && (tries || 0) < 15){
         box.innerHTML = "<h3>Test payment confirmed — putting it on your Google calendar…</h3><p class=\"book-hint\">One moment.</p>";
         setTimeout(function(){ bkTestStatus(ref, state, (tries || 0) + 1); }, 2000);
       } else if (d.status === "Confirmed"){
         box.innerHTML = "<h3>Test booking recorded ✓</h3><p class=\"book-hint\"><strong>" + d.ref + "</strong> · Nyx · " + d.hours + " hour" + (d.hours === 1 ? "" : "s") +
-          " · " + d.startLabel + " · $" + d.deposit + " test deposit paid. No real money moved. " +
+          " · " + d.startLabel + " · " + (d.giftCard
+            ? (d.giftCard.remaining === 0
+                ? "$" + d.deposit + " test deposit covered by gift card " + d.giftCard.code + " — $0 due, no checkout. "
+                : "$" + d.giftCard.applied + " gift card (" + d.giftCard.code + ") + $" + d.giftCard.remaining + " test card. ")
+            : "$" + d.deposit + " test deposit paid. ") + "No real money moved. " +
           (d.googleSynced ? "It is on your Google calendar now, titled TEST — check there to see it. The calendar copy carries no contact info and no manage link on purpose. " : "The Google calendar copy has not landed yet — the auto-resync retries every 10 minutes; tell Mo if it never appears. ") +
           (d.manageUrl ? "Cancel or change the test from here: <a href=\"" + d.manageUrl.replace(/"/g, "&quot;") + "\" target=\"_blank\" rel=\"noopener\"><strong>your manage link</strong></a> (or from the office view). " : "") +
           "No text or email is sent yet — confirmations and reminders are the next build step.</p>";
