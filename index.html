@@ -606,6 +606,7 @@
       <div class="wrap">
         <form class="dark-form" id="requestForm">
           <h2>Your next tattoo starts here!</h2>
+          <div id="rqTestBanner" class="rq-under18" role="status" hidden></div>
           <p class="intro">Just enter the details of your tattoo idea below — the more you tell us, the better the estimates you get back.</p>
 
           <div class="field">
@@ -1548,6 +1549,27 @@
       rqProcessImage(file).then(function(payload){ if (payload) rqImagePayloads.push(payload); });
     });
   });
+  /* Private office test link: only when the link carries ?test=CODE.
+     Normal visitors see nothing and the form stays fully live. The code
+     is checked with the shop system before the banner promises anything. */
+  var rqTestCode = new URLSearchParams(window.location.search).get("test") || null;
+  if (rqTestCode) {
+    show("request");
+    var rqBanner = document.getElementById("rqTestBanner");
+    rqBanner.hidden = false;
+    rqBanner.textContent = "Checking test link\u2026";
+    fetch("https://manor-request-system.onrender.com/api/requests/test-link/check", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ testCode: rqTestCode })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      rqBanner.textContent = d.valid
+        ? "TEST LINK \u2014 artists will not be notified. This request goes only to the office and Nyx."
+        : "This test link is not valid \u2014 this form is LIVE and artists WILL be notified.";
+    }).catch(function(){
+      rqBanner.textContent = "Test link could not be checked \u2014 treat this form as LIVE.";
+    });
+  }
+
   document.getElementById("requestForm").addEventListener("submit", function(e){
     e.preventDefault();
     var err = document.getElementById("rqError"); err.textContent = "";
@@ -1567,6 +1589,7 @@
         preferredArtist:v("rqArtist"), source:v("rqSource") || null,
         siteSource:"manor", detectedSource:rqDetectedSource || null,
         submissionDoor:"website",
+        testCode:rqTestCode || undefined,
         fullName:v("rqName"), phone:v("rqPhone"), email:v("rqEmail")
       })
     }).then(function(res){
