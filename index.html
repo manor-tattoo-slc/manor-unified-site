@@ -1256,7 +1256,7 @@
       consult:"Consultations available", textOnly:false,
       consultNote:"Standard booking flow — start with an estimate, or book a consultation.",
       bio:"Allow us to introduce Nyx, a highly skilled tattoo artist who began their tattoo career in 1999 in Salt Lake City, Utah. With expertise in a range of tattoo styles, they bring exceptional artistry to each of their creations. Due to their esteemed reputation, Nyx often has a waiting period of several months, so we recommend planning ahead if you wish to book a session with them. Your tattoo will undoubtedly be worth the wait. Nyx is kind and welcoming to all members of our community and frequently participates in fundraising events for uplifting charitable causes.",
-      pieces:[["nyx-1","Alice in Wonderland sleeve — color"],["nyx-2","Warrior skull — black & grey"],["nyx-3","Dahlia floral — color"],["nyx-4","Geometric sleeve — color"],["nyx-5","Dalí elephant — blackwork"],["nyx-6","Steampunk pocket watch — watercolor"]] },
+      pieces:[["nyx-bare-winter-tree-blackwork-calf-tattoo","Bare winter tree — blackwork"],["nyx-roaring-lion-rose-chest-tattoo","Roaring lion & rose — black & grey"],["nyx-sunflower-floral-sleeve-color-tattoo","Sunflower floral sleeve — color"],["nyx-skeletal-pinup-black-grey-leg-tattoo","Skeletal pinup — black & grey"],["nyx-sphynx-cat-pink-orchids-tattoo","Sphynx cat & pink orchids — color"],["nyx-surreal-musician-astronaut-piano-thigh-tattoo","Surreal musician & astronaut — color"],["nyx-floral-sleeve-color-drips-tattoo","Floral sleeve with color drips"],["nyx-mountain-waterfall-van-leg-sleeve-tattoo","Mountains, waterfall & van — color leg sleeve"],["nyx-iris-wildflower-leg-sleeve-color-tattoo","Iris & wildflower leg sleeve — color"],["nyx-symmetrical-red-roses-chest-tattoo","Symmetrical red roses — chest"],["nyx-kirby-color-arm-tattoo","Kirby — color"],["nyx-tree-cherry-blossom-leg-sleeve-tattoo","Tree & cherry blossom leg sleeve — color"]] },
     { id:"melissa", name:"Melissa", portrait:true, styles:["Fine line","Color","Ornamental"], flash:true,
       consult:"Consultations available", textOnly:false,
       consultNote:"Standard booking flow — start with an estimate, or book a consultation.",
@@ -1298,14 +1298,8 @@
   ARTISTS.sort(function(x, y){ return x.name.localeCompare(y.name); });
 
   /* Galleries Dec 10: each artist's most recent work they submitted themselves
-     on the Artist Photos form (Rafael submitted 10, shown as 10). Nyx keeps his
-     current gallery pending extraction from his live Manor page. */
-  var EXTRA_PIECES = {
-    nyx:[["nyx-japanese-rat-peony-color-tattoo-salt-lake-city","Japanese rat & peony — color"],["nyx-matching-red-single-needle-roses-tattoo-salt-lake-city","Matching roses — red single needle"],["nyx-color-jellyfish-thigh-tattoo-salt-lake-city","Jellyfish — color"],["nyx-floral-cover-up-tattoo-salt-lake-city","Floral cover-up — color"],["nyx-color-floral-leg-sleeve-iris-tattoo-salt-lake-city","Floral leg sleeve — color"],["nyx-nautilus-seaweed-cover-up-tattoo-salt-lake-city","Nautilus cover-up — color"]]
-  };
-  ARTISTS.forEach(function(a){
-    a.pieces = a.pieces.concat(EXTRA_PIECES[a.id] || []);
-  });
+     on the Artist Photos form (Rafael submitted 10, shown as 10). Nyx's 12 are
+     the photos on his current live Manor page, in that page's display order. */
 
   function chipsHTML(a){
     var h = a.styles.map(function(s){ return '<span class="chip">' + s + "</span>"; }).join("");
