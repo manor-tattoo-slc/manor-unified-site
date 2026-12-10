@@ -2299,8 +2299,12 @@
       } else if (d.status === "Confirmed"){
         box.innerHTML = "<h3>Test booking recorded ✓</h3><p class=\"book-hint\"><strong>" + d.ref + "</strong> · Nyx · " + d.hours + " hour" + (d.hours === 1 ? "" : "s") +
           " · " + d.startLabel + " · $" + d.deposit + " test deposit paid. No real money moved. " +
-          (d.googleSynced ? "It is on your Google calendar now, titled TEST — check there to see it. " : "The Google calendar copy has not landed yet — the auto-resync retries every 10 minutes; tell Mo if it never appears. ") +
+          (d.googleSynced ? "It is on your Google calendar now, titled TEST — check there to see it. The calendar copy carries no contact info and no manage link on purpose. " : "The Google calendar copy has not landed yet — the auto-resync retries every 10 minutes; tell Mo if it never appears. ") +
+          (d.manageUrl ? "Cancel or change the test from here: <a href=\"" + d.manageUrl.replace(/"/g, "&quot;") + "\" target=\"_blank\" rel=\"noopener\"><strong>your manage link</strong></a> (or from the office view). " : "") +
           "No text or email is sent yet — confirmations and reminders are the next build step.</p>";
+      } else if (d.status === "Paid-Needs-Attention"){
+        box.innerHTML = "<h3>Test payment received — the time needs a human look</h3><p class=\"book-hint\"><strong>" + d.ref + "</strong>: the test deposit went through, but the slot could not be confirmed cleanly (taken meanwhile, or the calendar could not be proven), so it was NOT double-booked and no Google event was written. It is flagged Paid-Needs-Attention in the office view — tell Mo. " +
+          (d.manageUrl ? "<a href=\"" + d.manageUrl.replace(/"/g, "&quot;") + "\" target=\"_blank\" rel=\"noopener\"><strong>Manage link</strong></a>." : "") + "</p>";
       } else if ((tries || 0) < 15){
         setTimeout(function(){ bkTestStatus(ref, state, (tries || 0) + 1); }, 2000);
       } else {
