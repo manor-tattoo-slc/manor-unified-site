@@ -310,6 +310,13 @@
   .book-summary dl{margin:0;display:grid;gap:10px;font-size:15px}
   .book-summary dt{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#a99c76}
   .book-summary dd{margin:1px 0 0;font-weight:600}
+  .book-panel-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .book-panel-head h3{margin-bottom:0}
+  .see-work{margin-left:auto;background:none;border:0;color:var(--gold-deep);font-weight:800;font-size:14.5px;padding:4px 0;min-height:2.5rem;text-decoration:underline;text-underline-offset:3px}
+  .book-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 0}
+  .bk-select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:600;color:var(--ink)}
+  .pick-row button:disabled{opacity:.38;cursor:default}
+  .gallery-more{display:flex;justify-content:center;padding:6px 0 42px}
 
   /* ================= Gift cards ================= */
   .gc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin:18px 0 50px}
@@ -559,6 +566,7 @@
       <div class="section" style="padding-top:26px">
         <div class="section-head"><h2 id="aGalleryTitle">Gallery</h2></div>
         <div class="gallery-grid" id="aGallery"></div>
+        <div class="gallery-more"><button type="button" class="btn ghost" id="aGalleryMore" aria-expanded="false">Show more work</button></div>
       </div>
     </div>
   </section>
@@ -730,32 +738,52 @@
     <div class="wrap">
       <div class="page-head">
         <h2>Book Your Session<span class="beta-tag">Beta</span></h2>
-        <p class="sub">Pick your artist, a day, and a time. Your deposit holds the spot — and everything from your estimate carries over, so there's nothing to re-type.</p>
-        <p class="plug-note"><strong>Beta preview:</strong> this page holds the slot in the menu — the finished booking system plugs in right here when it's ready.</p>
+        <p class="sub">Tattoo or piercing — pick your service, who you'd like, a day, and a time. Everything from your estimate carries over, so there's nothing to re-type.</p>
+        <p class="plug-note"><strong>Beta preview:</strong> look around and tap through it — nothing is booked or charged here yet. The finished booking system plugs in right here when it's ready.</p>
       </div>
       <div class="book-grid">
         <div style="display:grid;gap:16px">
           <div class="book-panel">
-            <h3>1 · Choose your artist</h3>
+            <h3>1 · Tattoo or piercing?</h3>
+            <div class="pick-row" id="bkService">
+              <button type="button" data-bk-service="tattoo" aria-pressed="true">Tattoo</button>
+              <button type="button" data-bk-service="piercing" aria-pressed="false">Piercing</button>
+            </div>
+          </div>
+          <div class="book-panel" id="bkArtistPanel">
+            <div class="book-panel-head"><h3 id="bkArtistTitle">2 · Choose your artist</h3><button type="button" class="see-work" id="bkSeeWork">See their work →</button></div>
             <div class="pick-row" id="bkArtists"></div>
+            <p class="book-hint" id="bkArtistHint"></p>
+          </div>
+          <div class="book-panel" id="bkLengthPanel">
+            <h3>3 · Session length</h3>
+            <div class="pick-row" id="bkLengths"></div>
+            <p class="book-hint">Deposit only, not the price of the tattoo — it comes off your final price. Coming from an estimate? Your quoted length will already be picked for you.</p>
+          </div>
+          <div class="book-panel" id="bkPiercingPanel" hidden>
+            <h3>2 · Choose your piercing</h3>
+            <select class="bk-select" id="bkPiercing" aria-label="Choose your piercing"></select>
+            <p class="book-hint" id="bkPiercingHint">Prices and times match our current booking page.</p>
           </div>
           <div class="book-panel">
-            <h3>2 · Choose a day</h3>
+            <h3 id="bkDayTitle">4 · Choose a day</h3>
             <div class="cal-head"><strong>December 2026</strong><span style="font-size:13px;color:var(--ink-2)">Open daily 9 AM–10 PM</span></div>
             <div class="cal" id="bkCal" role="group" aria-label="December 2026 calendar"></div>
           </div>
           <div class="book-panel">
-            <h3>3 · Choose a time</h3>
+            <h3 id="bkTimeTitle">5 · Choose a time</h3>
             <div class="pick-row" id="bkTimes"></div>
           </div>
         </div>
         <aside class="book-summary" aria-live="polite">
           <h3>Your appointment</h3>
           <dl>
-            <div><dt>Artist</dt><dd id="bkSumArtist">—</dd></div>
+            <div><dt>Service</dt><dd id="bkSumService">Tattoo</dd></div>
+            <div><dt id="bkSumArtistLabel">Artist</dt><dd id="bkSumArtist">—</dd></div>
+            <div><dt id="bkSumWhatLabel">Length</dt><dd id="bkSumWhat">Pick a length</dd></div>
             <div><dt>Date</dt><dd id="bkSumDate">Pick a day</dd></div>
             <div><dt>Time</dt><dd id="bkSumTime">Pick a time</dd></div>
-            <div><dt>Deposit to hold</dt><dd>$100 · paid by card when you confirm</dd></div>
+            <div><dt id="bkSumPayLabel">Deposit to hold</dt><dd id="bkSumPay">Pick a length</dd></div>
           </dl>
           <p style="font-size:13.5px;color:#a99c76;margin-top:14px">Your release form lives inside this appointment — you'll get a text link to sign it before your session.</p>
         </aside>
@@ -1190,6 +1218,25 @@
   /* Display order everywhere: alphabetical by the name shown on the site */
   ARTISTS.sort(function(x, y){ return x.name.localeCompare(y.name); });
 
+  /* Gallery expansion Dec 10: verified real work, descriptive filenames/captions.
+     Tyco's old tyco-3 duplicated tyco-1, so it is dropped; his currently
+     promoted Forbidden Fruit flash is the clearly labeled 12th image. */
+  var EXTRA_PIECES = {
+    box:[["box-blackwork-mushroom-crystals-calf","Mushroom & crystals — blackwork"],["box-traditional-praying-hands-shoulder","Praying hands — traditional"],["box-color-wednesday-portrait-arm","Wednesday portrait — color"],["box-black-grey-pugsley-arm","Pugsley — black & grey"],["box-black-grey-floral-side","Floral side piece — black & grey"],["box-fine-line-spooky-teddy-forearm","Spooky teddy — fine line"]],
+    fabio:[["fabio-samurai-japanese-sleeve","Japanese sleeve — black & grey"],["fabio-fine-line-eye-of-horus-nape","Eye of Horus — fine line"],["fabio-color-blue-fish-ankle","Blue fish — color"],["fabio-black-grey-wolves-torso","Wolves — black & grey"],["fabio-black-grey-hercules-leg-sleeve","Hercules leg sleeve — black & grey realism"],["fabio-black-grey-dove-hands-chest","Dove & hands — black & grey realism"]],
+    hans:[["hans-abstract-watercolor-arm-sleeve","Abstract sleeve — watercolor"],["hans-watercolor-phoenix-calf","Watercolor phoenix"],["hans-watercolor-floral-forearm","Watercolor florals"],["hans-black-brushstroke-abstract-side","Black brushstroke abstract"],["hans-abstract-watercolor-shoulder","Abstract watercolor shoulder"],["hans-geometric-watercolor-forearm","Geometric watercolor"]],
+    luz:[["luz-color-turtle-wildflower-tattoo-salt-lake-city","Turtle in wildflowers — color"],["luz-matching-wildflower-bouquet-tattoos-salt-lake-city","Matching wildflower bouquets — color"],["luz-fine-line-woman-watercolor-floral-tattoo-salt-lake-city","Fine-line woman with watercolor florals"],["luz-patience-butterfly-fine-line-tattoo-salt-lake-city","“Patience” butterfly — fine line"],["luz-small-color-sunflower-tattoo-salt-lake-city","Small sunflower — color"],["luz-hummingbird-daisies-butterflies-tattoo-salt-lake-city","Hummingbird, daisies & butterflies — color"]],
+    melissa:[["melissa-color-raccoon-tattoo-salt-lake-city","Raccoon — color"],["melissa-noli-timere-heart-locket-tattoo-salt-lake-city","“Noli Timere” heart locket — fine line"],["melissa-small-red-fine-line-flower-tattoo-salt-lake-city","Small red flower — fine line"],["melissa-horseshoe-elbow-tattoo-salt-lake-city","Horseshoe — blackwork"],["melissa-black-grey-ocean-creatures-tattoo-salt-lake-city","Ocean creatures — black & grey"],["melissa-crystal-ball-color-tattoo-salt-lake-city","Crystal ball — color"]],
+    nyx:[["nyx-japanese-rat-peony-color-tattoo-salt-lake-city","Japanese rat & peony — color"],["nyx-matching-red-single-needle-roses-tattoo-salt-lake-city","Matching roses — red single needle"],["nyx-color-jellyfish-thigh-tattoo-salt-lake-city","Jellyfish — color"],["nyx-floral-cover-up-tattoo-salt-lake-city","Floral cover-up — color"],["nyx-color-floral-leg-sleeve-iris-tattoo-salt-lake-city","Floral leg sleeve — color"],["nyx-nautilus-seaweed-cover-up-tattoo-salt-lake-city","Nautilus cover-up — color"]],
+    rafael:[["rafael-lion-peony-blackwork-tattoo","Lion & peonies — blackwork"],["rafael-jesus-dotwork-forearm-tattoo","Crown of thorns — dotwork"],["rafael-woman-mandala-dotwork-tattoo","Woman & mandala — dotwork"],["rafael-zeus-dotwork-tattoo","Zeus — dotwork"],["rafael-butterfly-daisies-fine-line-tattoo","Butterfly & daisies — fine line"],["rafael-sailor-moon-fine-line-tattoo","Sailor Moon — fine line"]],
+    stivens:[["stivens-ufo-sea-creatures-blackwork-tattoo","UFO & sea creatures — blackwork"],["stivens-octopus-blackwork-tattoo","Octopus — blackwork"],["stivens-orchid-blackwork-tattoo","Orchid — blackwork"],["stivens-astronaut-fine-line-tattoo","Astronaut — fine line"],["stivens-rose-sun-blackwork-tattoo","Rose & sun — blackwork"],["stivens-back-wings-blackwork-tattoo","Back wings — blackwork"]],
+    tyco:[["tyco-black-grey-rose-tattoo","Black & grey rose"],["tyco-abstract-blackwork-chest-tattoo","Abstract blackwork chest"],["tyco-gothic-throat-blackwork-tattoo","Gothic throat piece — blackwork"],["tyco-spiderweb-head-blackwork-tattoo","Spiderweb head piece"],["tyco-abstract-hand-tattoos","Abstract hand tattoos"],["tyco-blackwork-hand-wrist-tattoo","Blackwork hand & wrist"],["tyco-abstract-moth-blackwork-tattoo","Abstract moth — blackwork"],["tyco-cyber-sigil-cross-chest-tattoo","Cyber sigil cross"],["tyco-forbidden-fruit-flash","Forbidden Fruit flash — available"]]
+  };
+  ARTISTS.forEach(function(a){
+    if (a.id === "tyco") a.pieces = a.pieces.filter(function(p){ return p[0] !== "tyco-3"; });
+    a.pieces = a.pieces.concat(EXTRA_PIECES[a.id] || []);
+  });
+
   function chipsHTML(a){
     var h = a.styles.map(function(s){ return '<span class="chip">' + s + "</span>"; }).join("");
     if (a.flashNow) h += '<span class="chip flash">Flash available now</span>';
@@ -1232,6 +1279,22 @@
   });
 
   var currentArtist = ARTISTS[0];
+  var galleryExpanded = false;
+  function renderArtistGallery(){
+    var a = currentArtist;
+    var shown = galleryExpanded ? a.pieces : a.pieces.slice(0, 6);
+    document.getElementById("aGallery").innerHTML = shown.map(function(p, i){
+      return '<figure><button type="button" class="lb-open" data-lb="' + i + '" aria-label="Enlarge photo: ' + p[1] + '"><img src="assets/work/' + p[0] + '.jpg" alt="' + p[1] + " — tattoo by " + a.name + ' in Salt Lake City" loading="lazy"></button><figcaption>' + p[1] + "</figcaption></figure>";
+    }).join("");
+    var more = document.getElementById("aGalleryMore");
+    more.style.display = a.pieces.length > 6 ? "" : "none";
+    more.textContent = galleryExpanded ? "Show less" : "Show more work (" + (a.pieces.length - 6) + " more)";
+    more.setAttribute("aria-expanded", String(galleryExpanded));
+  }
+  document.getElementById("aGalleryMore").addEventListener("click", function(){
+    galleryExpanded = !galleryExpanded;
+    renderArtistGallery();
+  });
   function selectArtist(id){
     var a = ARTISTS.filter(function(x){ return x.id === id; })[0] || ARTISTS[0];
     currentArtist = a;
@@ -1255,9 +1318,8 @@
     document.getElementById("aEstimateBtn").textContent = "Request an estimate with " + a.name.split(" ")[0];
     document.getElementById("aConsultBtn").textContent = a.textOnly ? "Start a text consultation" : "Book a consultation";
     document.getElementById("aGalleryTitle").textContent = "Work by " + a.name.split(" ")[0];
-    document.getElementById("aGallery").innerHTML = a.pieces.map(function(p, i){
-      return '<figure><button type="button" class="lb-open" data-lb="' + i + '" aria-label="Enlarge photo: ' + p[1] + '"><img src="assets/work/' + p[0] + '.jpg" alt="' + p[1] + " — tattoo by " + a.name + '" loading="lazy"></button><figcaption>' + p[1] + "</figcaption></figure>";
-    }).join("");
+    galleryExpanded = false;
+    renderArtistGallery();
     lbSets.artist = a.pieces.map(function(p){
       return { src: "assets/work/" + p[0] + ".jpg", caption: p[1] + " — " + a.name };
     });
@@ -1579,22 +1641,137 @@
     s.classList.add("show");
   });
 
-  /* ---------- Booking ---------- */
-  var bk = { artist: "", date: "", time: "" };
-  var bkArtistsEl = document.getElementById("bkArtists");
-  bkArtistsEl.innerHTML = ARTISTS.map(function(a){
-    return '<button type="button" data-bk-artist="' + a.name + '" aria-pressed="false">' + a.name.split(" (")[0] + "</button>";
-  }).join("");
+  /* ---------- Booking (Beta preview — nothing is booked or charged) ----------
+     Tattoo deposit tiers and piercing prices/times mirror the shop's public
+     Acuity page, checked Dec 10, 2026. Public tattoo lengths are whole
+     hours (plus Small tattoo); a bid booking link can preselect an exact
+     quoted half-hour length behind the scenes later. "Any available" exists
+     for piercing only — round-robin among available piercers happens in the
+     real booking engine, and Hans's Friday specials never rotate. */
+  var BK_LENGTHS = [
+    { id:"small", label:"Small tattoo · 1.5 hrs", what:"Small tattoo · 1.5 hours", deposit:80 },
+    { id:"1", label:"1 hour", what:"1 hour", deposit:80 },
+    { id:"2", label:"2 hours", what:"2 hours", deposit:100 },
+    { id:"3", label:"3 hours", what:"3 hours", deposit:150 },
+    { id:"4", label:"4 hours", what:"4 hours", deposit:200 },
+    { id:"5", label:"5 hours", what:"5 hours", deposit:250 },
+    { id:"6", label:"6 hours", what:"6 hours", deposit:300 },
+    { id:"7", label:"7 hours", what:"7 hours", deposit:300 },
+    { id:"8", label:"8 hours", what:"8 hours", deposit:300 }
+  ];
+  var BK_PIERCINGS = [
+    ["Dermal piercing",20,"$80"],["Ear cartilage piercing",10,"$80 each"],
+    ["Ear lobe piercing",10,"$60 each"],["Eyebrow piercing",10,"$60"],
+    ["Genital piercing",10,"$100"],["Industrial piercing",10,"$70"],
+    ["Jewelry change",10,"$10–$200"],["Labret piercing",10,"$70"],
+    ["Lip piercing",10,"$60"],["Medusa piercing",10,"$70"],
+    ["Monroe piercing",10,"$70"],["Navel piercing",10,"$60"],
+    ["Nipple piercing (1 nipple)",10,"$60"],["Nipple piercing (2 nipples)",20,"$110"],
+    ["Nostril piercing",10,"$60"],["Septum piercing",10,"$70"],
+    ["Smiley piercing",10,"$80"],["Snake bites piercing",10,"$90"],
+    ["Tongue piercing",10,"$60"],["Vertical labret piercing",10,"$70"]
+  ];
+  var BK_FRIDAY = ["Ear lobe piercing","Eyebrow piercing","Lip piercing","Navel piercing","Nostril piercing","Septum piercing","Tongue piercing"];
+  var bk = { service:"tattoo", artist:"", piercer:"Any available", length:null, piercing:null, date:"", time:"" };
+  function bkEl(id){ return document.getElementById(id); }
+  var bkArtistsEl = bkEl("bkArtists");
+
+  function bkRenderPeople(){
+    var people = bk.service === "tattoo"
+      ? ARTISTS.map(function(a){ return a.name; })
+      : ["Any available","Hans","Stivens"];
+    var friday = bk.service === "piercing" && bk.piercing && bk.piercing.friday;
+    bkArtistsEl.innerHTML = people.map(function(name){
+      var chosen = bk.service === "tattoo" ? bk.artist : bk.piercer;
+      var disabled = friday && name !== "Hans";
+      return '<button type="button" data-bk-person="' + name + '" aria-pressed="' + String(name === chosen) + '"' + (disabled ? " disabled" : "") + ">" + name + "</button>";
+    }).join("");
+    bkArtistsEl.querySelectorAll("[data-bk-person]").forEach(function(b){
+      b.addEventListener("click", function(){
+        if (bk.service === "tattoo") setBookingArtist(b.getAttribute("data-bk-person"));
+        else { bk.piercer = b.getAttribute("data-bk-person"); bkRenderPeople(); bkSummary(); }
+      });
+    });
+    bkEl("bkSeeWork").style.display = bk.service === "tattoo" ? "" : "none";
+    bkEl("bkArtistHint").textContent = bk.service === "tattoo" ? "" :
+      friday ? "Friday specials are with Hans, on Fridays." :
+      "Any available is fine for most piercings — we'll confirm who you're with. Pick a name if you have a preference.";
+  }
   function setBookingArtist(name){
     bk.artist = name;
-    bkArtistsEl.querySelectorAll("[data-bk-artist]").forEach(function(b){
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-bk-artist") === name));
-    });
-    document.getElementById("bkSumArtist").textContent = name || "—";
+    if (bk.service !== "tattoo") setBkService("tattoo");
+    bkRenderPeople(); bkSummary();
   }
-  bkArtistsEl.querySelectorAll("[data-bk-artist]").forEach(function(b){
-    b.addEventListener("click", function(){ setBookingArtist(b.getAttribute("data-bk-artist")); });
+  bkEl("bkSeeWork").addEventListener("click", function(){
+    var a = ARTISTS.filter(function(x){ return x.name === bk.artist; })[0];
+    if (a){ selectArtist(a.id); show("artist"); }
+    else show("artists");
   });
+
+  bkEl("bkLengths").innerHTML = BK_LENGTHS.map(function(l){
+    return '<button type="button" data-bk-length="' + l.id + '" aria-pressed="false">' + l.label + "</button>";
+  }).join("");
+  bkEl("bkLengths").querySelectorAll("[data-bk-length]").forEach(function(b){
+    b.addEventListener("click", function(){
+      bk.length = BK_LENGTHS.filter(function(l){ return l.id === b.getAttribute("data-bk-length"); })[0];
+      bkEl("bkLengths").querySelectorAll("[data-bk-length]").forEach(function(x){
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      bkSummary();
+    });
+  });
+
+  var bkPiercingEl = bkEl("bkPiercing");
+  bkPiercingEl.innerHTML = '<option value="">Choose your piercing…</option>' +
+    '<optgroup label="Piercing">' + BK_PIERCINGS.map(function(x, i){
+      return '<option value="s' + i + '">' + x[0] + " — " + x[2] + " · " + x[1] + " min</option>";
+    }).join("") + "</optgroup>" +
+    '<optgroup label="Friday Special with Hans — $40">' + BK_FRIDAY.map(function(name, i){
+      return '<option value="f' + i + '">' + name + " special — $40 · 10 min · Fridays</option>";
+    }).join("") + "</optgroup>";
+  bkPiercingEl.addEventListener("change", function(){
+    var v = bkPiercingEl.value;
+    if (!v) bk.piercing = null;
+    else if (v.charAt(0) === "f") bk.piercing = { name:BK_FRIDAY[+v.slice(1)] + " — Friday Special", mins:10, price:"$40", friday:true };
+    else { var x = BK_PIERCINGS[+v.slice(1)]; bk.piercing = { name:x[0], mins:x[1], price:x[2], friday:false }; }
+    if (bk.piercing && bk.piercing.friday) bk.piercer = "Hans";
+    bkRenderPeople(); bkSummary();
+  });
+
+  function setBkService(service){
+    bk.service = service;
+    document.querySelectorAll("[data-bk-service]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-bk-service") === service));
+    });
+    var tattoo = service === "tattoo";
+    bkEl("bkLengthPanel").hidden = !tattoo;
+    bkEl("bkPiercingPanel").hidden = tattoo;
+    /* Piercing order: service, piercing, piercer. Tattoo: service, artist, length. */
+    var panels = bkEl("bkArtistPanel").parentNode;
+    if (tattoo) panels.insertBefore(bkEl("bkArtistPanel"), bkEl("bkLengthPanel"));
+    else panels.insertBefore(bkEl("bkPiercingPanel"), bkEl("bkArtistPanel"));
+    bkEl("bkArtistTitle").textContent = tattoo ? "2 · Choose your artist" : "3 · Choose your piercer";
+    bkRenderPeople(); bkSummary();
+  }
+  document.querySelectorAll("[data-bk-service]").forEach(function(b){
+    b.addEventListener("click", function(){ setBkService(b.getAttribute("data-bk-service")); });
+  });
+
+  function bkSummary(){
+    var tattoo = bk.service === "tattoo";
+    bkEl("bkSumService").textContent = tattoo ? "Tattoo" : "Piercing";
+    bkEl("bkSumArtistLabel").textContent = tattoo ? "Artist" : "Piercer";
+    bkEl("bkSumArtist").textContent = tattoo ? (bk.artist || "—") :
+      bk.piercer === "Any available" ? "Any available — we'll confirm who" : bk.piercer;
+    bkEl("bkSumWhatLabel").textContent = tattoo ? "Length" : "Piercing";
+    bkEl("bkSumWhat").textContent = tattoo
+      ? (bk.length ? bk.length.what : "Pick a length")
+      : (bk.piercing ? bk.piercing.name + " · " + bk.piercing.mins + " min" : "Pick a piercing");
+    bkEl("bkSumPayLabel").textContent = tattoo ? "Deposit to hold" : "Price";
+    bkEl("bkSumPay").textContent = tattoo
+      ? (bk.length ? "$" + bk.length.deposit + " · paid by card when you confirm" : "Pick a length")
+      : (bk.piercing ? bk.piercing.price : "Pick a piercing");
+  }
 
   var cal = document.getElementById("bkCal");
   var dows = ["Su","Mo","Tu","We","Th","Fr","Sa"];
@@ -1632,6 +1809,7 @@
     });
   });
   setBookingArtist("Tyco");
+  bkSummary();
 
   /* ---------- Release form (live): posts to the shop's Apps Script backend ---------- */
   var RL_ENDPOINT = "https://script.google.com/macros/s/AKfycbx1nOKLU8bydzXLG5dizIwy_3sPM9X7jwDQvHjzctaowZL_7LvxKHNjxn6ElqaBI2o/exec";
