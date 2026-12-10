@@ -307,13 +307,25 @@
   .pick-row{display:flex;flex-wrap:wrap;gap:7px}
   .pick-row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:var(--ink);min-height:2.5rem}
   .pick-row button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#f2ead6}
-  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
   .cal-head strong{font-family:"Playfair Display",serif;font-size:18px}
+  .cal-head-mid{text-align:center;min-width:0}
+  .cal-head-mid strong{display:block;line-height:1.2}
+  .cal-head-mid span{font-size:12.5px;color:var(--ink-2)}
+  .cal-nav{flex:0 0 auto;width:2.7rem;height:2.7rem;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:20px;line-height:1;color:var(--gold-deep);cursor:pointer}
+  .cal-nav:hover:not(:disabled){border-color:var(--gold)}
+  .cal-nav:disabled{opacity:.3;cursor:default}
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
   .cal .dow{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:center;padding:4px 0}
-  .cal button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 0;font-weight:600;font-size:14.5px;color:var(--ink);min-height:2.6rem}
+  .cal button{position:relative;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 0 12px;font-weight:600;font-size:14.5px;color:var(--ink);min-height:2.9rem}
   .cal button:disabled{opacity:.32;cursor:default}
+  .cal button.bk-open{background:var(--gold-soft);border-color:var(--gold);font-weight:800;cursor:pointer}
+  .cal button.bk-open::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold-deep)}
+  .cal button.bk-today{box-shadow:inset 0 0 0 2px var(--burg)}
+  .cal button.bk-today:disabled{opacity:.6}
   .cal button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#221a05}
+  .cal button[aria-pressed="true"]::after{background:#221a05}
+  @media (max-width:480px){ .cal{gap:4px} .cal button{font-size:14px;border-radius:8px} }
   .cal .blank{border:0;background:transparent}
   .book-summary{background:var(--dark);color:#efe7d0;border-radius:var(--radius);padding:20px}
   .book-summary h3{color:#fff;font-size:19px;margin-bottom:12px}
@@ -356,8 +368,8 @@
   .bk-from-request{font-size:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink)}
   .bk-pay-missing{font-size:13.5px;color:#7a5b12;font-weight:700;margin-top:8px;text-align:center}
   .bk-test-banner{background:#3d2c05;color:#ffe9a8;border:1px solid var(--gold);border-radius:10px;padding:12px 16px;font-weight:700;font-size:14.5px;margin:0 0 16px}
-  .cal.bk-real{display:flex;flex-wrap:wrap;gap:7px}
-  .cal.bk-real button{border-radius:999px;padding:7px 14px;min-height:2.5rem}
+  .bk-existing{border:1px solid var(--gold);background:var(--paper-2);border-radius:10px;padding:13px 14px;display:grid;gap:9px}
+  .bk-existing .book-hint{margin:0}
   .bk-status{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 20px}
 
   /* ================= Gift cards ================= */
@@ -825,10 +837,13 @@
           </div>
           <div class="book-panel" id="bkDayPanel">
             <h3 id="bkDayTitle">4 · Choose a day</h3>
-            <div class="cal-head"><strong id="bkCalTitle">December 2026</strong><span id="bkCalNote" style="font-size:13px;color:var(--ink-2)">Open daily 9 AM–10 PM</span></div>
-            <div class="cal" id="bkCal" role="group" aria-label="December 2026 calendar"></div>
-            <p class="book-hint" id="bkDayHint"></p>
-            <button type="button" class="see-work" id="bkLater" style="margin-left:0" hidden>Show later days →</button>
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="bkCalPrev" aria-label="Previous month">‹</button>
+              <div class="cal-head-mid"><strong id="bkCalTitle"></strong><span id="bkCalNote">Open daily 9 AM–10 PM</span></div>
+              <button type="button" class="cal-nav" id="bkCalNext" aria-label="Next month">›</button>
+            </div>
+            <div class="cal" id="bkCal" role="group" aria-label="Choose a day"></div>
+            <p class="book-hint" id="bkDayHint" aria-live="polite"></p>
           </div>
           <div class="book-panel">
             <h3 id="bkTimeTitle">5 · Choose a time</h3>
@@ -862,6 +877,12 @@
           <div class="bk-proj">
             <p class="bk-from-request" id="bkProjSource" hidden><strong>From your tattoo request</strong> — check it and change anything that's wrong.</p>
             <p class="book-hint" id="bkProjHint" style="margin:0">Tell your artist about the piece. Coming from a tattoo request or a bid? This will already be filled in for you.</p>
+            <label>Project type <span class="req">*</span><select id="bkProjType"><option value="">Choose one…</option><option>New tattoo</option><option>Cover-up</option><option>Re-work / touch-up of existing tattoo</option><option>Continuation of a project</option><option>Other</option></select></label>
+            <div class="bk-existing" id="bkExistingWrap" hidden>
+              <label><span id="bkExistingLabel">Photos of the tattoo you have now</span> <span class="req" id="bkExistingReq">*</span><input type="file" id="bkExistingPhotos" accept="image/*" multiple></label>
+              <div class="bk-previews" id="bkExistingPreviews"></div>
+              <p class="book-hint" id="bkExistingHint">Good light, straight-on, no filter — your artist needs to see exactly what's there now to plan this. These are separate from your reference photos below.</p>
+            </div>
             <label>Tattoo description <span class="req">*</span><textarea id="bkProjDesc" placeholder="Tell us about the piece you're imagining…"></textarea></label>
             <div class="bk-info-grid">
               <label>Placement on the body <span class="req">*</span><input id="bkProjPlacement" type="text" placeholder="e.g. Left forearm"></label>
@@ -871,6 +892,7 @@
             <label>Reference photos (optional)<input type="file" id="bkProjPhotos" accept="image/*" multiple></label>
             <div class="bk-previews" id="bkProjPreviews"></div>
             <label>Reference links (optional)<input id="bkProjLinks" type="text" placeholder="Links to reference images or inspiration"></label>
+            <p class="book-hint" id="bkPhotoMsg" style="margin:0" role="status"></p>
           </div>
         </div>
         <div class="book-panel" id="bkNotesPanel" hidden>
@@ -1221,6 +1243,13 @@
   document.querySelectorAll("[data-nav]").forEach(function(b){
     b.addEventListener("click", function(){ show(b.getAttribute("data-nav")); });
   });
+  /* Deep links from shop texts and emails, e.g. ?view=release on a
+     booking confirmation. Allowlisted public views only. */
+  (function(){
+    var wanted = new URLSearchParams(window.location.search).get("view");
+    var allowed = ["home","artists","request","touchup","booking","release","giftcards","articles"];
+    if (wanted && allowed.indexOf(wanted) !== -1) show(wanted);
+  })();
   /* Forms are page previews inside the site — never reload the page on Enter */
   document.querySelectorAll("form").forEach(function(f){
     f.addEventListener("submit", function(e){ e.preventDefault(); });
@@ -1893,8 +1922,13 @@
     Tyco:["inperson"]
   };
   var bkGift = null; /* applied gift card answer from the server, test door only */
-  var bkTest = { active:false, ready:false, days:[], slot:null, nextFrom:null, code:rqTestCode || sessionStorage.getItem("bkTestCode") || null };
-  var bkImagePayloads = [];
+  var bkTest = { active:false, ready:false, days:[], slot:null, req:0, code:rqTestCode || sessionStorage.getItem("bkTestCode") || null };
+  /* Booking photos, kept apart on purpose: reference photos are what the
+     client wants, existing-tattoo photos are what is on their skin now.
+     Items are { url, payload } — payload lands when the shrink finishes,
+     so "required" only counts a photo that can actually be sent. */
+  var bkRefPhotos = [], bkExistingPhotos = [];
+  var BK_PHOTO_MAX = 10; /* the booking system's per-booking cap, both sets together */
   var bk = { service:"tattoo", artist:"", piercer:"Any available", length:null, piercing:null, consult:null, date:"", time:"" };
   function bkEl(id){ return document.getElementById(id); }
   var bkArtistsEl = bkEl("bkArtists");
@@ -2089,9 +2123,38 @@
     return intro + "<p>By paying your deposit, you agree to the following:</p>" + BK_TATTOO_TERMS +
       "<p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
   }
+  /* Same five project types, same exact words, as the estimate form
+     (#rqType) — so a request can auto-fill this without translation.
+     A cover-up or re-work cannot be priced or planned blind, so those
+     two need at least one photo of the tattoo that is there now. A
+     continuation gets the same uploader, optional: the artist usually
+     did the earlier work and may already have photos, and blocking a
+     returning client over a photo the shop already has helps nobody. */
+  var BK_EXISTING_REQUIRED = ["Cover-up", "Re-work / touch-up of existing tattoo"];
+  var BK_EXISTING_OPTIONAL = ["Continuation of a project"];
+  function bkExistingState(){
+    var t = bkEl("bkProjType").value;
+    return BK_EXISTING_REQUIRED.indexOf(t) >= 0 ? "required"
+      : BK_EXISTING_OPTIONAL.indexOf(t) >= 0 ? "optional" : "hidden";
+  }
+  function bkPhotoPayloads(items){
+    return items.filter(function(x){ return x.payload; }).map(function(x){ return x.payload; });
+  }
+  function bkProjectTypeUI(){
+    var state = bkExistingState();
+    bkEl("bkExistingWrap").hidden = state === "hidden";
+    bkEl("bkExistingReq").hidden = state !== "required";
+    bkEl("bkExistingLabel").textContent = "Photos of the tattoo you have now" + (state === "optional" ? " (optional)" : "");
+    bkEl("bkExistingHint").textContent = state === "optional"
+      ? "If you have a healed photo of the work so far, it helps your artist plan the next session — good light, straight-on, no filter. Fine to skip if they already have it. These are separate from your reference photos below."
+      : "Good light, straight-on, no filter — your artist needs to see exactly what's there now to plan this, so at least one photo is required. These are separate from your reference photos below.";
+  }
   function bkProjectMissing(){
     if (bk.service === "piercing") return [];
     var m = [];
+    if (!bkEl("bkProjType").value) m.push("the project type");
+    else if (bkExistingState() === "required" && !bkPhotoPayloads(bkExistingPhotos).length)
+      m.push("at least one photo of the tattoo you have now (your artist can't plan this without seeing it)");
     if (!bkEl("bkProjDesc").value.trim()) m.push("a tattoo description");
     if (!bkEl("bkProjPlacement").value.trim()) m.push("the placement");
     if (!bkEl("bkProjSize").value.trim()) m.push("the size");
@@ -2116,15 +2179,54 @@
     bkEl(id).addEventListener("input", bkPayState);
     bkEl(id).addEventListener("change", bkPayState);
   });
-  bkEl("bkProjPhotos").addEventListener("change", function(e){
-    Array.prototype.forEach.call(e.target.files, function(file){
+  bkEl("bkProjType").addEventListener("change", function(){ bkProjectTypeUI(); bkPayState(); });
+  function bkRenderPhotos(items, boxId, what){
+    var box = bkEl(boxId);
+    box.innerHTML = "";
+    items.forEach(function(item, i){
+      var thumb = document.createElement("span"); thumb.className = "tu-thumb";
       var img = document.createElement("img");
-      img.src = URL.createObjectURL(file);
-      img.alt = "Your reference photo";
-      bkEl("bkProjPreviews").appendChild(img);
-      rqProcessImage(file).then(function(payload){ if (payload) bkImagePayloads.push(payload); });
+      img.src = item.url; img.alt = what + " " + (i + 1) + " preview";
+      var rm = document.createElement("button");
+      rm.type = "button"; rm.textContent = "×";
+      rm.setAttribute("aria-label", "Remove " + what.toLowerCase() + " " + (i + 1));
+      rm.addEventListener("click", function(){
+        URL.revokeObjectURL(item.url);
+        items.splice(items.indexOf(item), 1);
+        bkRenderPhotos(items, boxId, what); bkPayState();
+      });
+      thumb.appendChild(img); thumb.appendChild(rm); box.appendChild(thumb);
     });
-  });
+  }
+  function bkPhotoPicker(inputId, items, boxId, what){
+    bkEl(inputId).addEventListener("change", function(e){
+      var skipped = 0;
+      Array.prototype.forEach.call(e.target.files, function(file){
+        if (bkRefPhotos.length + bkExistingPhotos.length >= BK_PHOTO_MAX){ skipped++; return; }
+        var item = { url:URL.createObjectURL(file), payload:null };
+        items.push(item);
+        /* Same shrink/encoding as every other photo on the site:
+           max 1600px JPEG, { filename, contentType, dataBase64 }. */
+        rqProcessImage(file).then(function(payload){
+          if (payload) item.payload = payload;
+          else {
+            var at = items.indexOf(item);
+            if (at >= 0) items.splice(at, 1);
+            bkEl("bkPhotoMsg").textContent = "One photo could not be read — please try a different one (jpg or png works best).";
+            bkRenderPhotos(items, boxId, what);
+          }
+          bkPayState();
+        });
+      });
+      e.target.value = "";
+      bkEl("bkPhotoMsg").textContent = skipped
+        ? "Up to " + BK_PHOTO_MAX + " photos in all, please — " + skipped + (skipped === 1 ? " was" : " were") + " left off. Remove one with × if you'd rather swap."
+        : "";
+      bkRenderPhotos(items, boxId, what); bkPayState();
+    });
+  }
+  bkPhotoPicker("bkProjPhotos", bkRefPhotos, "bkProjPreviews", "Reference photo");
+  bkPhotoPicker("bkExistingPhotos", bkExistingPhotos, "bkExistingPreviews", "Photo of your tattoo now");
   function bkShowReview(){
     var tattoo = bk.service === "tattoo", consult = bk.service === "consultation";
     bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : consult ? "Review & book your consultation" : "Review & payment";
@@ -2162,6 +2264,7 @@
     } else bkEl("bkPayNote").textContent = consult
       ? "Online booking is coming soon — nothing will be booked here yet. Consultations are free."
       : "Online payment is coming soon — nothing will be charged or booked here yet.";
+    bkProjectTypeUI();
     bkPayState();
     bkEl("bkStep1").hidden = true;
     bkEl("bkStep2").hidden = false;
@@ -2179,28 +2282,101 @@
       : "Online booking is coming soon — nothing was charged or booked. To book today, call or text us at (385) 645-4072.";
   });
 
-  var cal = document.getElementById("bkCal");
-  var dows = ["Su","Mo","Tu","We","Th","Fr","Sa"];
-  var html = dows.map(function(d){ return '<span class="dow">' + d + "</span>"; }).join("");
-  /* Dec 1, 2026 is a Tuesday: two blanks first */
-  html += '<span class="blank"></span><span class="blank"></span>';
-  for (var d = 1; d <= 31; d++){
-    var disabled = d < 8; /* today is Dec 7 in this build's world */
-    html += '<button type="button" data-day="' + d + '"' + (disabled ? " disabled" : "") + ' aria-pressed="false">' + d + "</button>";
-  }
-  cal.innerHTML = html;
+  /* ---------- Monthly calendar (shared: public Beta + real test) ----------
+     One month grid for both doors. Public Beta: past days greyed, later
+     days tappable, still coming-soon (nothing books). Private test: only
+     days the booking API returns real slots for are tappable (gold dot),
+     closed/full days greyed. The API answers at most 31 days per call
+     and takes a `from` date, so the test door fetches one call per
+     displayed month, from the 1st — the same pattern as the booking
+     system's own /book page. Nav runs from this month through three
+     months out (that page's window, ~90 days); the API itself sets no
+     horizon, so widening later is this one number. */
+  var BK_CAL_MONTHS_AHEAD = 3;
+  var BK_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  cal.querySelectorAll("[data-day]").forEach(function(b){
-    b.addEventListener("click", function(){
-      cal.querySelectorAll("[data-day]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-      b.setAttribute("aria-pressed","true");
-      var day = parseInt(b.getAttribute("data-day"), 10);
-      var dow = new Date(2026, 11, day).getDay();
-      bk.date = dayNames[dow] + ", December " + day;
-      document.getElementById("bkSumDate").textContent = bk.date;
-      bkContinueState();
+  function bkDenverToday(){
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone:"America/Denver", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  }
+  function bkAddMonths(monthStr, n){
+    var y = Number(monthStr.slice(0, 4)), m = Number(monthStr.slice(5, 7)) - 1 + n;
+    var d = new Date(y, m, 1);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+  function bkDaysInMonth(monthStr){
+    return new Date(Number(monthStr.slice(0, 4)), Number(monthStr.slice(5, 7)), 0).getDate();
+  }
+  function bkDateLabel(dateStr){
+    var q = dateStr.split("-").map(Number);
+    return dayNames[new Date(q[0], q[1] - 1, q[2]).getDay()] + ", " + BK_MONTHS[q[1] - 1] + " " + q[2] + ", " + q[0];
+  }
+  /* days: null = public Beta (no real availability behind it);
+     a map dateStr -> API day = the real test door. */
+  var bkCalState = { month:bkDenverToday().slice(0, 7), days:null, selected:"" };
+  function bkRenderCalendar(){
+    var month = bkCalState.month, today = bkDenverToday();
+    var y = Number(month.slice(0, 4)), m = Number(month.slice(5, 7));
+    bkEl("bkCalTitle").textContent = BK_MONTHS[m - 1] + " " + y;
+    bkEl("bkCal").setAttribute("aria-label", BK_MONTHS[m - 1] + " " + y + " calendar");
+    bkEl("bkCalPrev").disabled = month <= today.slice(0, 7);
+    bkEl("bkCalNext").disabled = month >= bkAddMonths(today.slice(0, 7), BK_CAL_MONTHS_AHEAD);
+    var html = ["Su","Mo","Tu","We","Th","Fr","Sa"].map(function(d){ return '<span class="dow">' + d + "</span>"; }).join("");
+    for (var b = 0; b < new Date(y, m - 1, 1).getDay(); b++) html += '<span class="blank"></span>';
+    for (var d = 1; d <= bkDaysInMonth(month); d++){
+      var dateStr = month + "-" + String(d).padStart(2, "0");
+      /* Beta keeps its old rule (from tomorrow on); real days are open
+         exactly when the API returned slots — notice, blocks and full
+         days are already decided server-side, never re-guessed here. */
+      var open = bkCalState.days ? !!(bkCalState.days[dateStr] && bkCalState.days[dateStr].slots.length)
+                                 : dateStr > today;
+      /* The gold dot means a REAL opening, so the Beta grid never wears
+         it — its days are plain tappable buttons under a coming-soon note. */
+      var cls = (open && bkCalState.days ? "bk-open" : "") + (dateStr === today ? " bk-today" : "");
+      html += '<button type="button" data-bk-date="' + dateStr + '"' + (cls ? ' class="' + cls.trim() + '"' : "") +
+        (open ? "" : " disabled") + ' aria-pressed="' + String(dateStr === bkCalState.selected) + '"' +
+        ' aria-label="' + bkDateLabel(dateStr) + (dateStr === today ? ", today" : "") + (open ? "" : ", no openings") + '">' + d + "</button>";
+    }
+    bkEl("bkCal").innerHTML = html;
+    bkEl("bkCal").querySelectorAll("[data-bk-date]:not(:disabled)").forEach(function(btn){
+      btn.addEventListener("click", function(){ bkPickDay(btn.getAttribute("data-bk-date")); });
     });
-  });
+  }
+  function bkPickDay(dateStr){
+    bkCalState.selected = dateStr;
+    bk.date = bkDateLabel(dateStr);
+    bkEl("bkSumDate").textContent = bk.date;
+    bkRenderCalendar();
+    if (bkTest.active){
+      var day = bkCalState.days && bkCalState.days[dateStr];
+      bk.time = ""; bkTest.slot = null;
+      bkEl("bkSumTime").textContent = "Pick a time";
+      bkEl("bkTimes").innerHTML = (day ? day.slots : []).map(function(sl, i){
+        return '<button type="button" data-bk-slot="' + i + '" aria-pressed="false">' + sl.label + "</button>";
+      }).join("");
+      bkEl("bkTimes").querySelectorAll("[data-bk-slot]").forEach(function(tb){
+        tb.addEventListener("click", function(){
+          bkEl("bkTimes").querySelectorAll("[data-bk-slot]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+          tb.setAttribute("aria-pressed","true");
+          bkTest.slot = day.slots[Number(tb.getAttribute("data-bk-slot"))];
+          bk.time = bkTest.slot.label;
+          bkEl("bkSumTime").textContent = bk.time;
+          bkContinueState();
+        });
+      });
+    }
+    bkContinueState();
+  }
+  function bkCalGo(n){
+    bkCalState.month = bkAddMonths(bkCalState.month, n);
+    /* Browsing months never throws away a picked day/time — the summary
+       keeps it, and it shows selected again when its month is back. */
+    if (bkTest.active) bkTestLoadMonth();
+    else bkRenderCalendar();
+  }
+  bkEl("bkCalPrev").addEventListener("click", function(){ bkCalGo(-1); });
+  bkEl("bkCalNext").addEventListener("click", function(){ bkCalGo(1); });
+  bkRenderCalendar();
 
   var times = ["10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM"];
   var bkTimesEl = document.getElementById("bkTimes");
@@ -2228,63 +2404,54 @@
   function bkTestPost(path, body){
     body.testCode = bkTest.code;
     return fetch(BK_TEST_API + path, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) })
-      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || "Something went wrong."); return d; }); });
+      .then(function(r){ return r.json().then(function(d){
+        if (!r.ok){ var e = new Error(d.error || "Something went wrong."); e.code = d.code; e.status = r.status; throw e; }
+        return d;
+      }); });
   }
   function bkTestHours(){ return bk.length ? (bk.length.id === "small" ? 1.5 : Number(bk.length.id)) : null; }
-  function bkTestDayLabel(dateStr){
-    var parts = dateStr.split("-").map(Number);
-    var d = new Date(parts[0], parts[1] - 1, parts[2]);
-    return dayNames[d.getDay()].slice(0,3) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][parts[1]-1] + " " + parts[2];
-  }
-  function bkTestAvailability(from){
-    var hours = bkTestHours();
-    bk.date = ""; bk.time = ""; bkTest.slot = null;
+  /* A length change starts over: this month, no day or time picked.
+     Month nav reuses bkTestLoadMonth and keeps the pick. */
+  function bkTestAvailability(){
+    bk.date = ""; bk.time = ""; bkTest.slot = null; bkCalState.selected = "";
+    bkCalState.month = bkDenverToday().slice(0, 7);
     bkEl("bkSumDate").textContent = "Pick a day"; bkEl("bkSumTime").textContent = "Pick a time";
     bkEl("bkTimes").innerHTML = ""; bkContinueState();
-    if (!hours){ bkEl("bkDayHint").textContent = "Pick a session length and Nyx's real open days will load."; return; }
-    bkEl("bkDayHint").textContent = "Loading Nyx's real availability…";
-    bkTestPost("/availability", { hours:hours, days:31, from:from || undefined }).then(function(d){
-      bkTest.days = d.days; bkTest.nextFrom = d.nextFrom;
-      var open = d.days.filter(function(x){ return x.slots.length; });
-      bkEl("bkCal").classList.add("bk-real");
-      bkEl("bkCal").innerHTML = open.map(function(x){
-        return '<button type="button" data-bk-date="' + x.date + '" aria-pressed="false">' + bkTestDayLabel(x.date) + "</button>";
-      }).join("");
-      bkEl("bkCalTitle").textContent = "Nyx's open days";
-      bkEl("bkCalNote").textContent = "Real availability · 12 hours' notice";
-      bkEl("bkDayHint").textContent = open.length
-        ? "Only days with a real opening for this length are shown. Nyx has no set hours in the system yet, so odd times can appear — his calendar blocks are real."
-        : "No openings for this length in this stretch — try a shorter session or later days.";
-      bkEl("bkLater").hidden = false;
-      bkEl("bkCal").querySelectorAll("[data-bk-date]").forEach(function(b){
-        b.addEventListener("click", function(){
-          bkEl("bkCal").querySelectorAll("[data-bk-date]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-          b.setAttribute("aria-pressed","true");
-          var day = bkTest.days.filter(function(x){ return x.date === b.getAttribute("data-bk-date"); })[0];
-          var parts = day.date.split("-").map(Number);
-          bk.date = dayNames[new Date(parts[0], parts[1]-1, parts[2]).getDay()] + ", " +
-            ["January","February","March","April","May","June","July","August","September","October","November","December"][parts[1]-1] + " " + parts[2] + ", " + parts[0];
-          bk.time = ""; bkTest.slot = null;
-          bkEl("bkSumDate").textContent = bk.date; bkEl("bkSumTime").textContent = "Pick a time";
-          bkEl("bkTimes").innerHTML = day.slots.map(function(sl, i){
-            return '<button type="button" data-bk-slot="' + i + '" aria-pressed="false">' + sl.label + "</button>";
-          }).join("");
-          bkEl("bkTimes").querySelectorAll("[data-bk-slot]").forEach(function(tb){
-            tb.addEventListener("click", function(){
-              bkEl("bkTimes").querySelectorAll("[data-bk-slot]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-              tb.setAttribute("aria-pressed","true");
-              bkTest.slot = day.slots[Number(tb.getAttribute("data-bk-slot"))];
-              bk.time = bkTest.slot.label;
-              bkEl("bkSumTime").textContent = bk.time;
-              bkContinueState();
-            });
-          });
-          bkContinueState();
-        });
-      });
-    }).catch(function(e){ bkEl("bkDayHint").textContent = "Availability could not load: " + e.message; });
+    bkTestLoadMonth();
   }
-  bkEl("bkLater").addEventListener("click", function(){ if (bkTest.nextFrom) bkTestAvailability(bkTest.nextFrom); });
+  function bkTestLoadMonth(){
+    var hours = bkTestHours(), month = bkCalState.month, req = ++bkTest.req;
+    bkEl("bkCalNote").textContent = "Nyx · real availability · 12 hours' notice";
+    if (!hours){
+      bkCalState.days = {};
+      bkRenderCalendar();
+      bkEl("bkDayHint").textContent = "Pick a session length and Nyx's real open days will load.";
+      return;
+    }
+    bkCalState.days = {}; /* new month right away, nothing tappable until it loads */
+    bkRenderCalendar();
+    bkEl("bkDayHint").textContent = "Loading Nyx's real availability…";
+    bkTestPost("/availability", { hours:hours, days:bkDaysInMonth(month), from:month + "-01" }).then(function(d){
+      if (req !== bkTest.req) return; /* a newer month/length already won */
+      bkTest.days = d.days;
+      bkCalState.days = {};
+      d.days.forEach(function(x){ bkCalState.days[x.date] = x; });
+      bkRenderCalendar();
+      var open = d.days.filter(function(x){ return x.slots.length; }).length;
+      bkEl("bkDayHint").textContent = open
+        ? "Gold dot = a real opening for this length; greyed days are closed or full. Nyx has no set hours in the system yet, so odd times can appear — his calendar blocks are real."
+        : "No openings for this length in " + bkEl("bkCalTitle").textContent + " — try the next month › or a shorter session.";
+    }).catch(function(e){
+      if (req !== bkTest.req) return;
+      /* Fail closed, honestly: no tappable days behind a calendar we
+         could not check (503 calendar-unavailable says so in the
+         server's own words, call-the-shop included). */
+      bkCalState.days = {};
+      bkRenderCalendar();
+      bkEl("bkDayHint").textContent = e.code === "calendar-unavailable" ? e.message
+        : "Availability could not load: " + e.message + " Please call or text us at (385) 645-4072.";
+    });
+  }
   function bkTestPayLabel(){
     if (!bkTest.active) return;
     bkEl("bkPay").textContent = bkGift && bkGift.remaining === 0
@@ -2322,9 +2489,15 @@
       service:"tattoo", artist:"Nyx", hours:bkTestHours(), start:bkTest.slot.start,
       clientName:(bkEl("bkFirst").value.trim() + " " + bkEl("bkLast").value.trim()).trim(),
       clientPhone:bkEl("bkPhone").value.trim(), clientEmail:bkEl("bkEmail").value.trim(),
-      policyAck:bkEl("bkAgree").checked, images:bkImagePayloads, giftCardCode:bkEl("bkGiftCode").value.trim() || undefined,
+      policyAck:bkEl("bkAgree").checked, images:bkPhotoPayloads(bkRefPhotos),
+      /* The tattoo that is there NOW, never mixed into reference photos.
+         Empty unless the type showed the uploader (cover-up / re-work
+         required, continuation optional). */
+      existingTattooPhotos:bkExistingState() === "hidden" ? [] : bkPhotoPayloads(bkExistingPhotos),
+      giftCardCode:bkEl("bkGiftCode").value.trim() || undefined,
       returnUrl:window.location.origin + window.location.pathname,
-      project:{ description:bkEl("bkProjDesc").value, placement:bkEl("bkProjPlacement").value,
+      project:{ projectType:bkEl("bkProjType").value,
+        description:bkEl("bkProjDesc").value, placement:bkEl("bkProjPlacement").value,
         size:bkEl("bkProjSize").value, colorPreference:bkEl("bkProjColor").value,
         referenceLinks:bkEl("bkProjLinks").value }
     }).then(function(d){
