@@ -317,6 +317,18 @@
   .bk-select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:600;color:var(--ink)}
   .pick-row button:disabled{opacity:.38;cursor:default}
   .gallery-more{display:flex;justify-content:center;padding:6px 0 42px}
+  .bk-continue{width:100%;margin-top:18px}
+  .bk-continue:disabled{opacity:.38;cursor:not-allowed}
+  .bk-missing{font-size:13px;color:#a99c76;margin-top:8px;text-align:center}
+  .bk-review{max-width:760px;margin:18px 0 50px;display:grid;gap:16px}
+  .bk-agreement{font-size:15px;line-height:1.55;color:var(--ink)}
+  .bk-agreement p{margin:0 0 12px}
+  .bk-agree{display:flex;gap:11px;align-items:flex-start;font-weight:700;font-size:15.5px;margin-top:16px;cursor:pointer}
+  .bk-agree input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;accent-color:var(--gold-deep)}
+  .bk-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:620px){ .bk-info-grid{grid-template-columns:1fr} }
+  .bk-info-grid label{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);display:grid;gap:5px}
+  .bk-info-grid input{padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:600;background:#fff;color:var(--ink)}
 
   /* ================= Gift cards ================= */
   .gc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin:18px 0 50px}
@@ -741,7 +753,7 @@
         <p class="sub">Tattoo or piercing — pick your service, who you'd like, a day, and a time. Everything from your estimate carries over, so there's nothing to re-type.</p>
         <p class="plug-note"><strong>Beta preview:</strong> look around and tap through it — nothing is booked or charged here yet. The finished booking system plugs in right here when it's ready.</p>
       </div>
-      <div class="book-grid">
+      <div class="book-grid" id="bkStep1">
         <div style="display:grid;gap:16px">
           <div class="book-panel">
             <h3>1 · Tattoo or piercing?</h3>
@@ -785,8 +797,37 @@
             <div><dt>Time</dt><dd id="bkSumTime">Pick a time</dd></div>
             <div><dt id="bkSumPayLabel">Deposit to hold</dt><dd id="bkSumPay">Pick a length</dd></div>
           </dl>
+          <button type="button" class="btn bk-continue" id="bkContinue" disabled>Continue to deposit</button>
+          <p class="bk-missing" id="bkMissing"></p>
           <p style="font-size:13.5px;color:#a99c76;margin-top:14px">Your release form lives inside this appointment — you'll get a text link to sign it before your session.</p>
         </aside>
+      </div>
+      <div class="bk-review" id="bkStep2" hidden>
+        <div><button type="button" class="see-work" id="bkBack" style="margin-left:0">← Back to booking</button>
+        <h3 id="bkReviewTitle" style="font-size:26px;margin-top:6px">Review &amp; deposit</h3></div>
+        <aside class="book-summary" aria-live="polite">
+          <h3>Your appointment</h3>
+          <dl id="bkReviewSummary"></dl>
+        </aside>
+        <div class="book-panel">
+          <h3>Your info</h3>
+          <p class="book-hint" style="margin:0 0 14px">Coming from an estimate? This will already be filled in for you.</p>
+          <div class="bk-info-grid">
+            <label>First name<input id="bkFirst" autocomplete="given-name"></label>
+            <label>Last name<input id="bkLast" autocomplete="family-name"></label>
+            <label>Phone<input id="bkPhone" type="tel" autocomplete="tel"></label>
+            <label>Email<input id="bkEmail" type="email" autocomplete="email"></label>
+          </div>
+        </div>
+        <div class="book-panel">
+          <h3 id="bkAgreementTitle">Deposit agreement</h3>
+          <div class="bk-agreement" id="bkAgreement"></div>
+          <label class="bk-agree"><input type="checkbox" id="bkAgree"><span id="bkAgreeLabel">I have read and agree to the deposit terms above.</span></label>
+        </div>
+        <div>
+          <button type="button" class="btn bk-continue" id="bkPay" disabled>Pay deposit</button>
+          <p class="book-hint" id="bkPayNote" style="text-align:center">Beta preview — no payment is attached yet, and nothing will be charged or booked.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1771,7 +1812,67 @@
     bkEl("bkSumPay").textContent = tattoo
       ? (bk.length ? "$" + bk.length.deposit + " · paid by card when you confirm" : "Pick a length")
       : (bk.piercing ? bk.piercing.price : "Pick a piercing");
+    bkContinueState();
   }
+  function bkAmount(){
+    return bk.service === "tattoo" ? (bk.length ? "$" + bk.length.deposit : "") : (bk.piercing ? bk.piercing.price : "");
+  }
+  function bkMissing(){
+    var m = [];
+    if (bk.service === "tattoo"){ if (!bk.artist) m.push("an artist"); if (!bk.length) m.push("a length"); }
+    else if (!bk.piercing) m.push("a piercing");
+    if (!bk.date) m.push("a day");
+    if (!bk.time) m.push("a time");
+    return m;
+  }
+  function bkContinueState(){
+    var btn = bkEl("bkContinue"), m = bkMissing(), amt = bkAmount();
+    btn.textContent = (bk.service === "tattoo" ? "Continue to deposit" : "Continue to payment") + (amt ? " · " + amt : "");
+    btn.disabled = m.length > 0;
+    bkEl("bkMissing").textContent = m.length ? "Pick " + m.join(", ") + " to continue." : "";
+  }
+  /* Agreement text copied from the shop's current Acuity forms, read
+     Dec 10, 2026. Old brand/location-check lines dropped; terms unchanged. */
+  var BK_TATTOO_TERMS = '"I understand that this nonrefundable deposit will come off the price of my tattoo. I acknowledge that if I do need to reschedule my appointment, a twenty-four (24) hour advanced notice is required. I understand that I may reschedule my appointment one (1) time within a thirty (30) day period. If I do not appear for my appointment I will forfeit my deposit in full. I understand if I show up more than thirty (30) minutes late for my appointment without calling to inform my artist / receptionist, or if I appear under the influence of drugs or alcohol, my appointment will not be honored, and I will forfeit my deposit. I understand that the artwork for my tattoo will be ready on the date and time of my appointment and not any time sooner unless my artist specifically told me otherwise. If for any reason my artist is no longer employed by the company by the time of my appointment, the deposit can be transferred to another artist at the studio. I also acknowledge that this deposit is totally nonrefundable under any circumstance. To make this appointment I acknowledge that I am at least 18 years of age."';
+  var BK_PIERCING_TERMS = "<p>Please fill out this form entirely.</p><p>By submitting this form with your deposit you are agreeing to the following terms:</p><p>\"I understand that this nonrefundable deposit will come off the price of my body piercing. I acknowledge that if I do need to reschedule my appointment, a twenty-four (24) hour advanced notice is required. I understand that I may reschedule my appointment one (1) time within a thirty (30) day period. If I do not appear for my appointment I will forfeit my deposit in full. I understand if I show up more than thirty (30) minutes late for my appointment without calling to inform my artist / receptionist, or if I appear under the influence of drugs or alcohol, my appointment will not be honored, and I will forfeit my deposit. If for any reason my artist is no longer employed at the studio by the time of my appointment, the deposit can be transferred to another artist at the studio. I also acknowledge that this deposit is totally nonrefundable under any circumstance. To make this appointment I acknowledge that I am at least 18 years of age.\"</p><p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
+  function bkAgreementHTML(){
+    if (bk.service === "piercing") return BK_PIERCING_TERMS;
+    var intro = bk.length && bk.length.id === "small"
+      ? "<p>Please use this form to book a small simple tattoo. Your tattoo must be smaller than 6\"x6\", already designed, and ready to be tattooed.</p><p>Most smaller tattoos cost between $80-$300. The nonrefundable $80 deposit will be applied to the total cost of the tattoo. Your artist will give you an estimate.</p><p>For larger or more intricate custom tattoos that need to be designed, portraits, cover-ups, etc. please book a consultation.</p>"
+      : "<p>Please fill out this form entirely. Use the exact dates and times that your artist instructed you to use. Select the exact number of hours for your appointment that your artist told you.</p><p>The amount listed is only for the cost of the deposit, not the total cost of the tattoo. The deposit will be applied to the final cost of the tattoo. Your artist may or may not have given you an estimate for the price of your tattoo. Please ask your artist if you have any questions about this.</p>";
+    return intro + "<p>By submitting this form with your deposit you are agreeing to the following terms:</p><p>" + BK_TATTOO_TERMS + "</p><p>All fees and deposits are absolutely non refundable under any circumstance.</p><p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
+  }
+  function bkShowReview(){
+    var tattoo = bk.service === "tattoo";
+    bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : "Review & payment";
+    bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : "Piercing agreement";
+    var rows = [
+      ["Service", tattoo ? "Tattoo" : "Piercing"],
+      [tattoo ? "Artist" : "Piercer", bkEl("bkSumArtist").textContent],
+      [tattoo ? "Length" : "Piercing", bkEl("bkSumWhat").textContent],
+      ["Date", bk.date], ["Time", bk.time],
+      [tattoo ? "Deposit to hold" : "Price", bkAmount()]
+    ];
+    bkEl("bkReviewSummary").innerHTML = rows.map(function(r){
+      return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
+    }).join("");
+    bkEl("bkAgreement").innerHTML = bkAgreementHTML();
+    bkEl("bkAgree").checked = false;
+    bkEl("bkPay").disabled = true;
+    bkEl("bkPay").textContent = (tattoo ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount()) + " (Beta)";
+    bkEl("bkPayNote").textContent = "Beta preview — no payment is attached yet, and nothing will be charged or booked.";
+    bkEl("bkStep1").hidden = true;
+    bkEl("bkStep2").hidden = false;
+    window.scrollTo(0, 0);
+  }
+  bkEl("bkContinue").addEventListener("click", bkShowReview);
+  bkEl("bkBack").addEventListener("click", function(){
+    bkEl("bkStep2").hidden = true; bkEl("bkStep1").hidden = false; window.scrollTo(0, 0);
+  });
+  bkEl("bkAgree").addEventListener("change", function(){ bkEl("bkPay").disabled = !bkEl("bkAgree").checked; });
+  bkEl("bkPay").addEventListener("click", function(){
+    bkEl("bkPayNote").textContent = "That's the end of the Beta test — in the finished system this is where the card payment happens, then your calendar appointment, confirmations, release-form link, and reminders are set up automatically. Nothing was charged or booked.";
+  });
 
   var cal = document.getElementById("bkCal");
   var dows = ["Su","Mo","Tu","We","Th","Fr","Sa"];
@@ -1792,6 +1893,7 @@
       var dow = new Date(2026, 11, day).getDay();
       bk.date = dayNames[dow] + ", December " + day;
       document.getElementById("bkSumDate").textContent = bk.date;
+      bkContinueState();
     });
   });
 
@@ -1806,6 +1908,7 @@
       b.setAttribute("aria-pressed","true");
       bk.time = b.getAttribute("data-time");
       document.getElementById("bkSumTime").textContent = bk.time;
+      bkContinueState();
     });
   });
   setBookingArtist("Tyco");
