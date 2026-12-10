@@ -323,6 +323,7 @@
   .bk-review{max-width:760px;margin:18px 0 50px;display:grid;gap:16px}
   .bk-agreement{font-size:15px;line-height:1.55;color:var(--ink)}
   .bk-agreement p{margin:0 0 12px}
+  .bk-agreement ul{margin:0 0 12px;padding-left:20px;display:grid;gap:7px}
   .bk-agree{display:flex;gap:11px;align-items:flex-start;font-weight:700;font-size:15.5px;margin-top:16px;cursor:pointer}
   .bk-agree input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;accent-color:var(--gold-deep)}
   .bk-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -1833,14 +1834,29 @@
   }
   /* Agreement text copied from the shop's current Acuity forms, read
      Dec 10, 2026. Old brand/location-check lines dropped; terms unchanged. */
-  var BK_TATTOO_TERMS = '"I understand that this nonrefundable deposit will come off the price of my tattoo. I acknowledge that if I do need to reschedule my appointment, a twenty-four (24) hour advanced notice is required. I understand that I may reschedule my appointment one (1) time within a thirty (30) day period. If I do not appear for my appointment I will forfeit my deposit in full. I understand if I show up more than thirty (30) minutes late for my appointment without calling to inform my artist / receptionist, or if I appear under the influence of drugs or alcohol, my appointment will not be honored, and I will forfeit my deposit. I understand that if the skin where I am being tattooed is sunburned, peeling, broken, or otherwise not ready to be tattooed, my artist may reschedule my appointment and a new deposit will be required. I understand that the artwork for my tattoo will be ready on the date and time of my appointment and not any time sooner unless my artist specifically told me otherwise. If for any reason my artist is no longer employed by the company by the time of my appointment, the deposit can be transferred to another artist at the studio. I also acknowledge that this deposit is totally nonrefundable under any circumstance. To make this appointment I acknowledge that I am at least 18 years of age."';
-  var BK_PIERCING_TERMS = "<p>Please fill out this form entirely.</p><p>By submitting this form with your deposit you are agreeing to the following terms:</p><p>\"I understand that this nonrefundable deposit will come off the price of my body piercing. I acknowledge that if I do need to reschedule my appointment, a twenty-four (24) hour advanced notice is required. I understand that I may reschedule my appointment one (1) time within a thirty (30) day period. If I do not appear for my appointment I will forfeit my deposit in full. I understand if I show up more than thirty (30) minutes late for my appointment without calling to inform my artist / receptionist, or if I appear under the influence of drugs or alcohol, my appointment will not be honored, and I will forfeit my deposit. If for any reason my artist is no longer employed at the studio by the time of my appointment, the deposit can be transferred to another artist at the studio. I also acknowledge that this deposit is totally nonrefundable under any circumstance. To make this appointment I acknowledge that I am at least 18 years of age.\"</p><p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
+  var BK_TATTOO_TERMS = "<ul>" +
+    "<li>Your deposit is <strong>nonrefundable</strong> and comes off the final price of your tattoo.</li>" +
+    "<li>You may reschedule <strong>once</strong>, with at least <strong>24 hours' notice</strong>, within 30 days.</li>" +
+    "<li>If you don't show up, arrive more than 30 minutes late without calling, or arrive under the influence of drugs or alcohol, your appointment will not be honored and your deposit will be forfeited.</li>" +
+    "<li>If the skin where you're being tattooed is sunburned, peeling, broken, or otherwise not ready to be tattooed, your artist may reschedule your appointment and a new deposit will be required.</li>" +
+    "<li>Your artwork will be ready at your appointment, not sooner, unless your artist told you otherwise.</li>" +
+    "<li>If your artist is no longer at the studio, your deposit can transfer to another artist here.</li>" +
+    "<li>You must be <strong>18 or older</strong>.</li></ul>";
+  var BK_PIERCING_TERMS = "<ul>" +
+    "<li>Your deposit is <strong>nonrefundable</strong> and comes off the final price of your piercing.</li>" +
+    "<li>You may reschedule <strong>once</strong>, with at least <strong>24 hours' notice</strong>, within 30 days.</li>" +
+    "<li>If you don't show up, arrive more than 30 minutes late without calling, or arrive under the influence of drugs or alcohol, your appointment will not be honored and your deposit will be forfeited.</li>" +
+    "<li>If your piercer is no longer at the studio, your deposit can transfer to another artist here.</li>" +
+    "<li>You must be <strong>18 or older</strong>.</li></ul>" +
+    "<p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
   function bkAgreementHTML(){
-    if (bk.service === "piercing") return BK_PIERCING_TERMS;
+    if (bk.service === "piercing")
+      return "<p>By paying, you agree to the following:</p>" + BK_PIERCING_TERMS;
     var intro = bk.length && bk.length.id === "small"
-      ? "<p>Please use this form to book a small simple tattoo. Your tattoo must be smaller than 6\"x6\", already designed, and ready to be tattooed.</p><p>Most smaller tattoos cost between $80-$300. The nonrefundable $80 deposit will be applied to the total cost of the tattoo. Your artist will give you an estimate.</p><p>For larger or more intricate custom tattoos that need to be designed, portraits, cover-ups, etc. please book a consultation.</p>"
-      : "<p>Please fill out this form entirely. Use the exact dates and times that your artist instructed you to use. Select the exact number of hours for your appointment that your artist told you.</p><p>The amount listed is only for the cost of the deposit, not the total cost of the tattoo. The deposit will be applied to the final cost of the tattoo. Your artist may or may not have given you an estimate for the price of your tattoo. Please ask your artist if you have any questions about this.</p>";
-    return intro + "<p>By submitting this form with your deposit you are agreeing to the following terms:</p><p>" + BK_TATTOO_TERMS + "</p><p>All fees and deposits are absolutely non refundable under any circumstance.</p><p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
+      ? "<p>Small, simple tattoos only: smaller than 6\"x6\", already designed, and ready to be tattooed. Most cost $80–$300; your artist will give you an estimate. For larger or custom work, portraits, or cover-ups, please book a consultation instead.</p>"
+      : "<p>Please follow the instructions in your bid or estimate — book the artist, session length, and date and time you were given. This amount is the deposit only, not the total cost of your tattoo. Questions about your estimate? Ask your artist.</p>";
+    return intro + "<p>By paying your deposit, you agree to the following:</p>" + BK_TATTOO_TERMS +
+      "<p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
   }
   function bkShowReview(){
     var tattoo = bk.service === "tattoo";
