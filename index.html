@@ -1423,7 +1423,8 @@
     document.getElementById("aName").textContent = a.name;
     document.getElementById("aChips").innerHTML = chipsHTML(a);
     document.getElementById("aBio").textContent = a.bio;
-    document.getElementById("aConsult").innerHTML = '<div class="consult-note' + (a.textOnly ? "" : " ok") + '">' + a.consultNote + "</div>";
+    document.getElementById("aConsult").innerHTML = '<div class="consult-note' + (a.textOnly ? "" : " ok") + '">' + a.consultNote + "</div>" +
+      (a.id === "tyco" ? '<p style="margin-top:12px"><a class="btn dark" href="artists/tyco/">Tyco’s full story &amp; page →</a></p>' : "");
     document.getElementById("aEstimateBtn").textContent = "Request an estimate with " + a.name.split(" ")[0];
     document.getElementById("aConsultBtn").textContent = a.textOnly ? "Start a text consultation" : "Book a consultation";
     document.getElementById("aGalleryTitle").textContent = "Work by " + a.name.split(" ")[0];
