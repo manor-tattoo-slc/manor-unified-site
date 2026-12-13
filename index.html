@@ -629,6 +629,10 @@
       <div class="wrap">
         <form class="dark-form" id="requestForm">
           <h2>Your next tattoo starts here!</h2>
+          <!-- Invisible spam honeypot: hidden from people, filled by bots. -->
+          <div style="display:none" aria-hidden="true">
+            <label>Company website <input type="text" id="rqCompanyUrl" name="companyUrl" tabindex="-1" autocomplete="off"></label>
+          </div>
           <div id="rqTestBanner" class="rq-under18" role="status" hidden></div>
           <p class="intro">Just enter the details of your tattoo idea below — the more you tell us, the better the estimates you get back.</p>
 
@@ -762,6 +766,10 @@
         <p class="sub">Healed piece need a little love? Send us a photo of how it looks today and we'll get you back in with your artist.</p>
       </div>
       <form class="form-card" id="touchupForm">
+        <!-- Invisible spam honeypot: hidden from people, filled by bots. -->
+        <div style="display:none" aria-hidden="true">
+          <label>Company website <input type="text" id="tuCompanyUrl" name="companyUrl" tabindex="-1" autocomplete="off"></label>
+        </div>
         <div class="field">
           <label for="tuName">Your name *</label>
           <input type="text" id="tuName" autocomplete="name" required>
@@ -1320,7 +1328,26 @@
       if (current) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (view === "request" || view === "touchup") refreshFormToken();
   }
+
+  /* ---------- Invisible spam protection (honeypot + form token) ----------
+     Both public forms carry a hidden "companyUrl" field no person ever
+     sees or fills, and fetch a signed token from the request system
+     when the form view opens. The token rides along on submit so the
+     server can tell a real browser paced like a person from a script;
+     a filled honeypot or a too-fast/forged token is silently dropped
+     server-side. If the token fetch fails, the submit simply goes
+     without one — the server counts a missing token but lets it through,
+     so a real client is never blocked by this. */
+  var formToken = null;
+  function refreshFormToken(){
+    fetch("https://manor-request-system.onrender.com/api/form-token")
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if (d && d.t) formToken = d.t; })
+      .catch(function(){ /* no token — submit proceeds without one */ });
+  }
+  refreshFormToken();
   document.querySelectorAll("[data-nav]").forEach(function(b){
     b.addEventListener("click", function(){ show(b.getAttribute("data-nav")); });
   });
@@ -1726,6 +1753,8 @@
         siteSource:"manor", detectedSource:rqDetectedSource || null,
         submissionDoor:"website",
         testCode:rqTestCode || undefined,
+        companyUrl:document.getElementById("rqCompanyUrl").value,
+        formToken:formToken || undefined,
         fullName:v("rqName"), phone:v("rqPhone"), email:v("rqEmail")
       })
     }).then(function(res){
@@ -1942,6 +1971,8 @@
         body: JSON.stringify({
           artist:artist, clientName:name, clientEmail:email,
           description:desc, originalWhen:when,
+          companyUrl:document.getElementById("tuCompanyUrl").value,
+          formToken:formToken || undefined,
           images:payloads.filter(Boolean), submissionDoor:"website"
         })
       });
