@@ -499,15 +499,15 @@
       <img class="hero-img" src="assets/manor-building.webp" alt="The Manor at dusk — the brick 1901 house on South 400 East with roses in bloom and the gold Manor Tattoo sign" fetchpriority="high">
       <div class="hero-shade"></div>
       <div class="hero-inner wrap">
-        <h1>The Manor Tattoo Welcomes You</h1>
-        <p class="hero-sub">An elegant, inclusive tattoo studio in a historic 1901 estate at the base of the Avenues in Salt Lake City — owned by a collective of artists, not a single owner.</p>
+        <h1 id="heroTitle">The Manor Tattoo Welcomes You</h1>
+        <p class="hero-sub" id="heroSub">An elegant, inclusive tattoo studio in a historic 1901 estate at the base of the Avenues in Salt Lake City — owned by a collective of artists, not a single owner.</p>
         <div class="btn-row">
           <button type="button" class="btn" data-nav="artists">Browse Artists</button>
           <button type="button" class="btn light-ghost" data-nav="request">Get an Estimate</button>
           <button type="button" class="btn light-ghost" data-nav="booking">Book Online</button>
           <button type="button" class="btn light-ghost" data-nav="giftcards">Gift Cards</button>
         </div>
-        <p class="hero-meta">Walk-ins welcome · Open daily 9 AM – 10 PM</p>
+        <p class="hero-meta" id="heroMeta">Walk-ins welcome · Open daily 9 AM – 10 PM</p>
       </div>
     </div>
 
@@ -1453,13 +1453,16 @@
       '<span class="chips" style="display:flex">' + chipsHTML(a) + "</span>" +
       '<span class="go">View gallery →</span></span></button>';
   }
-  ["artistGrid","homeArtistGrid"].forEach(function(gid){
-    var g = document.getElementById(gid);
-    if (g) g.innerHTML = ARTISTS.map(cardHTML).join("");
-  });
-  document.querySelectorAll("[data-artist]").forEach(function(b){
-    b.addEventListener("click", function(){ selectArtist(b.getAttribute("data-artist")); show("artist"); });
-  });
+  function renderArtistCards(){
+    ["artistGrid","homeArtistGrid"].forEach(function(gid){
+      var g = document.getElementById(gid);
+      if (g) g.innerHTML = ARTISTS.map(cardHTML).join("");
+    });
+    document.querySelectorAll("[data-artist]").forEach(function(b){
+      b.addEventListener("click", function(){ selectArtist(b.getAttribute("data-artist")); show("artist"); });
+    });
+  }
+  renderArtistCards();
 
   /* Preferred-artist + touch-up artist selects */
   var rqArtist = document.getElementById("rqArtist");
@@ -1859,8 +1862,15 @@
       '<span class="go">Read article →</span></span></button>';
   }
   var articleGrid = document.getElementById("articleGrid");
-  if (articleGrid) articleGrid.innerHTML = ARTICLES.map(articleCardHTML).join("");
+  var currentArticleId = null;
+  function renderArticleCards(){
+    if (articleGrid) articleGrid.innerHTML = ARTICLES.map(articleCardHTML).join("");
+    document.querySelectorAll("[data-article]").forEach(function(b){
+      b.addEventListener("click", function(){ selectArticle(b.getAttribute("data-article")); show("article"); });
+    });
+  }
   function selectArticle(id){
+    currentArticleId = id;
     var a = ARTICLES.filter(function(x){ return x.id === id; })[0] || ARTICLES[0];
     var cover = document.getElementById("artCover");
     if (a.cover) { cover.src = a.cover; cover.alt = a.coverAlt; cover.style.display = ""; }
@@ -1876,9 +1886,7 @@
       return "<p>" + b[1] + "</p>";
     }).join("");
   }
-  document.querySelectorAll("[data-article]").forEach(function(b){
-    b.addEventListener("click", function(){ selectArticle(b.getAttribute("data-article")); show("article"); });
-  });
+  renderArticleCards();
   selectArticle(ARTICLES[0].id);
 
   /* ---------- Touch-up photos: real picker + previews  ---------- */
@@ -3159,6 +3167,54 @@
     s.classList.add("show");
   });
   gcRender();
+
+  /* ---------- Editable site content (content.json) ----------
+     The office Content editor saves words to content.json in this repo;
+     the page renders the inline copies above first (so it works even if
+     the fetch fails), then applies content.json over them when it loads.
+     Artist gallery photos ("pieces") are NOT in content.json — they stay
+     inline here. Any problem with the file/fetch leaves the inline
+     defaults untouched. */
+  function applySiteContent(data){
+    if (!data || typeof data !== "object") return;
+    if (Array.isArray(data.artists)) {
+      var editable = ["name","portrait","styles","consult","textOnly","consultNote","bio"];
+      data.artists.forEach(function(entry){
+        if (!entry || typeof entry.id !== "string") return;
+        var base = ARTISTS.filter(function(x){ return x.id === entry.id; })[0];
+        if (!base) return;
+        editable.forEach(function(k){ if (entry[k] !== undefined) base[k] = entry[k]; });
+        if (typeof entry.flash === "boolean") base.flash = entry.flash;
+        if (typeof entry.flashNow === "boolean") base.flashNow = entry.flashNow;
+        else if (entry.flashNow === undefined && "flashNow" in entry) base.flashNow = entry.flashNow;
+      });
+      ARTISTS.sort(function(x, y){ return x.name.localeCompare(y.name); });
+      renderArtistCards();
+      if (currentArtist) selectArtist(currentArtist.id);
+    }
+    if (Array.isArray(data.articles) && data.articles.length &&
+        data.articles.every(function(a){ return a && typeof a.id === "string" && typeof a.title === "string" && Array.isArray(a.body); })) {
+      ARTICLES = data.articles;
+      renderArticleCards();
+      selectArticle(ARTICLES.some(function(a){ return a.id === currentArticleId; }) ? currentArticleId : ARTICLES[0].id);
+    }
+    if (data.home && typeof data.home === "object") {
+      var ht = document.getElementById("heroTitle");
+      var hs = document.getElementById("heroSub");
+      var hm = document.getElementById("heroMeta");
+      if (ht && typeof data.home.heroTitle === "string" && data.home.heroTitle) ht.textContent = data.home.heroTitle;
+      if (hs && typeof data.home.heroSub === "string" && data.home.heroSub) hs.textContent = data.home.heroSub;
+      if (hm && typeof data.home.heroMeta === "string" && data.home.heroMeta) hm.textContent = data.home.heroMeta;
+    }
+  }
+  if (typeof fetch === "function") {
+    try {
+      fetch("content.json", { cache: "no-cache" })
+        .then(function(r){ if (!r.ok) throw new Error("content.json " + r.status); return r.json(); })
+        .then(function(data){ applySiteContent(data); })
+        .catch(function(){ /* inline defaults stay — the page is complete without it */ });
+    } catch (e) { /* same fallback */ }
+  }
 })();
 </script>
 </body>

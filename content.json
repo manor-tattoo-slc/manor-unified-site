@@ -1,0 +1,595 @@
+{
+  "artists": [
+    {
+      "id": "luz",
+      "name": "Luz",
+      "portrait": true,
+      "styles": [
+        "Floral",
+        "Fine line",
+        "Color"
+      ],
+      "flash": false,
+      "consult": "Text consultations only",
+      "textOnly": true,
+      "consultNote": "Luz consults by text only — booking her starts a text consultation, never an in-person one.",
+      "bio": "Tattoo artist specializing in floral and botanical pieces. My work blends fine lines and delicate details with a romantic, symbolic vision of nature. Inspired by flowers, birds, and forest life, I aim to capture the emotional beauty of the natural world in every tattoo."
+    },
+    {
+      "id": "nyx",
+      "name": "Nyx",
+      "portrait": true,
+      "styles": [
+        "Custom",
+        "Black & grey",
+        "Color"
+      ],
+      "flash": true,
+      "consult": "Consultations available",
+      "textOnly": false,
+      "consultNote": "Standard booking flow — start with an estimate, or book a consultation.",
+      "bio": "Allow us to introduce Nyx, a highly skilled tattoo artist who began their tattoo career in 1999 in Salt Lake City, Utah. With expertise in a range of tattoo styles, they bring exceptional artistry to each of their creations. Due to their esteemed reputation, Nyx often has a waiting period of several months, so we recommend planning ahead if you wish to book a session with them. Your tattoo will undoubtedly be worth the wait. Nyx is kind and welcoming to all members of our community and frequently participates in fundraising events for uplifting charitable causes."
+    },
+    {
+      "id": "melissa",
+      "name": "Melissa",
+      "portrait": true,
+      "styles": [
+        "Fine line",
+        "Color",
+        "Ornamental"
+      ],
+      "flash": true,
+      "consult": "Consultations available",
+      "textOnly": false,
+      "consultNote": "Standard booking flow — start with an estimate, or book a consultation.",
+      "bio": "Melissa is a talented female tattoo artist in Salt Lake City, Utah. She enjoys creating whimsical illustrations as well as black and gray realism pieces and everything in between. She is ready to transform your vision into a unique work of permanent body art. Attention to details and cleanliness are some of her top priorities."
+    },
+    {
+      "id": "tyco",
+      "name": "Tyco",
+      "portrait": true,
+      "styles": [
+        "Blackwork",
+        "Black & grey"
+      ],
+      "flash": true,
+      "flashNow": true,
+      "consult": "Consultations available",
+      "textOnly": false,
+      "consultNote": "Tyco has flash available right now, priced per piece — ask at the front desk or start an estimate.",
+      "bio": "Tyco is an abstract and avant garde tattoo artist. His work blends abstract and avant garde blackwork with realism, with flowing, unconventional pieces designed for the body. He has been tattooing for over 5 years. Now based in Salt Lake City at The Manor Tattoo SLC."
+    },
+    {
+      "id": "rafael",
+      "name": "Rafael",
+      "portrait": true,
+      "styles": [
+        "Dotwork",
+        "Fine line"
+      ],
+      "flash": true,
+      "consult": "Consultations available",
+      "textOnly": false,
+      "consultNote": "Rafael prefers Spanish — consultations and follow-ups can be offered in Spanish first.",
+      "bio": "Rafael is a Utah tattoo artist specializing in fine-line, dotwork, and blackwork tattoos. His attention to detail and style make his tattoos truly stand out. Book an appointment today and experience his artistry."
+    },
+    {
+      "id": "fabio",
+      "name": "Fabio",
+      "portrait": true,
+      "styles": [
+        "Black & grey realism",
+        "Color"
+      ],
+      "flash": false,
+      "consult": "Consultations available",
+      "textOnly": false,
+      "consultNote": "Standard booking flow — start with an estimate, or book a consultation.",
+      "bio": "The Manor is thrilled to introduce you to the mastery of Fabio, a highly skilled and experienced tattoo artist. With over a decade of experience in tattoo artistry, Fabio specializes in all styles of tattoos, evoking a unique mix of classic and modern techniques from his native Brazil."
+    },
+    {
+      "id": "stivens",
+      "name": "Stivens",
+      "portrait": true,
+      "styles": [
+        "Blackwork",
+        "Black watercolor"
+      ],
+      "flash": false,
+      "consult": "Consultations available",
+      "textOnly": false,
+      "consultNote": "Standard booking flow — start with an estimate, or book a consultation.",
+      "bio": "Specializing in blackwork and fine-line illustration tattoos in Salt Lake City, Utah. I'm drawn to the raw energy of graphic sketches and typography, focusing on the beauty of clean lines and soft grey wash. I'm dedicated to refining my craft with every project and providing a professional, welcoming space for your ideas. If you appreciate high-contrast art and refined, meaningful designs, let's talk. Hablo español."
+    },
+    {
+      "id": "hans",
+      "name": "Hans",
+      "portrait": true,
+      "styles": [
+        "Watercolor",
+        "Abstract",
+        "Surrealism"
+      ],
+      "flash": false,
+      "consult": "Consultations available",
+      "textOnly": false,
+      "consultNote": "Standard booking flow — start with an estimate, or book a consultation.",
+      "bio": "Hans is a visionary tattoo artist and painter in Salt Lake City, Utah. Renowned for his expertise in crafting abstract tattoos that embody the essence of conceptual art, Hans brings his clients' most imaginative ideas to life through his innovative and expressive artistry — concepts meant to connect deeply with each client's unique story, dreams, and emotions. By translating these elements into original tattoo designs, Hans creates meaningful body art that is a genuine reflection of the client's authentic expression. The process is dynamic and intuitive, with the tattoo evolving as it's inked, resulting in a one-of-a-kind piece that resonates with personal significance and artistic vision."
+    },
+    {
+      "id": "box",
+      "name": "Box",
+      "portrait": true,
+      "styles": [
+        "American Traditional",
+        "Black & grey",
+        "Illustrative"
+      ],
+      "flash": false,
+      "consult": "Consultations available",
+      "textOnly": false,
+      "consultNote": "Standard booking flow — start with an estimate, or book a consultation.",
+      "bio": "Box was born and raised in Salt Lake City and spent many years in the local music scene. He loves art, music, motorcycles, snowboarding and, most of all, spending time with his family. If you are looking for classic traditional imagery or a modern black and grey illustrative style, he has you covered. Box is always open to American Traditional, Black and Grey, illustrative, cartoons and fine line styles. He makes tattoos that will last and age great for years to come."
+    }
+  ],
+  "articles": [
+    {
+      "id": "more-than-ink",
+      "title": "More Than Ink: Tattooing as Ritual, Witness, and Healing — with Nyx",
+      "date": "December 6, 2026",
+      "author": "SLC Ink Office",
+      "cover": "assets/articles/nyx-cover.jpg",
+      "coverAlt": "Nyx tattooing at The Manor",
+      "excerpt": "Some tattoos are decoration. Some are jokes, souvenirs, or beautiful accidents. And then there are the other ones — the ones people get because something in their life has broken open, and they need the outside of their body to tell the truth about what's happening inside it.",
+      "body": [
+        [
+          "p",
+          "Some tattoos are decoration. Some are jokes, souvenirs, or beautiful accidents. And then there are the other ones — the ones people get because something in their life has broken open, and they need the outside of their body to tell the truth about what's happening inside it."
+        ],
+        [
+          "p",
+          "Nyx has been tattooing in Salt Lake City since 1999. In more than twenty-five years behind the machine, he has learned something that has very little to do with line weight or shading: a tattoo session is rarely just a tattoo session. Again and again, the people who sit down in his chair are in the middle of something — grief, loss, survival, change — and the tattoo is how they've chosen to mark it."
+        ],
+        [
+          "p",
+          "For Nyx, that's not a side effect of the work. That is the work."
+        ],
+        [
+          "h",
+          "A rite, whether we call it one or not"
+        ],
+        [
+          "p",
+          "Strip away the shop, the machine, and the modern appointment book, and what is left of tattooing is one of the oldest human rituals there is. A person chooses a symbol. They submit, willingly, to pain. They are permanently changed by it, and they walk back into the world carrying a mark that says: this mattered. This happened. I was here for it."
+        ],
+        [
+          "p",
+          "That structure — intention, ordeal, transformation — is the structure of every rite of passage humans have ever made. Nyx believes tattooing never actually stopped being that, even when we stopped talking about it that way. The ritual is built into the act itself. His job, as he sees it, is to honor it: to slow the session down enough, and hold the space carefully enough, that the meaning a client brought in with them doesn't get lost somewhere between the stencil and the final wipe."
+        ],
+        [
+          "h",
+          "The artist as witness"
+        ],
+        [
+          "p",
+          "There is an old figure in almost every culture — the one who stands beside people at the threshold moments of their lives. Births. Deaths. Healings. The passages nobody crosses unchanged. Nyx talks about the tattoo artist's role in terms that are honestly close to that: something shamanic, not in costume or ceremony, but in function."
+        ],
+        [
+          "p",
+          "People come to him when someone has died, and the tattoo becomes a memorial they can carry. They come after illness, after trauma, after the end of a marriage or the beginning of a life they didn't expect — and the tattoo becomes proof that they came through it. In those sessions, the artist is not just a technician executing a design. He is a witness. He hears the story. He translates it into an image. And then, carefully and permanently, he lays that mark on the person who will carry it for the rest of their life."
+        ],
+        [
+          "p",
+          "That is not a responsibility Nyx takes lightly. A mark made in a moment of grief will be looked at for decades, on ordinary mornings as much as hard anniversaries. It has to hold up — as art, and as meaning."
+        ],
+        [
+          "h",
+          "A connection that runs both ways"
+        ],
+        [
+          "p",
+          "Ask Nyx about the spiritual side of tattooing and he won't describe something one-directional. The connection in a real session runs both ways."
+        ],
+        [
+          "p",
+          "The client trusts the artist with their skin, their pain, and very often their story — sometimes a story they haven't said out loud to anyone else. The artist, in return, gives the session his full presence. Not just a steady hand, but attention: to what the piece means, to where the client is emotionally that day, to when to talk and when the quiet is doing more work than words could."
+        ],
+        [
+          "p",
+          "Something passes between people in that exchange. Clients describe leaving different than they arrived — lighter, sometimes, or settled, or simply marked in the way they needed to be. Nyx is honest that after twenty-five years, he doesn't leave those sessions unchanged either. You cannot sit with that much human grief, love, and stubborn hope, week after week, and stay untouched by it. He wouldn't want to."
+        ],
+        [
+          "h",
+          "Why the room matters"
+        ],
+        [
+          "p",
+          "It probably doesn't hurt that Nyx works out of a house built in 1901."
+        ],
+        [
+          "p",
+          "The Manor Tattoo SLC occupies a restored Victorian-era estate at 145 South 400 East — tall windows, ornate woodwork, and a century and a quarter of other people's lives layered into the walls. Tattooing has always belonged in liminal places, spaces a little apart from ordinary life, and a session at The Manor feels like exactly that: you step out of the street, out of the noise, and into a room where something deliberate is about to happen."
+        ],
+        [
+          "p",
+          "Nyx's work fits the house. His dark, colorful illustrative surrealism — dreamlike, symbolic, a little haunted at the edges — is the visual language of exactly the territory his clients bring him: dreams, omens, memory, the unconscious. But his range runs wide, built over decades, and the piece always bends to the person's story rather than the other way around."
+        ],
+        [
+          "h",
+          "If you're carrying something"
+        ],
+        [
+          "p",
+          "So what does all of this mean if you're the one thinking about a tattoo?"
+        ],
+        [
+          "p",
+          "It means you don't have to have the meaning figured out before you come in — only felt. Some of Nyx's most powerful pieces started as nothing more articulate than: something happened, and I need to mark it. Finding the image for that feeling is the collaboration. It's the conversation before the session, and sometimes during it."
+        ],
+        [
+          "p",
+          "It also means the experience itself matters, not just the healed result. A tattoo taken on as a rite — chosen carefully, sat for intentionally, carried consciously — tends to age differently in a person's life than one grabbed on impulse. Both have their place. But if yours is the first kind, you deserve an artist who understands what he's actually being asked to do."
+        ],
+        [
+          "p",
+          "Nyx is often booked months in advance, and for work like this, that wait is part of the point. These are not tattoos to rush."
+        ],
+        [
+          "p",
+          "Thinking about a piece with Nyx? Send us your idea through the estimate form — and tell us the story behind it, as much or as little of it as you want to share. He'll take it from there."
+        ]
+      ]
+    },
+    {
+      "id": "apprenticeship-portfolio",
+      "title": "Drawing Your Way In: How to Build a Portfolio for a Tattoo Apprenticeship",
+      "date": "November 23, 2026",
+      "author": "SLC Ink Office",
+      "cover": "assets/work/box-seraphim-full-back-wings-tattoo.jpg",
+      "coverAlt": "Box's seraphim full-back tattoo, eyes on the wings — the drawing skill a portfolio has to show",
+      "excerpt": "Every tattoo artist you admire started the same way: not with a machine, but with a pencil and a stack of drawings nobody had asked for yet.",
+      "body": [
+        [
+          "p",
+          "Every tattoo artist you admire started the same way: not with a machine, but with a pencil and a stack of drawings nobody had asked for yet."
+        ],
+        [
+          "p",
+          "If you're in high school or college and tattooing is where you want to end up, here's the honest truth from a working shop: the apprenticeship doesn't start the day a shop says yes. It starts years earlier, at your desk, every time you sit down and draw. This guide is about those years — what to draw, how to put it together, what shops actually look for, and how to walk through the door when you're ready."
+        ],
+        [
+          "p",
+          "One thing up front, because it matters: tattooing is an adult profession. You must be 18 to get tattooed, and apprenticeships are for adults too — licensing, health rules, and the law all work that way, and any shop worth learning from will hold that line. Nothing in this article changes that. What you CAN do right now, at any age, is build the drawing skills and the portfolio that will make a shop take you seriously the day you're old enough to ask."
+        ],
+        [
+          "h",
+          "What to draw"
+        ],
+        [
+          "p",
+          "Shops don't want to see that you can copy a tattoo off the internet. They want to see that you can DRAW — original work, in your own hand, that shows control and range. Build toward these:"
+        ],
+        [
+          "ul",
+          [
+            [
+              "Line work, line work, line work.",
+              "Clean, confident, single-weight lines are the foundation of tattooing. Draw designs in pen with no erasing. Wobbly lines you can't hide are exactly the point — they show you where you are."
+            ],
+            [
+              "The classics.",
+              "American traditional designs — eagles, roses, daggers, snakes, pin-up-inspired figures, ships — are the grammar of this trade. Redraw the classics to learn them, then design your own in that language."
+            ],
+            [
+              "Nature and anatomy.",
+              "Flowers, animals, skulls, hands, faces. Tattooers draw the natural world constantly, and it shows who has put in the observation hours."
+            ],
+            [
+              "Lettering.",
+              "Script is a specialty of its own. Practice alphabets by hand — clean, consistent letterforms are rarer than you'd think and shops notice."
+            ],
+            [
+              "Black and grey shading.",
+              "Smooth gradients with pencil or ink teach you the value control that shading in skin demands."
+            ],
+            [
+              "Finished pieces, not just sketches.",
+              "A portfolio of completed, polished designs tells a shop you can take an idea all the way — which is the entire job."
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Draw daily. A sketchbook you fill beats a tablet full of half-finished files, and volume is what turns shaky lines into steady ones."
+        ],
+        [
+          "h",
+          "How to build the portfolio"
+        ],
+        [
+          "p",
+          "When your drawing is ready to show, presentation is half the impression:"
+        ],
+        [
+          "ul",
+          [
+            [
+              "Physical portfolio, professionally simple.",
+              "A clean black portfolio book with clear sleeves, your best 20–30 finished pieces, strongest work first and last. Shops flip through these by hand — make it easy and make it tidy."
+            ],
+            [
+              "Finished art only.",
+              "No rough sketches, no school worksheets, no traced work, and absolutely no copies of other artists' tattoos presented as your designs. Redrawn classic flash is fine as study work — label it as study work."
+            ],
+            [
+              "Show range, then show focus.",
+              "Range proves you can draw; a clear point of view proves you're becoming an artist. Include both."
+            ],
+            [
+              "Keep a sketchbook going too.",
+              "Many artists will ask what you're working on now. A live sketchbook shows work ethic better than any speech."
+            ],
+            [
+              "Digital is a supplement, not the portfolio.",
+              "An art account online is fine as a bonus. The book in your hands is the main event."
+            ]
+          ]
+        ],
+        [
+          "h",
+          "What shops actually look for"
+        ],
+        [
+          "p",
+          "Here's the part nobody tells you: when a shop considers an apprentice, the art gets you the conversation — everything else gets you the apprenticeship."
+        ],
+        [
+          "ul",
+          [
+            [
+              "Drawing skill and potential.",
+              "Not perfection. Control, consistency, and obvious growth."
+            ],
+            [
+              "Work ethic.",
+              "Apprentices clean, set up, tear down, answer phones, and earn chair time slowly. Shops are watching whether you'll do the unglamorous 90% with the same energy as the drawing."
+            ],
+            [
+              "Humility and teachability.",
+              "You will be told your lines aren't ready, your design doesn't work, do it again. The apprentices who make it treat that as the gift it is."
+            ],
+            [
+              "Professionalism.",
+              "Show up on time, sober, polite, and prepared — to the first meeting and every day after."
+            ],
+            [
+              "Respect for the craft and the rules.",
+              "Bloodborne-pathogen training, licensing, and age laws aren't red tape; they're the profession. A shop that cuts those corners is a shop to walk away from — as a future apprentice and as a future client."
+            ]
+          ]
+        ],
+        [
+          "h",
+          "How to approach a shop (when you're 18+)"
+        ],
+        [
+          "ul",
+          [
+            [
+              "Be a known face first.",
+              "Get tattooed by artists you admire (once you're of age), attend shop events, follow the work. Cold walk-ins asking for an apprenticeship are easy to say no to; a respectful regular with a strong book is not."
+            ],
+            [
+              "Ask for a portfolio review, not a job.",
+              "“Would you be willing to look at my portfolio and tell me what to work on?” is the single best sentence an aspiring artist can say. Then actually take the advice, do the work, and come back in a few months."
+            ],
+            [
+              "Bring the book, dress like it matters, and don't bring an entourage.",
+              ""
+            ],
+            [
+              "Expect “not yet.”",
+              "Most artists hear it for a year or more. The ones who get in are the ones who kept drawing and kept showing up."
+            ],
+            [
+              "Never pay for a “tattoo school” shortcut without serious research,",
+              "and never tattoo friends at home. Kitchen work teaches bad habits, spreads real health risks, and can follow your reputation for years. The slow road is the real road."
+            ]
+          ]
+        ],
+        [
+          "h",
+          "The bottom line"
+        ],
+        [
+          "p",
+          "If you're a young artist reading this with a sketchbook nearby, you're already doing the first thing right. Draw every day. Study the classics. Build a book you're proud of. And when you're 18 and your lines are clean, walk into the shops whose work you respect, portfolio in hand, and ask them what to work on next."
+        ],
+        [
+          "p",
+          "We'll be glad to see the book."
+        ]
+      ]
+    },
+    {
+      "id": "tattooing-in-utah",
+      "title": "Tattooing in Utah: History, Culture & Haunted Lore",
+      "date": "November 6, 2026",
+      "author": "SLC Tattoos",
+      "cover": "assets/work/fabio-red-rock-canyon-color-arm-tattoo.jpg",
+      "coverAlt": "A color Delicate Arch and red rock canyon tattoo by Fabio — Utah landscape worn on skin",
+      "excerpt": "On paper, Utah should not be tattoo country. This is the Beehive State — a place built on industry, modesty, and pioneer restraint, where the dominant faith has historically counseled against marking the body at all.",
+      "body": [
+        [
+          "p",
+          "On paper, Utah should not be tattoo country. This is the Beehive State — a place built on industry, modesty, and pioneer restraint, where the dominant faith has historically counseled against marking the body at all. And yet: drive down State Street in Salt Lake City and you'll pass shop after shop, and every year hundreds of artists from around the world set up at the Salt Palace for the Salt Lake City International Tattoo Convention. There's even a claim that floats around local tattoo culture — repeated in a University of Utah–hosted essay on the city's tattoo scene — that Salt Lake is, per capita, one of the most tattooed cities in North America."
+        ],
+        [
+          "p",
+          "That contradiction is exactly what makes tattooing in Utah interesting. The ink here didn't grow up despite the culture. It grew up inside it, pushing against it, borrowing from it — and what came out looks like nowhere else."
+        ],
+        [
+          "h",
+          "A short history of tattooing in Utah"
+        ],
+        [
+          "p",
+          "Utah's early tattooing followed the classic American pattern: itinerant tattooers, sailors and soldiers passing through, carnival and circus work — ink as a trade carried by travelers rather than a storefront business. Documenting those years precisely is hard; as writers who have tried to chronicle Salt Lake's tattoo history have noted, the early record is thin, and old-timers still argue over which of the valley's early shops was truly first. What everyone agrees on is how small the scene was for a long time — and how much those first storefront shops mattered in getting it started."
+        ],
+        [
+          "p",
+          "The paper trail firms up in the fall of 1982, when the Salt Lake County Board of Health adopted Health Regulation #19, its body art facilities rule — the framework that still governs how tattoo and piercing studios in the county are permitted and inspected today. Regulation didn't kill the scene; if anything, it helped tattooing start its long move from the fringe to the storefront."
+        ],
+        [
+          "p",
+          "By the early 1990s, that move was underway but far from complete. In 1991, by one longtime artist's account, there were only three tattoo shops in the whole valley — and health procedures were so new that the shops ended up helping educate the regulators. Zoning did the rest of the shaping: because cities tended to allow body art only in certain, often industrial, areas, shops clustered along State Street, which locals came to call tattoo central."
+        ],
+        [
+          "p",
+          "Then came the mainstreaming, fast. The Salt Lake City International Tattoo Convention held its first event in 2004 and has run annually since, growing into one of the premier tattoo expos in the western United States. The law kept pace — in 2013, Utah's legislature tightened the rules around tattooing minors, requiring written parental consent and documentation. And in a quieter but telling cultural shift, when The Church of Jesus Christ of Latter-day Saints issued its revised For the Strength of Youth guide in 2022, the explicit line discouraging tattoos from earlier editions was gone, replaced with principle-based language inviting young members to ask whether they are honoring their bodies as sacred gifts. Nobody declared tattoos approved — but anyone who grew up here felt the temperature change."
+        ],
+        [
+          "p",
+          "Today's scene is what that history built: deeply skilled, fiercely local, and far more mainstream than anyone in 1991 would have predicted — while keeping a little of its old outsider edge."
+        ],
+        [
+          "h",
+          "How Utah culture shapes the ink"
+        ],
+        [
+          "p",
+          "Spend a day in any Utah shop and you'll see the state's iconography walk through the door."
+        ],
+        [
+          "p",
+          "Some of it is official. The beehive — Utah's state emblem since 1959, symbol of industry and the state's motto — gets tattooed constantly, in every style from traditional to fine line. So does the sego lily, the state flower since 1911, a desert bloom whose bulbs fed Native peoples and starving pioneers alike; few flowers anywhere carry that much survival story in three petals. The Great Seal of Utah literally pairs the two, beehive flanked by sego lilies, which may explain why they end up paired in tattoos too."
+        ],
+        [
+          "p",
+          "More of it is landscape. Utahns are an outdoors people, and their tattoos prove it: the Wasatch skyline rendered as a single unbroken line, red rock arches and canyon strata, ponderosa and quaking aspen, elk, bighorn sheep, desert wildflowers. Pioneer and railroad imagery runs deep as well — handcarts, covered wagons, steam locomotives, dates like 1847 — worn by people whose family stories go back to the wagon trains, and by converts to Utah who simply fell for the mythology of the place."
+        ],
+        [
+          "p",
+          "And then there's the tension, which might be the most Utah ingredient of all. Tattooing here has always existed in dialogue with the state's conservative, faith-centered mainstream — for years it was the visible uniform of the counterculture that gathered in neighborhoods like 9th and 9th, and getting tattooed could be a genuine statement of independence. That friction produced a scene with something to prove, and Utah artists responded by getting very, very good. Even now, a Utah tattoo often carries a small charge of declaration: this is mine, this is who I am, in a place that taught me exactly who I was supposed to be."
+        ],
+        [
+          "h",
+          "The spooky side"
+        ],
+        [
+          "p",
+          "A shop like ours — working out of an old house-like building in a city of 19th-century bones — gets asked about ghosts more than you'd expect. Utah earns the question. Salt Lake City is layered with pioneer history, mining money, and sudden death, and its ghost lore is unusually well documented."
+        ],
+        [
+          "p",
+          "Local lore says the Rio Grande Depot still hosts the Purple Lady — a young woman in a purple sequined dress who, the story goes, rushed onto the tracks after a quarrel with her soldier fiancé threw her engagement ring toward the rails, and was killed by a train. Staff and visitors have reported her for decades. Across town at the Capitol Theatre, the resident spirit is said to be Richard Duffin, a 17-year-old usher who died in a basement fire in 1949 while helping patrons escape; stagehands nicknamed him “George,” and blamed him for elevator antics and the smell of smoke where no fire burned — though the theatre has said he officially departed with a recent renovation. The McCune Mansion, built around 1900 for railroad and mining magnate Alfred McCune, is said to keep a little girl who appears in a drawing-room mirror and rearranges wedding flowers. And the old Portland Cement Works — now home to the Fear Factory haunted attraction — carries documented industrial tragedy: workers died in the plant's machinery in the early 1900s, and the site has been investigated by paranormal teams ever since, including a 2014 visit from the Ghost Adventures crew."
+        ],
+        [
+          "p",
+          "As for our own corner of 400 East: old Salt Lake buildings keep their secrets, and we'd rather show you than tell you. We wrote up what it's like to work late in this building — the sounds, the stories, the things the artists swear they've seen — in Is The Manor Haunted? Read it with the lights on."
+        ],
+        [
+          "p",
+          "Why do tattoos and ghost stories pair so well? Maybe because both are about marks that refuse to fade. A tattoo is a story you carry on skin; a haunting is a story a building carries on its walls. Utah is rich in both."
+        ],
+        [
+          "h",
+          "Get your piece of the story"
+        ],
+        [
+          "p",
+          "Whether your next tattoo is a sego lily, a Wasatch ridgeline, a beehive, or something with a darker story behind it, our artists would love to hear the idea. Meet the crew on our artists page, or tell us about your project and get an exact estimate — it takes about two minutes, and an artist will price it out for you."
+        ]
+      ]
+    },
+    {
+      "id": "is-the-manor-haunted",
+      "title": "Is The Manor Haunted?",
+      "date": "November 3, 2026",
+      "author": "SLC Tattoos",
+      "cover": "assets/articles/haunted.jpg",
+      "coverAlt": "A vintage tattoo room at The Manor, lamplight and flash on the walls",
+      "excerpt": "Every old house keeps a few of its secrets. Ours has been keeping them since 1901. Artists, guests, and even paranormal investigators keep reporting things they can't explain at The Manor.",
+      "body": [
+        [
+          "p",
+          "Every old house keeps a few of its secrets. Ours has been keeping them since 1901."
+        ],
+        [
+          "p",
+          "The Manor Tattoo SLC works out of a Victorian-era estate at the base of the Avenues in Salt Lake City — tall windows, ornate woodwork, a staircase that has carried more than a century of footsteps. When our collective of artists moved in back in 2019, we restored the house to something close to its former grandeur and got to work. The tattoos, we expected. The rest of it took some getting used to."
+        ],
+        [
+          "p",
+          "Because the house, by all accounts, is not entirely ours."
+        ],
+        [
+          "h",
+          "A house with a long memory"
+        ],
+        [
+          "p",
+          "The documented facts are these: the estate dates to 1901, when Salt Lake City was still young and the Avenues were rising above downtown as the neighborhood of grand homes. Houses like this one were built for large families and large lives, and they were built to last — thick walls, high ceilings, rooms within rooms. Ours survived the whole twentieth century and arrived in the twenty-first with its character intact."
+        ],
+        [
+          "p",
+          "What the records don't settle is what, exactly, a house holds onto after 120-odd years of people living, gathering, celebrating, and grieving inside it. That's where the documented facts end, and the stories begin."
+        ],
+        [
+          "h",
+          "Things that move. Sounds that don't belong."
+        ],
+        [
+          "p",
+          "Ask around the shop and you'll collect the accounts quickly, because they're not rare. Artists have watched supplies and small objects turn up somewhere other than where they were left — not lost, not misplaced, just moved, as if someone tidied up after us and disagreed with our system. Guests and artists alike have heard sounds with no obvious source: footsteps in empty rooms, the sort of noises an old house makes — except when they happen in a rhythm old houses don't usually keep."
+        ],
+        [
+          "p",
+          "Then there are the presences. More than one person, mid-session or closing up for the night, has described the unmistakable sense of being watched or accompanied in a room they knew to be empty. Nobody here will try to convince you of what it is. We're tattooers, not exorcists. But it happens often enough that new artists get warned about it the way you'd warn someone about a sticky door: not to frighten them, just so they aren't surprised."
+        ],
+        [
+          "p",
+          "It's become enough of a reputation that the building's listings across the web describe the studio, plainly, as “reportedly haunted,” noting that many visitors have reported paranormal encounters. We didn't write that copy to be cute. It's simply the house's biography at this point."
+        ],
+        [
+          "h",
+          "The investigators came, too"
+        ],
+        [
+          "p",
+          "We're not the only ones who've kept notes. Paranormal investigators — ghost hunters, in the plain term — have spent time in the house, including in the shop's earlier years, and they did not leave empty-handed. The teams who've come through reported finding evidence of paranormal activity here: the kind of readings, recordings, and experiences that investigators count as a place being genuinely active rather than merely atmospheric."
+        ],
+        [
+          "p",
+          "We'll let their findings stand as their findings — reported, not proven, as all such things are. But it's worth noting that the people who arrived with equipment and skepticism left with the same conclusion as the people who arrived with tattoo appointments: something in this house does not entirely keep to itself."
+        ],
+        [
+          "h",
+          "Come and see for yourself"
+        ],
+        [
+          "p",
+          "So — is The Manor haunted?"
+        ],
+        [
+          "p",
+          "Honestly? We don't know, and we'd be suspicious of anyone who claimed certainty either way. What we know is that a 1901 house in Salt Lake City has produced years of consistent, independent reports from artists, guests, and investigators — and that tattooing here, under high ceilings and watchful portraits-of-no-one, is an experience nobody forgets."
+        ],
+        [
+          "p",
+          "The only way to form your own opinion is to sit in the chair. Book a consultation, get a tattoo, and spend a few hours in the house. If the session is quiet, you'll leave with beautiful work. If it isn't... you'll leave with beautiful work and a story."
+        ],
+        [
+          "p",
+          "The living artists, we can vouch for. The others, you'll have to meet yourself."
+        ]
+      ]
+    }
+  ],
+  "home": {
+    "heroTitle": "The Manor Tattoo Welcomes You",
+    "heroSub": "An elegant, inclusive tattoo studio in a historic 1901 estate at the base of the Avenues in Salt Lake City — owned by a collective of artists, not a single owner.",
+    "heroMeta": "Walk-ins welcome · Open daily 9 AM – 10 PM"
+  }
+}
