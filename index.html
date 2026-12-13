@@ -802,7 +802,7 @@
     <div class="wrap">
       <div class="page-head">
         <h2>Body Piercing in Salt Lake City</h2>
-        <p class="sub">Professional piercing in a historic downtown studio — not a mall kiosk, not an afterthought. Hans and Stivens pierce at The Manor Tattoo SLC, 145 South 400 East, Salt Lake City, UT 84111.</p>
+        <p class="sub">Professional piercing in a historic downtown studio — not a mall kiosk, not an afterthought. Hans pierces at The Manor Tattoo SLC, 145 South 400 East, Salt Lake City, UT 84111.</p>
         <div class="btn-row" style="margin-top:14px">
           <a class="btn dark" href="https://slctattoos.as.me/piercing" target="_blank" rel="noopener">Book a piercing</a>
           <a class="btn ghost" href="tel:+13856454072">(385) 645-4072</a>
@@ -811,7 +811,7 @@
 
       <h3 style="margin-top:26px">Meet your piercers</h3>
       <p><strong>Hans</strong> — Piercing professionally since 2004. Hans also tattoos abstract watercolor surrealism here at The Manor, and runs our Friday piercing special.</p>
-      <p><strong>Stivens</strong> — Tattoo artist and body piercer at The Manor; blackwork and fine-line tattooing, piercing alongside Hans. Hablo español.</p>
+      <p><strong>Stivens</strong> — Tattoo artist at The Manor; blackwork and fine-line tattooing. Hablo español. (His piercings are paused for now — piercings are currently booking with Hans.)</p>
 
       <h3 style="margin-top:26px">Piercings and prices</h3>
       <p><strong>Ear</strong></p>
@@ -864,7 +864,7 @@
       <p><strong>Do you take walk-ins for piercings?</strong> Walk-ins based on availability — appointments preferred. We don't always have a piercer waiting in the studio, so message us first for a same-day appointment or to check walk-in availability.</p>
       <p><strong>How old do I have to be?</strong> We do not tattoo or pierce minors.</p>
       <p><strong>What is the Friday piercing special?</strong> Flat $40 with Hans on Ear Lobe ($40 each), Navel, Eyebrow, Nostril, Tongue, Lip, and Septum, Fridays only. Regular piercings still available Fridays at regular prices.</p>
-      <p><strong>Who does piercings at The Manor?</strong> Hans, piercing since 2004, and Stivens.</p>
+      <p><strong>Who does piercings at The Manor?</strong> Hans, piercing since 2004.</p>
       <p><strong>How long does a piercing take to heal?</strong> It depends on the piercing — your piercer will go over healing and aftercare with you at your appointment.</p>
       <p><strong>Where are you?</strong> <a href="https://www.google.com/maps/search/?api=1&query=145+South+400+East%2C+Salt+Lake+City%2C+UT+84111" target="_blank" rel="noopener">145 South 400 East, Salt Lake City, UT 84111</a>, downtown. (385) 645-4072.</p>
       <p><strong>Can I get a tattoo and a piercing at the same shop?</strong> Yes — both are done here. Book each service online.</p>
@@ -2017,7 +2017,7 @@
 
   function bkRenderPeople(){
     var piercing = bk.service === "piercing";
-    var people = bkTest.active ? ["Nyx"] : piercing ? ["Any available","Hans","Stivens"]
+    var people = bkTest.active ? ["Nyx"] : piercing ? ["Hans"] /* Stivens piercing paused 2026-12-13 (no equipment yet) — restore "Any available","Hans","Stivens" when he is set up */
       : ARTISTS.map(function(a){ return a.name; });
     var friday = piercing && bk.piercing && bk.piercing.friday;
     bkArtistsEl.innerHTML = people.map(function(name){
