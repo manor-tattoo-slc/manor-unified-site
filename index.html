@@ -2244,6 +2244,14 @@
     var btn = bkEl("bkContinue"), m = bkMissing(), amt = bkAmount();
     btn.textContent = (bk.service === "tattoo" ? "Continue to deposit"
       : bk.service === "consultation" ? "Continue to review" : "Continue to payment") + (amt ? " · " + amt : "");
+    if (!bkTest.active){
+      /* Public Beta: no real day/time can be picked here yet, so Continue
+         never unlocks on this door — say so plainly instead of asking for
+         a time the page cannot honestly offer. */
+      btn.disabled = true;
+      bkEl("bkMissing").textContent = "Online booking opens when this site launches — to book today, use our current booking page (step 5).";
+      return;
+    }
     btn.disabled = m.length > 0;
     bkEl("bkMissing").textContent = m.length ? "Pick " + m.join(", ") + " to continue." : "";
   }
@@ -2389,6 +2397,7 @@
   bkPhotoPicker("bkProjPhotos", bkRefPhotos, "bkProjPreviews", "Reference photo");
   bkPhotoPicker("bkExistingPhotos", bkExistingPhotos, "bkExistingPreviews", "Photo of your tattoo now");
   function bkShowReview(){
+    if (!bkTest.active) return; /* public Beta never advances past step 1 — no real booking exists behind it yet */
     var tattoo = bk.service === "tattoo", consult = bk.service === "consultation";
     bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : consult ? "Review & book your consultation" : "Review & payment";
     bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : consult ? "Consultation agreement" : "Piercing agreement";
@@ -2539,20 +2548,19 @@
   bkEl("bkCalNext").addEventListener("click", function(){ bkCalGo(1); });
   bkRenderCalendar();
 
-  var times = ["10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM"];
-  var bkTimesEl = document.getElementById("bkTimes");
-  bkTimesEl.innerHTML = times.map(function(t){
-    return '<button type="button" data-time="' + t + '" aria-pressed="false">' + t + "</button>";
-  }).join("");
-  bkTimesEl.querySelectorAll("[data-time]").forEach(function(b){
-    b.addEventListener("click", function(){
-      bkTimesEl.querySelectorAll("[data-time]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-      b.setAttribute("aria-pressed","true");
-      bk.time = b.getAttribute("data-time");
-      document.getElementById("bkSumTime").textContent = bk.time;
-      bkContinueState();
-    });
-  });
+  /* Public (non-test) times panel: NO selectable times exist behind this
+     page until online booking launches — never render invented slots.
+     The only honest content here is the launch note and the route to the
+     shop's live booking page. The private test door replaces this panel
+     with real API slots (bkTestAvailability / bkPickDay). */
+  function bkRenderLaunchTimes(){
+    if (bkTest.active) return;
+    bkEl("bkTimes").innerHTML =
+      '<p class="book-hint" style="margin:0">Real times open up here when online booking launches on this site. ' +
+      'To book today, use our current booking page — it has everyone\'s real availability.</p>' +
+      '<a class="btn dark" href="https://slctattoos.as.me" target="_blank" rel="noopener">Book on our current booking page</a>';
+  }
+  bkRenderLaunchTimes();
   setBookingArtist("Tyco");
   bkSummary();
 
