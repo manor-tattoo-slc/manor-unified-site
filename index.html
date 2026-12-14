@@ -1014,7 +1014,7 @@
         <div>
           <button type="button" class="btn bk-continue" id="bkPay" disabled>Pay deposit</button>
           <p class="bk-pay-missing" id="bkPayMissing"></p>
-          <p class="book-hint" id="bkPayNote" style="text-align:center">Online payment is coming soon — nothing will be charged or booked here yet.</p>
+          <p class="book-hint" id="bkPayNote" style="text-align:center">Deposits are paid securely through Stripe when you confirm — your booking confirms once Stripe confirms your payment.</p>
         </div>
       </div>
     </div>
@@ -2084,6 +2084,14 @@
   };
   var bkGift = null; /* applied gift card answer from the server, test door only */
   var bkTest = { active:false, ready:false, days:[], slot:null, req:0, code:rqTestCode || sessionStorage.getItem("bkTestCode") || null };
+  /* Public (live) booking state: config from the booking system's
+     /api/config, the picked real slot, a stale-load guard, and the bid
+     request key when the client arrived from a bid link. */
+  var bkLive = { config:null, slot:null, req:0, requestKey:null };
+  /* Who offers which consultation types: the static map paints first;
+     the live config's matrix replaces it (server ids mapped in
+     bkLiveApplyConfig). */
+  var bkConsultMatrix = BK_CONSULTS;
   /* Booking photos, kept apart on purpose: reference photos are what the
      client wants, existing-tattoo photos are what is on their skin now.
      Items are { url, payload } — payload lands when the shrink finishes,
@@ -2096,7 +2104,15 @@
 
   function bkRenderPeople(){
     var piercing = bk.service === "piercing";
-    var people = bkTest.active ? ["Nyx"] : piercing ? ["Hans"] /* Stivens piercing paused 2026-12-13 (no equipment yet) — restore "Any available","Hans","Stivens" when he is set up */
+    /* Piercers come from the live config once it loads (Hans only while
+       Stivens's piercing pause stands — the server enforces it too);
+       the static ["Hans"] paints until then. */
+    var piercerPeople = ["Hans"];
+    if (bkLive.config && bkLive.config.piercings){
+      var act = bkLive.config.piercings.activePiercers || [];
+      piercerPeople = act.length > 1 ? ["Any available"].concat(act) : act.slice();
+    }
+    var people = bkTest.active ? ["Nyx"] : piercing ? piercerPeople
       : ARTISTS.map(function(a){ return a.name; });
     var friday = piercing && bk.piercing && bk.piercing.friday;
     bkArtistsEl.innerHTML = people.map(function(name){
@@ -2107,8 +2123,8 @@
     bkArtistsEl.querySelectorAll("[data-bk-person]").forEach(function(b){
       b.addEventListener("click", function(){
         var name = b.getAttribute("data-bk-person");
-        if (bk.service === "piercing"){ bk.piercer = name; bkRenderPeople(); bkSummary(); }
-        else if (bk.service === "consultation"){ bk.artist = name; bkRenderPeople(); bkRenderConsultTypes(); bkSummary(); }
+        if (bk.service === "piercing"){ bk.piercer = name; bkRenderPeople(); bkSummary(); if (!bkTest.active) bkLiveAvailability(); }
+        else if (bk.service === "consultation"){ bk.artist = name; bkRenderPeople(); bkRenderConsultTypes(); bkSummary(); if (!bkTest.active) bkLiveAvailability(); }
         else setBookingArtist(name);
       });
     });
@@ -2118,7 +2134,7 @@
       "Any available is fine for most piercings — we'll confirm who you're with. Pick a name if you have a preference.";
   }
   function bkRenderConsultTypes(){
-    var offered = BK_CONSULTS[bk.artist] || [];
+    var offered = bkConsultMatrix[bk.artist] || [];
     if (bk.consult && offered.indexOf(bk.consult) < 0) bk.consult = null;
     bkEl("bkConsultTypes").innerHTML = offered.map(function(id){
       var t = BK_CONSULT_TYPES[id];
@@ -2128,6 +2144,7 @@
       b.addEventListener("click", function(){
         bk.consult = b.getAttribute("data-bk-consult");
         bkRenderConsultTypes(); bkSummary();
+        if (!bkTest.active) bkLiveAvailability();
       });
     });
     bkEl("bkConsultHint").textContent = !bk.artist ? "Pick an artist first — each artist consults their own way." :
@@ -2139,6 +2156,7 @@
     bk.artist = name;
     if (bk.service !== "tattoo") setBkService("tattoo");
     bkRenderPeople(); bkSummary();
+    if (!bkTest.active) bkLiveAvailability();
   }
   bkEl("bkSeeWork").addEventListener("click", function(){
     var a = ARTISTS.filter(function(x){ return x.name === bk.artist; })[0];
@@ -2156,25 +2174,37 @@
         x.setAttribute("aria-pressed", String(x === b));
       });
       bkSummary();
-      if (bkTest.active) bkTestAvailability();
+      if (bkTest.active) bkTestAvailability(); else bkLiveAvailability();
     });
   });
 
+  /* Piercing options are defs-driven: the static defs paint the select
+     instantly; the live config replaces them with the booking system's
+     own service list — ids, prices and minutes all server-side truth,
+     so what a client picks is exactly what the API can book. */
+  var bkPiercingDefs = BK_PIERCINGS.map(function(x, i){
+    return { id:"s" + i, name:x[0], optionName:x[0], minutes:x[1], priceText:x[2], fridaySpecial:false };
+  }).concat(BK_FRIDAY.map(function(name, i){
+    return { id:"f" + i, name:name + " — Friday Special", optionName:name, minutes:10, priceText:"$40", fridaySpecial:true };
+  }));
   var bkPiercingEl = bkEl("bkPiercing");
-  bkPiercingEl.innerHTML = '<option value="">Choose your piercing…</option>' +
-    '<optgroup label="Piercing">' + BK_PIERCINGS.map(function(x, i){
-      return '<option value="s' + i + '">' + x[0] + " — " + x[2] + " · " + x[1] + " min</option>";
-    }).join("") + "</optgroup>" +
-    '<optgroup label="Friday Special with Hans — $40">' + BK_FRIDAY.map(function(name, i){
-      return '<option value="f' + i + '">' + name + " special — $40 · 10 min · Fridays</option>";
-    }).join("") + "</optgroup>";
+  function bkRenderPiercingOptions(){
+    bkPiercingEl.innerHTML = '<option value="">Choose your piercing…</option>' +
+      '<optgroup label="Piercing">' + bkPiercingDefs.filter(function(d){ return !d.fridaySpecial; }).map(function(d){
+        return '<option value="' + d.id + '">' + d.optionName + " — " + d.priceText + " · " + d.minutes + " min</option>";
+      }).join("") + "</optgroup>" +
+      '<optgroup label="Friday Special with Hans — $40">' + bkPiercingDefs.filter(function(d){ return d.fridaySpecial; }).map(function(d){
+        return '<option value="' + d.id + '">' + d.optionName + " special — $40 · " + d.minutes + " min · Fridays</option>";
+      }).join("") + "</optgroup>";
+  }
+  bkRenderPiercingOptions();
   bkPiercingEl.addEventListener("change", function(){
-    var v = bkPiercingEl.value;
-    if (!v) bk.piercing = null;
-    else if (v.charAt(0) === "f") bk.piercing = { name:BK_FRIDAY[+v.slice(1)] + " — Friday Special", mins:10, price:"$40", friday:true };
-    else { var x = BK_PIERCINGS[+v.slice(1)]; bk.piercing = { name:x[0], mins:x[1], price:x[2], friday:false }; }
+    var def = null;
+    bkPiercingDefs.forEach(function(d){ if (d.id === bkPiercingEl.value) def = d; });
+    bk.piercing = def ? { id:def.id, name:def.name, mins:def.minutes, price:def.priceText, friday:def.fridaySpecial } : null;
     if (bk.piercing && bk.piercing.friday) bk.piercer = "Hans";
     bkRenderPeople(); bkSummary();
+    if (!bkTest.active) bkLiveAvailability();
   });
 
   function setBkService(service){
@@ -2199,6 +2229,7 @@
     bkRenderPeople();
     if (service === "consultation") bkRenderConsultTypes();
     bkSummary();
+    if (!bkTest.active) bkLiveAvailability();
   }
   document.querySelectorAll("[data-bk-service]").forEach(function(b){
     b.addEventListener("click", function(){ setBkService(b.getAttribute("data-bk-service")); });
@@ -2244,14 +2275,6 @@
     var btn = bkEl("bkContinue"), m = bkMissing(), amt = bkAmount();
     btn.textContent = (bk.service === "tattoo" ? "Continue to deposit"
       : bk.service === "consultation" ? "Continue to review" : "Continue to payment") + (amt ? " · " + amt : "");
-    if (!bkTest.active){
-      /* Public Beta: no real day/time can be picked here yet, so Continue
-         never unlocks on this door — say so plainly instead of asking for
-         a time the page cannot honestly offer. */
-      btn.disabled = true;
-      bkEl("bkMissing").textContent = "Online booking opens when this site launches — to book today, use our current booking page (step 5).";
-      return;
-    }
     btn.disabled = m.length > 0;
     bkEl("bkMissing").textContent = m.length ? "Pick " + m.join(", ") + " to continue." : "";
   }
@@ -2331,11 +2354,9 @@
   }
   function bkPayState(){
     var m = bkProjectMissing();
-    if (bkTest.active){
-      if (!bkEl("bkFirst").value.trim()) m.push("your first name");
-      if (!bkEl("bkPhone").value.trim()) m.push("your phone");
-      if (!bkEl("bkEmail").value.trim()) m.push("your email");
-    }
+    if (!bkEl("bkFirst").value.trim()) m.push("your first name");
+    if (!bkEl("bkPhone").value.trim()) m.push("your phone");
+    if (!bkEl("bkEmail").value.trim()) m.push("your email");
     var agreed = bkEl("bkAgree").checked;
     bkEl("bkPay").disabled = m.length > 0 || !agreed;
     var parts = [];
@@ -2397,7 +2418,7 @@
   bkPhotoPicker("bkProjPhotos", bkRefPhotos, "bkProjPreviews", "Reference photo");
   bkPhotoPicker("bkExistingPhotos", bkExistingPhotos, "bkExistingPreviews", "Photo of your tattoo now");
   function bkShowReview(){
-    if (!bkTest.active) return; /* public Beta never advances past step 1 — no real booking exists behind it yet */
+    if (!bkTest.active && !bkLive.slot) return; /* no real slot picked, no review — never advance on an invented time */
     var tattoo = bk.service === "tattoo", consult = bk.service === "consultation";
     bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : consult ? "Review & book your consultation" : "Review & payment";
     bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : consult ? "Consultation agreement" : "Piercing agreement";
@@ -2424,16 +2445,16 @@
     bkEl("bkAgreeLabel").textContent = consult
       ? "I have read and agree to the consultation terms above."
       : "I have read and agree to the deposit terms above.";
-    bkEl("bkPay").textContent = consult ? "Book free consultation (Beta)"
-      : (tattoo ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount()) + " (Beta)";
+    bkEl("bkPay").textContent = consult ? "Book free consultation"
+      : tattoo ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount();
     if (bkTest.active){
       bkEl("bkPay").textContent = "Pay " + bkAmount() + " deposit — TEST card only";
       bkEl("bkPayNote").textContent = bkTest.ready
         ? "TEST BOOKING — Stripe test mode, no real money. Use a Stripe test card on the next screen. No text or email is sent for test bookings yet."
         : "Test payments are not switched on yet — nothing will be booked or charged.";
     } else bkEl("bkPayNote").textContent = consult
-      ? "Online booking is coming soon — nothing will be booked here yet. Consultations are free."
-      : "Online payment is coming soon — nothing will be charged or booked here yet.";
+      ? "Consultations are free — booking confirms right away, no card needed."
+      : "Paid securely through Stripe — you'll be sent to Stripe's checkout, and your booking confirms once Stripe confirms your payment.";
     bkProjectTypeUI();
     bkPayState();
     bkEl("bkStep1").hidden = true;
@@ -2447,21 +2468,18 @@
   bkEl("bkAgree").addEventListener("change", bkPayState);
   bkEl("bkPay").addEventListener("click", function(){
     if (bkTest.active){ bkTestSubmit(); return; }
-    bkEl("bkPayNote").textContent = bk.service === "consultation"
-      ? "Online consultation booking is coming soon — nothing was booked. To set one up today, call or text us at (385) 645-4072."
-      : "Online booking is coming soon — nothing was charged or booked. To book today, call or text us at (385) 645-4072.";
+    bkLiveSubmit();
   });
 
-  /* ---------- Monthly calendar (shared: public Beta + real test) ----------
-     One month grid for both doors. Public Beta: past days greyed, later
-     days tappable, still coming-soon (nothing books). Private test: only
-     days the booking API returns real slots for are tappable (gold dot),
-     closed/full days greyed. The API answers at most 31 days per call
-     and takes a `from` date, so the test door fetches one call per
-     displayed month, from the 1st — the same pattern as the booking
-     system's own /book page. Nav runs from this month through three
-     months out (that page's window, ~90 days); the API itself sets no
-     horizon, so widening later is this one number. */
+  /* ---------- Monthly calendar (shared: public live + private test) ----------
+     One month grid for both doors. On both, only days the booking API
+     returns real slots for are tappable (gold dot); closed/full days
+     greyed. The API answers at most 31 days per call and takes a `from`
+     date, so both doors fetch one call per displayed month, from the
+     1st — the same pattern as the booking system's own /book page. Nav
+     runs from this month through three months out (that page's window,
+     ~90 days); the API itself sets no horizon, so widening later is
+     this one number. */
   var BK_CAL_MONTHS_AHEAD = 3;
   var BK_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -2481,8 +2499,9 @@
     var q = dateStr.split("-").map(Number);
     return dayNames[new Date(q[0], q[1] - 1, q[2]).getDay()] + ", " + BK_MONTHS[q[1] - 1] + " " + q[2] + ", " + q[0];
   }
-  /* days: null = public Beta (no real availability behind it);
-     a map dateStr -> API day = the real test door. */
+  /* days: null only for the first paint before the live loader runs;
+     a map dateStr -> API day = real availability (public API, or the
+     private test door while it is active). */
   var bkCalState = { month:bkDenverToday().slice(0, 7), days:null, selected:"" };
   function bkRenderCalendar(){
     var month = bkCalState.month, today = bkDenverToday();
@@ -2495,13 +2514,14 @@
     for (var b = 0; b < new Date(y, m - 1, 1).getDay(); b++) html += '<span class="blank"></span>';
     for (var d = 1; d <= bkDaysInMonth(month); d++){
       var dateStr = month + "-" + String(d).padStart(2, "0");
-      /* Beta keeps its old rule (from tomorrow on); real days are open
-         exactly when the API returned slots — notice, blocks and full
-         days are already decided server-side, never re-guessed here. */
+      /* Real days are open exactly when the API returned slots — notice,
+         blocks and full days are already decided server-side, never
+         re-guessed here. The days===null fallback (first paint only)
+         keeps tomorrow-on tappable until the loader replaces the map
+         in the same synchronous boot, so it is never actually seen. */
       var open = bkCalState.days ? !!(bkCalState.days[dateStr] && bkCalState.days[dateStr].slots.length)
                                  : dateStr > today;
-      /* The gold dot means a REAL opening, so the Beta grid never wears
-         it — its days are plain tappable buttons under a coming-soon note. */
+      /* The gold dot means a REAL opening. */
       var cls = (open && bkCalState.days ? "bk-open" : "") + (dateStr === today ? " bk-today" : "");
       html += '<button type="button" data-bk-date="' + dateStr + '"' + (cls ? ' class="' + cls.trim() + '"' : "") +
         (open ? "" : " disabled") + ' aria-pressed="' + String(dateStr === bkCalState.selected) + '"' +
@@ -2517,9 +2537,9 @@
     bk.date = bkDateLabel(dateStr);
     bkEl("bkSumDate").textContent = bk.date;
     bkRenderCalendar();
-    if (bkTest.active){
+    if (bkTest.active || bkLiveReady()){
       var day = bkCalState.days && bkCalState.days[dateStr];
-      bk.time = ""; bkTest.slot = null;
+      bk.time = ""; bkTest.slot = null; bkLive.slot = null;
       bkEl("bkSumTime").textContent = "Pick a time";
       bkEl("bkTimes").innerHTML = (day ? day.slots : []).map(function(sl, i){
         return '<button type="button" data-bk-slot="' + i + '" aria-pressed="false">' + sl.label + "</button>";
@@ -2528,8 +2548,9 @@
         tb.addEventListener("click", function(){
           bkEl("bkTimes").querySelectorAll("[data-bk-slot]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
           tb.setAttribute("aria-pressed","true");
-          bkTest.slot = day.slots[Number(tb.getAttribute("data-bk-slot"))];
-          bk.time = bkTest.slot.label;
+          var slot = day.slots[Number(tb.getAttribute("data-bk-slot"))];
+          if (bkTest.active) bkTest.slot = slot; else bkLive.slot = slot;
+          bk.time = slot.label;
           bkEl("bkSumTime").textContent = bk.time;
           bkContinueState();
         });
@@ -2542,27 +2563,276 @@
     /* Browsing months never throws away a picked day/time — the summary
        keeps it, and it shows selected again when its month is back. */
     if (bkTest.active) bkTestLoadMonth();
-    else bkRenderCalendar();
+    else bkLiveLoadMonth();
   }
   bkEl("bkCalPrev").addEventListener("click", function(){ bkCalGo(-1); });
   bkEl("bkCalNext").addEventListener("click", function(){ bkCalGo(1); });
   bkRenderCalendar();
-
-  /* Public (non-test) times panel: NO selectable times exist behind this
-     page until online booking launches — never render invented slots.
-     The only honest content here is the launch note and the route to the
-     shop's live booking page. The private test door replaces this panel
-     with real API slots (bkTestAvailability / bkPickDay). */
-  function bkRenderLaunchTimes(){
-    if (bkTest.active) return;
-    bkEl("bkTimes").innerHTML =
-      '<p class="book-hint" style="margin:0">Real times open up here when online booking launches on this site. ' +
-      'To book today, use our current booking page — it has everyone\'s real availability.</p>' +
-      '<a class="btn dark" href="https://slctattoos.as.me" target="_blank" rel="noopener">Book on our current booking page</a>';
-  }
-  bkRenderLaunchTimes();
   setBookingArtist("Tyco");
   bkSummary();
+
+  /* ---------- Public booking (live: every artist, every kind) ----------
+     This page books for real through the booking system's PUBLIC flow —
+     the same data and contract as its own /book page: availability from
+     GET /api/availability, creation via POST /api/bookings. The private
+     test door below takes precedence whenever Jake's test code is
+     active; every live function here stands down while bkTest.active.
+     No placeholder availability anywhere: a day is tappable only when
+     the API returned real slots for it, and a calendar the server
+     cannot prove fails closed with the server's own message. */
+  var BK_API = "https://manor-booking-system.onrender.com";
+  function bkEsc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function bkLiveFetch(path, opts){
+    return fetch(BK_API + path, opts).then(function(r){ return r.json().then(function(d){
+      if (!r.ok){ var e = new Error(d.error || "Something went wrong."); e.code = d.code; e.status = r.status; throw e; }
+      return d;
+    }); });
+  }
+  function bkLiveGet(path){ return bkLiveFetch(path); }
+  function bkLivePost(path, body){
+    return bkLiveFetch(path, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) });
+  }
+  function bkLiveHours(){ return bk.length ? (bk.length.id === "small" ? 1.5 : Number(bk.length.id)) : null; }
+  function bkLiveReady(){
+    if (bk.service === "tattoo") return !!(bk.artist && bk.length);
+    if (bk.service === "consultation") return !!(bk.artist && bk.consult);
+    return !!bk.piercing;
+  }
+  function bkLiveInit(){
+    bkLiveGet("/api/config").then(function(cfg){
+      bkLive.config = cfg;
+      bkLiveApplyConfig();
+      bkLivePreselect();
+      bkEl("bkComingSoon").hidden = true;
+      bkLiveLoadMonth();
+    }).catch(function(){
+      /* Fail closed: no tappable days, and an honest pointer to the phone. */
+      bkCalState.days = {};
+      bkRenderCalendar();
+      bkEl("bkDayHint").textContent = "Live booking could not load just now — please call or text us at (385) 645-4072 to book.";
+    });
+  }
+  function bkLiveApplyConfig(){
+    var cfg = bkLive.config;
+    /* Consultation types per artist from the server's matrix (its id
+       for in-person is "in-person"; this page's buttons use "inperson"). */
+    if (cfg.consultations && cfg.consultations.matrix){
+      bkConsultMatrix = {};
+      Object.keys(cfg.consultations.matrix).forEach(function(name){
+        bkConsultMatrix[name] = cfg.consultations.matrix[name].map(function(id){
+          return id === "in-person" ? "inperson" : id;
+        });
+      });
+      if (bk.service === "consultation") bkRenderConsultTypes();
+    }
+    /* Piercing services from the server's list — ids, prices, minutes. */
+    if (cfg.piercings && cfg.piercings.services){
+      bkPiercingDefs = cfg.piercings.services.map(function(s){
+        return { id:s.id, name:s.name, optionName:s.name.replace(/^Friday Special — /, ""),
+          minutes:s.minutes, priceText:"$" + s.price + (s.priceMax ? "–$" + s.priceMax : ""), fridaySpecial:!!s.fridaySpecial };
+      });
+      bk.piercing = null;
+      bkRenderPiercingOptions();
+      var active = cfg.piercings.activePiercers || [];
+      if (active.length === 1 && bk.piercer === "Any available") bk.piercer = active[0];
+      bkRenderPeople(); bkSummary();
+    }
+  }
+  /* Bid links land here as ?req=<key>&artist=<name>&hours=<quoted>:
+     preselect the artist and the quoted session length, and pull the
+     project answers the client already gave into the step-2 form. */
+  function bkLivePreselect(){
+    if (bkTest.code) return; /* the private test door owns its own links */
+    var params = new URLSearchParams(window.location.search);
+    var artist = params.get("artist"), hours = params.get("hours"), req = params.get("req") || params.get("key");
+    if (artist && ARTISTS.some(function(a){ return a.name === artist; })) setBookingArtist(artist);
+    if (hours){
+      var h = Number(hours);
+      if (isFinite(h) && h >= 1 && h <= 8 && Math.round(h * 2) === h * 2){
+        var btn = bkEl("bkLengths").querySelector('[data-bk-length="' + (h === 1.5 ? "small" : String(h)) + '"]');
+        if (btn) btn.click();
+        else {
+          /* A quoted half-hour from a bid gets its own length button.
+             The deposit shown is the next ladder step up; the
+             availability response carries the server's exact figure
+             and replaces it (bkLiveLoadMonth). */
+          var dep = 300;
+          BK_LENGTHS.forEach(function(l){
+            var lh = l.id === "small" ? 1.5 : Number(l.id);
+            if (lh >= h && l.deposit < dep) dep = l.deposit;
+          });
+          var entry = { id:String(h), label:h + " hours — as quoted", what:h + " hours (as quoted in your bid)", deposit:dep };
+          var b = document.createElement("button");
+          b.type = "button"; b.setAttribute("data-bk-length", entry.id);
+          b.setAttribute("aria-pressed", "true"); b.textContent = entry.label;
+          bkEl("bkLengths").appendChild(b);
+          bkEl("bkLengths").querySelectorAll("[data-bk-length]").forEach(function(x){
+            if (x !== b) x.setAttribute("aria-pressed", "false");
+          });
+          b.addEventListener("click", function(){
+            bk.length = entry;
+            bkEl("bkLengths").querySelectorAll("[data-bk-length]").forEach(function(x){
+              x.setAttribute("aria-pressed", String(x === b));
+            });
+            bkSummary();
+            if (bkTest.active) bkTestAvailability(); else bkLiveAvailability();
+          });
+          bk.length = entry;
+          bkSummary();
+          bkLiveAvailability();
+        }
+      }
+    }
+    if (req){
+      bkLive.requestKey = req;
+      bkLiveLoadRequestContext(req);
+      show("booking");
+    }
+  }
+  function bkLiveLoadRequestContext(key){
+    bkLiveGet("/api/booking/request-context?key=" + encodeURIComponent(key)).then(function(d){
+      if (!d.configured || !d.request) return;
+      var r = d.request;
+      function pickText(selectId, text){
+        if (!text) return;
+        var sel = bkEl(selectId);
+        for (var i = 0; i < sel.options.length; i++){
+          if (sel.options[i].text === text || sel.options[i].value === text){ sel.selectedIndex = i; return; }
+        }
+      }
+      pickText("bkProjType", r.projectType);
+      if (r.description) bkEl("bkProjDesc").value = r.description;
+      if (r.placement) bkEl("bkProjPlacement").value = r.placement;
+      if (r.size) bkEl("bkProjSize").value = r.size;
+      pickText("bkProjColor", r.colorPreference);
+      bkEl("bkProjSource").hidden = false;
+      bkProjectTypeUI(); bkPayState();
+    }).catch(function(){ /* a stale bid key still books fine by hand */ });
+  }
+  /* A selection change starts over: this month, no day or time picked.
+     Month nav reuses bkLiveLoadMonth and keeps the pick. */
+  function bkLiveAvailability(){
+    if (bkTest.active) return;
+    bk.date = ""; bk.time = ""; bkLive.slot = null; bkCalState.selected = "";
+    bkCalState.month = bkDenverToday().slice(0, 7);
+    bkEl("bkSumDate").textContent = "Pick a day"; bkEl("bkSumTime").textContent = "Pick a time";
+    bkEl("bkTimes").innerHTML = ""; bkContinueState();
+    bkLiveLoadMonth();
+  }
+  function bkLiveQuery(month){
+    var q;
+    if (bk.service === "consultation")
+      q = "kind=consultation&artist=" + encodeURIComponent(bk.artist) +
+          "&consultType=" + encodeURIComponent(bk.consult === "inperson" ? "in-person" : bk.consult);
+    else if (bk.service === "piercing")
+      q = "kind=piercing&service=" + encodeURIComponent(bk.piercing.id) +
+          "&piercer=" + encodeURIComponent(bk.piercer === "Any available" ? "any" : bk.piercer);
+    else
+      q = "kind=tattoo&artist=" + encodeURIComponent(bk.artist) + "&hours=" + encodeURIComponent(bkLiveHours());
+    return q + "&from=" + month + "-01&days=" + bkDaysInMonth(month);
+  }
+  function bkLiveLoadMonth(){
+    if (bkTest.active) return;
+    var month = bkCalState.month, req = ++bkLive.req;
+    if (!bkLive.config){ bkCalState.days = {}; bkRenderCalendar(); return; }
+    if (!bkLiveReady()){
+      bkCalState.days = {};
+      bkRenderCalendar();
+      bkEl("bkDayHint").textContent = bk.service === "piercing"
+        ? "Pick a piercing and the real open days will load."
+        : bk.service === "consultation"
+          ? "Pick an artist and how you'd like to consult, and the real open days will load."
+          : "Pick an artist and a session length and the real open days will load.";
+      return;
+    }
+    bkEl("bkCalNote").textContent = "Real availability · 12 hours' notice";
+    bkCalState.days = {}; /* nothing tappable until the real answer lands */
+    bkRenderCalendar();
+    bkEl("bkDayHint").textContent = "Loading real availability…";
+    bkLiveGet("/api/availability?" + bkLiveQuery(month)).then(function(d){
+      if (req !== bkLive.req || bkTest.active) return; /* a newer pick already won */
+      bkCalState.days = {};
+      d.days.forEach(function(x){ bkCalState.days[x.date] = x; });
+      if (bk.service === "tattoo" && bk.length && typeof d.deposit === "number") bk.length.deposit = d.deposit;
+      bkRenderCalendar();
+      bkSummary();
+      var open = d.days.filter(function(x){ return x.slots.length; }).length;
+      bkEl("bkDayHint").textContent = open
+        ? "Gold dot = a real opening; greyed days are closed or full."
+        : "No openings in " + bkEl("bkCalTitle").textContent + " for this pick — try the next month › or a different choice.";
+    }).catch(function(e){
+      if (req !== bkLive.req || bkTest.active) return;
+      /* Fail closed, honestly (503 calendar-unavailable speaks for
+         itself, call-the-shop included). */
+      bkCalState.days = {};
+      bkRenderCalendar();
+      bkEl("bkDayHint").textContent = e.code === "calendar-unavailable" ? e.message
+        : "Availability could not load: " + e.message + " Please call or text us at (385) 645-4072.";
+    });
+  }
+  function bkLiveSubmit(){
+    if (!bkLive.slot){ bkShowReviewNote("Pick a real day and time first."); return; }
+    var btn = bkEl("bkPay"); btn.disabled = true; btn.textContent = "Booking…";
+    var payload = {
+      start:bkLive.slot.start,
+      clientName:(bkEl("bkFirst").value.trim() + " " + bkEl("bkLast").value.trim()).trim(),
+      clientPhone:bkEl("bkPhone").value.trim(), clientEmail:bkEl("bkEmail").value.trim(),
+      policyAck:bkEl("bkAgree").checked
+    };
+    if (bk.service === "consultation"){
+      payload.serviceKind = "consultation";
+      payload.artist = bk.artist;
+      payload.consultType = bk.consult === "inperson" ? "in-person" : bk.consult;
+    } else if (bk.service === "piercing"){
+      payload.serviceKind = "piercing";
+      payload.piercingServiceId = bk.piercing.id;
+      payload.piercer = bk.piercer === "Any available" ? "any" : bk.piercer;
+    } else {
+      payload.artist = bk.artist;
+      payload.hours = bkLiveHours();
+      if (bkLive.requestKey) payload.requestKey = bkLive.requestKey;
+      payload.project = { projectType:bkEl("bkProjType").value,
+        description:bkEl("bkProjDesc").value, placement:bkEl("bkProjPlacement").value,
+        size:bkEl("bkProjSize").value, colorPreference:bkEl("bkProjColor").value,
+        referenceLinks:bkEl("bkProjLinks").value };
+      payload.images = bkPhotoPayloads(bkRefPhotos);
+      /* The tattoo that is there NOW, never mixed into reference photos. */
+      payload.existingTattooPhotos = bkExistingState() === "hidden" ? [] : bkPhotoPayloads(bkExistingPhotos);
+    }
+    bkLivePost("/api/bookings", payload).then(function(d){
+      bkLiveShowResult(d.booking);
+    }).catch(function(e){
+      btn.disabled = false;
+      btn.textContent = bk.service === "consultation" ? "Book free consultation"
+        : bk.service === "tattoo" ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount();
+      bkShowReviewNote(e.message);
+      bkLiveLoadMonth(); /* the slot may have been taken meanwhile — refresh honestly */
+    });
+  }
+  function bkLiveShowResult(b){
+    var box = bkEl("bkTestStatus"); box.hidden = false;
+    bkEl("bkStep2").hidden = true; bkEl("bkStep1").hidden = false;
+    show("booking"); window.scrollTo(0, 0);
+    var manage = b.manageUrl
+      ? ' View, reschedule or cancel any time from <a href="' + bkEsc(BK_API + b.manageUrl) + '" target="_blank" rel="noopener"><strong>your booking page</strong></a>.'
+      : "";
+    if (b.status === "Confirmed"){
+      box.innerHTML = "<h3>You're booked ✓</h3><p class=\"book-hint\"><strong>" + bkEsc(b.ref) + "</strong> · " +
+        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) +
+        ". A confirmation is on its way to you by text and email." + manage + "</p>";
+    } else {
+      box.innerHTML = "<h3>One step left — pay to hold your spot</h3><p class=\"book-hint\"><strong>" + bkEsc(b.ref) + "</strong> · " +
+        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) + " · $" + bkEsc(b.deposit) +
+        " due now. Your spot is held for 30 minutes while you pay.</p>" +
+        '<p style="margin:10px 0"><a class="btn dark" href="' + bkEsc(b.payUrl) + '">Pay securely with Stripe</a></p>' +
+        "<p class=\"book-hint\">That button opens Stripe's secure checkout. Your booking confirms as soon as Stripe confirms your payment, and Stripe brings you to your booking status page." + manage + "</p>";
+    }
+  }
+  /* Boot the live door LAST in this section: bkLiveInit fires the
+     config fetch synchronously, so BK_API and friends must already be
+     assigned — calling it from the calendar boot above would fetch
+     "undefined/api/config". */
+  bkLiveInit();
 
   /* ---------- Private booking TEST (tattoo-only, Nyx-only) ----------
      Normal visitors never see this: it only wakes up when Jake's private
@@ -2635,7 +2905,7 @@
     if (!code){ msg.className = "bk-gift-msg"; msg.textContent = ""; bkTestPayLabel(); return; }
     if (!bkTest.active){
       msg.className = "bk-gift-msg bad";
-      msg.textContent = "Gift cards can't be used on the website just yet — online booking is coming soon. To book with a gift card today, call or text us at (385) 645-4072.";
+      msg.textContent = "Gift cards can't be used on the website just yet. To book with a gift card today, call or text us at (385) 645-4072.";
       return;
     }
     msg.className = "bk-gift-msg"; msg.textContent = "Checking that code…";
