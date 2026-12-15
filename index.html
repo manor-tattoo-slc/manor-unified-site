@@ -1477,9 +1477,15 @@
     stivens:"Fine Line Blackwork",
     tyco:"Abstract / Avant Garde / Freehand"
   };
+  /* A piece is [slugOrUrl, caption]: the inline defaults carry a file
+     slug under assets/work/; the live gallery feed (below) carries
+     full URLs. pieceSrc resolves either to the image address. */
+  function pieceSrc(p){
+    return /^https?:\/\//i.test(p[0]) ? p[0] : "assets/work/" + p[0] + ".jpg";
+  }
   function cardHTML(a){
     return '<button type="button" class="artist-card" data-artist="' + a.id + '">' +
-      '<img class="cover" src="assets/work/' + a.pieces[0][0] + '.jpg" alt="Tattoo work by ' + a.name + ': ' + a.pieces[0][1] + '" loading="lazy">' +
+      '<img class="cover" src="' + pieceSrc(a.pieces[0]) + '" alt="Tattoo work by ' + a.name + ': ' + a.pieces[0][1] + '" loading="lazy">' +
       '<span class="card-body" style="display:block"><h3>' + a.name + "</h3>" +
       '<span class="tagline">' + (TAGLINES[a.id] || "") + "</span>" +
       '<span class="chips" style="display:flex">' + chipsHTML(a) + "</span>" +
@@ -1509,7 +1515,7 @@
     var a = currentArtist;
     var shown = galleryExpanded ? a.pieces : a.pieces.slice(0, 6);
     document.getElementById("aGallery").innerHTML = shown.map(function(p, i){
-      return '<figure><button type="button" class="lb-open" data-lb="' + i + '" aria-label="Enlarge photo: ' + p[1] + '"><img src="assets/work/' + p[0] + '.jpg" alt="' + p[1] + " — tattoo by " + a.name + ' in Salt Lake City" loading="lazy"></button><figcaption>' + p[1] + "</figcaption></figure>";
+      return '<figure><button type="button" class="lb-open" data-lb="' + i + '" aria-label="Enlarge photo: ' + p[1] + '"><img src="' + pieceSrc(p) + '" alt="' + p[1] + " — tattoo by " + a.name + ' in Salt Lake City" loading="lazy"></button><figcaption>' + p[1] + "</figcaption></figure>";
     }).join("");
     var more = document.getElementById("aGalleryMore");
     more.style.display = a.pieces.length > 6 ? "" : "none";
@@ -1524,7 +1530,7 @@
     var a = ARTISTS.filter(function(x){ return x.id === id; })[0] || ARTISTS[0];
     currentArtist = a;
     var cover = document.getElementById("aCover");
-    cover.src = "assets/work/" + a.pieces[0][0] + ".jpg";
+    cover.src = pieceSrc(a.pieces[0]);
     cover.alt = "Tattoo work by " + a.name + ": " + a.pieces[0][1];
     var portrait = document.getElementById("aPortrait");
     if (a.portrait) {
@@ -1547,7 +1553,7 @@
     galleryExpanded = false;
     renderArtistGallery();
     lbSets.artist = a.pieces.map(function(p){
-      return { src: "assets/work/" + p[0] + ".jpg", caption: p[1] + " — " + a.name };
+      return { src: pieceSrc(p), caption: p[1] + " — " + a.name };
     });
   }
 
@@ -3427,9 +3433,10 @@
      The office Content editor saves words to content.json in this repo;
      the page renders the inline copies above first (so it works even if
      the fetch fails), then applies content.json over them when it loads.
-     Artist gallery photos ("pieces") are NOT in content.json — they stay
-     inline here. Any problem with the file/fetch leaves the inline
-     defaults untouched. */
+     Artist gallery photos ("pieces") are NOT in content.json — they are
+     wired to the request system's live gallery feed just below, with
+     the inline copies kept as the fallback. Any problem with the
+     file/fetch leaves the inline defaults untouched. */
   function applySiteContent(data){
     if (!data || typeof data !== "object") return;
     if (Array.isArray(data.artists)) {
@@ -3468,6 +3475,35 @@
         .then(function(r){ if (!r.ok) throw new Error("content.json " + r.status); return r.json(); })
         .then(function(data){ applySiteContent(data); })
         .catch(function(){ /* inline defaults stay — the page is complete without it */ });
+    } catch (e) { /* same fallback */ }
+  }
+
+  /* ---------- Live artist galleries ----------
+     Artists manage their gallery photos in the hub; the office
+     approves new ones. The approved set, in the artist's order, comes
+     from the request system and replaces the inline pieces above.
+     Any failure leaves the inline galleries exactly as they are. */
+  function applyLiveGalleries(data){
+    if (!data || typeof data !== "object" || !data.galleries) return;
+    var changed = false;
+    ARTISTS.forEach(function(a){
+      var list = data.galleries[a.name];
+      if (Array.isArray(list) && list.length && list.every(function(g){ return g && typeof g.url === "string"; })) {
+        a.pieces = list.map(function(g){ return [g.url, typeof g.caption === "string" ? g.caption : ""]; });
+        changed = true;
+      }
+    });
+    if (changed) {
+      renderArtistCards();
+      if (currentArtist) selectArtist(currentArtist.id);
+    }
+  }
+  if (typeof fetch === "function") {
+    try {
+      fetch("https://manor-request-system.onrender.com/api/public/galleries", { cache: "no-cache" })
+        .then(function(r){ if (!r.ok) throw new Error("galleries " + r.status); return r.json(); })
+        .then(function(data){ applyLiveGalleries(data); })
+        .catch(function(){ /* inline galleries stay */ });
     } catch (e) { /* same fallback */ }
   }
 })();
