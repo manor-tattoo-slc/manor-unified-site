@@ -457,7 +457,7 @@
       <button type="button" data-nav="artists">Artists</button>
       <button type="button" data-nav="articles">Articles</button>
       <button type="button" data-nav="request">Get an Estimate</button>
-      <button type="button" data-nav="booking">Booking <span class="nav-badge">Beta</span></button>
+      <button type="button" data-nav="booking">Booking</button>
       <button type="button" data-nav="giftcards">Gift Cards</button>
       <span class="more-wrap" id="moreWrap">
         <button type="button" class="more-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false">More <span class="caret" aria-hidden="true">▾</span></button>
@@ -480,7 +480,7 @@
       <button type="button" data-nav="home">Home</button>
       <button type="button" data-nav="artists">Artists</button>
       <button type="button" data-nav="request">Get an Estimate</button>
-      <button type="button" data-nav="booking">Booking <span class="nav-badge">Beta</span></button>
+      <button type="button" data-nav="booking">Booking</button>
       <button type="button" data-nav="giftcards">Gift Cards</button>
       <a class="nav-link" href="https://the-manor-tattoo-slc.printify.me" target="_blank" rel="noopener">Merch</a>
       <button type="button" data-nav="articles">Articles</button>
@@ -887,9 +887,8 @@
   <section class="view" id="view-booking" aria-label="Booking">
     <div class="wrap">
       <div class="page-head">
-        <h2>Book Your Session<span class="beta-tag">Beta</span></h2>
+        <h2>Book Your Session</h2>
         <p class="sub">Tattoo, piercing, or consultation — pick your service, who you'd like, a day, and a time. Everything from your estimate carries over, so there's nothing to re-type.</p>
-        <p class="plug-note" id="bkComingSoon"><strong>Coming soon:</strong> online booking is almost ready — nothing is booked or charged here yet. To book today, call or text us at (385) 645-4072.</p>
       </div>
       <p class="bk-test-banner" id="bkTestBanner" hidden></p>
       <div class="bk-status" id="bkTestStatus" hidden></div>
@@ -2037,7 +2036,7 @@
     });
   });
 
-  /* ---------- Booking (Beta preview — nothing is booked or charged) ----------
+  /* ---------- Booking ----------
      Tattoo deposit tiers and piercing prices/times mirror the shop's public
      current booking page. Public tattoo lengths are whole
      hours (plus Small tattoo); a bid booking link can preselect an exact
@@ -2615,7 +2614,6 @@
       bkLive.config = cfg;
       bkLiveApplyConfig();
       bkLivePreselect();
-      bkEl("bkComingSoon").hidden = true;
       bkLiveLoadMonth();
     }).catch(function(){
       /* Fail closed: no tappable days, and an honest pointer to the phone. */
@@ -3067,7 +3065,6 @@
       banner.textContent = "TEST BOOKING — tattoo with Nyx only, Stripe test card, no real money." +
         (d.stripeReady ? "" : " Test payments are not switched on yet, so you can look at real availability but nothing can be booked.") +
         (d.realMoneyTestReady ? " Gift-code REAL1 runs the $1 real-money test on the shop's live Stripe account — that one DOES charge a real card $1." : "");
-      bkEl("bkComingSoon").hidden = true;
       document.querySelectorAll("[data-bk-service]").forEach(function(b){
         if (b.getAttribute("data-bk-service") !== "tattoo") b.disabled = true;
       });
