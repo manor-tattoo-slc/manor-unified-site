@@ -367,7 +367,6 @@
   .bk-previews img{width:92px;height:92px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
   .bk-from-request{font-size:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink)}
   .bk-pay-missing{font-size:13.5px;color:#7a5b12;font-weight:700;margin-top:8px;text-align:center}
-  .bk-test-banner{background:#3d2c05;color:#ffe9a8;border:1px solid var(--gold);border-radius:10px;padding:12px 16px;font-weight:700;font-size:14.5px;margin:0 0 16px}
   .bk-existing{border:1px solid var(--gold);background:var(--paper-2);border-radius:10px;padding:13px 14px;display:grid;gap:9px}
   .bk-existing .book-hint{margin:0}
   .bk-status{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 20px}
@@ -633,7 +632,6 @@
           <div style="display:none" aria-hidden="true">
             <label>Company website <input type="text" id="rqCompanyUrl" name="companyUrl" tabindex="-1" autocomplete="off"></label>
           </div>
-          <div id="rqTestBanner" class="rq-under18" role="status" hidden></div>
           <p class="intro">Just enter the details of your tattoo idea below — the more you tell us, the better the estimates you get back.</p>
 
           <div class="field">
@@ -890,8 +888,7 @@
         <h2>Book Your Session</h2>
         <p class="sub">Tattoo, piercing, or consultation — pick your service, who you'd like, a day, and a time. Everything from your estimate carries over, so there's nothing to re-type.</p>
       </div>
-      <p class="bk-test-banner" id="bkTestBanner" hidden></p>
-      <div class="bk-status" id="bkTestStatus" hidden></div>
+      <div class="bk-status" id="bkStatus" hidden></div>
       <div class="book-grid" id="bkStep1">
         <div style="display:grid;gap:16px">
           <div class="book-panel">
@@ -1720,27 +1717,6 @@
       rqProcessImage(file).then(function(payload){ if (payload) rqImagePayloads.push(payload); });
     });
   });
-  /* Private office test link: only when the link carries ?test=CODE.
-     Normal visitors see nothing and the form stays fully live. The code
-     is checked with the shop system before the banner promises anything. */
-  var rqTestCode = new URLSearchParams(window.location.search).get("test") || null;
-  if (rqTestCode) {
-    show(new URLSearchParams(window.location.search).get("booking") ? "booking" : "request");
-    var rqBanner = document.getElementById("rqTestBanner");
-    rqBanner.hidden = false;
-    rqBanner.textContent = "Checking test link\u2026";
-    fetch("https://manor-request-system.onrender.com/api/requests/test-link/check", {
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({ testCode: rqTestCode })
-    }).then(function(r){ return r.json(); }).then(function(d){
-      rqBanner.textContent = d.valid
-        ? "TEST LINK \u2014 artists will not be notified. This request goes only to the office and Nyx."
-        : "This test link is not valid \u2014 this form is LIVE and artists WILL be notified.";
-    }).catch(function(){
-      rqBanner.textContent = "Test link could not be checked \u2014 treat this form as LIVE.";
-    });
-  }
-
   document.getElementById("requestForm").addEventListener("submit", function(e){
     e.preventDefault();
     var err = document.getElementById("rqError"); err.textContent = "";
@@ -1760,7 +1736,6 @@
         preferredArtist:v("rqArtist"), source:v("rqSource") || null,
         siteSource:"manor", detectedSource:rqDetectedSource || null,
         submissionDoor:"website",
-        testCode:rqTestCode || undefined,
         companyUrl:document.getElementById("rqCompanyUrl").value,
         formToken:formToken || undefined,
         fullName:v("rqName"), phone:v("rqPhone"), email:v("rqEmail")
@@ -2090,8 +2065,7 @@
     Stivens:["inperson","phone","text","email"],
     Tyco:["inperson"]
   };
-  var bkGift = null; /* applied gift card answer from the server, test door only */
-  var bkTest = { active:false, ready:false, days:[], slot:null, req:0, code:rqTestCode || sessionStorage.getItem("bkTestCode") || null };
+  var bkGift = null; /* applied gift card answer from the live ledger */
   /* Public (live) booking state: config from the booking system's
      /api/config, the picked real slot, a stale-load guard, and the bid
      request key when the client arrived from a bid link. */
@@ -2120,7 +2094,7 @@
       var act = bkLive.config.piercings.activePiercers || [];
       piercerPeople = act.length > 1 ? ["Any available"].concat(act) : act.slice();
     }
-    var people = bkTest.active ? ["Nyx"] : piercing ? piercerPeople
+    var people = piercing ? piercerPeople
       : ARTISTS.map(function(a){ return a.name; });
     var friday = piercing && bk.piercing && bk.piercing.friday;
     bkArtistsEl.innerHTML = people.map(function(name){
@@ -2131,8 +2105,8 @@
     bkArtistsEl.querySelectorAll("[data-bk-person]").forEach(function(b){
       b.addEventListener("click", function(){
         var name = b.getAttribute("data-bk-person");
-        if (bk.service === "piercing"){ bk.piercer = name; bkRenderPeople(); bkSummary(); if (!bkTest.active) bkLiveAvailability(); }
-        else if (bk.service === "consultation"){ bk.artist = name; bkRenderPeople(); bkRenderConsultTypes(); bkSummary(); if (!bkTest.active) bkLiveAvailability(); }
+        if (bk.service === "piercing"){ bk.piercer = name; bkRenderPeople(); bkSummary(); bkLiveAvailability(); }
+        else if (bk.service === "consultation"){ bk.artist = name; bkRenderPeople(); bkRenderConsultTypes(); bkSummary(); bkLiveAvailability(); }
         else setBookingArtist(name);
       });
     });
@@ -2152,7 +2126,7 @@
       b.addEventListener("click", function(){
         bk.consult = b.getAttribute("data-bk-consult");
         bkRenderConsultTypes(); bkSummary();
-        if (!bkTest.active) bkLiveAvailability();
+        bkLiveAvailability();
       });
     });
     bkEl("bkConsultHint").textContent = !bk.artist ? "Pick an artist first — each artist consults their own way." :
@@ -2164,7 +2138,7 @@
     bk.artist = name;
     if (bk.service !== "tattoo") setBkService("tattoo");
     bkRenderPeople(); bkSummary();
-    if (!bkTest.active) bkLiveAvailability();
+    bkLiveAvailability();
   }
   bkEl("bkSeeWork").addEventListener("click", function(){
     var a = ARTISTS.filter(function(x){ return x.name === bk.artist; })[0];
@@ -2182,7 +2156,7 @@
         x.setAttribute("aria-pressed", String(x === b));
       });
       bkSummary();
-      if (bkTest.active) bkTestAvailability(); else bkLiveAvailability();
+      bkLiveAvailability();
     });
   });
 
@@ -2212,7 +2186,7 @@
     bk.piercing = def ? { id:def.id, name:def.name, mins:def.minutes, price:def.priceText, friday:def.fridaySpecial } : null;
     if (bk.piercing && bk.piercing.friday) bk.piercer = "Hans";
     bkRenderPeople(); bkSummary();
-    if (!bkTest.active) bkLiveAvailability();
+    bkLiveAvailability();
   });
 
   function setBkService(service){
@@ -2237,7 +2211,7 @@
     bkRenderPeople();
     if (service === "consultation") bkRenderConsultTypes();
     bkSummary();
-    if (!bkTest.active) bkLiveAvailability();
+    bkLiveAvailability();
   }
   document.querySelectorAll("[data-bk-service]").forEach(function(b){
     b.addEventListener("click", function(){ setBkService(b.getAttribute("data-bk-service")); });
@@ -2426,7 +2400,7 @@
   bkPhotoPicker("bkProjPhotos", bkRefPhotos, "bkProjPreviews", "Reference photo");
   bkPhotoPicker("bkExistingPhotos", bkExistingPhotos, "bkExistingPreviews", "Photo of your tattoo now");
   function bkShowReview(){
-    if (!bkTest.active && !bkLive.slot) return; /* no real slot picked, no review — never advance on an invented time */
+    if (!bkLive.slot) return; /* no real slot picked, no review — never advance on an invented time */
     var tattoo = bk.service === "tattoo", consult = bk.service === "consultation";
     bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : consult ? "Review & book your consultation" : "Review & payment";
     bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : consult ? "Consultation agreement" : "Piercing agreement";
@@ -2438,9 +2412,7 @@
     bkEl("bkGiftPanel").hidden = consult || bk.service === "piercing";
     bkGift = null; bkEl("bkGiftCode").value = "";
     bkEl("bkGiftMsg").textContent = ""; bkEl("bkGiftMsg").className = "bk-gift-msg";
-    bkEl("bkGiftHint").textContent = bkTest.active
-      ? "TEST: try a test gift code here — it comes off the test deposit, no real card or money involved. (REAL1 is different: it's the $1 real-money test and charges a real card $1.)"
-      : "Have a gift card from this website? Put its code in here and it comes off your deposit.";
+    bkEl("bkGiftHint").textContent = "Have a gift card from this website? Put its code in here and it comes off your deposit.";
     var rows = [
       ["Service", tattoo ? "Tattoo" : consult ? "Consultation" : "Piercing"],
       [bk.service === "piercing" ? "Piercer" : "Artist", bkEl("bkSumArtist").textContent],
@@ -2458,12 +2430,7 @@
       : "I have read and agree to the deposit terms above.";
     bkEl("bkPay").textContent = consult ? "Book free consultation"
       : tattoo ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount();
-    if (bkTest.active){
-      bkEl("bkPay").textContent = "Pay " + bkAmount() + " deposit — TEST card only";
-      bkEl("bkPayNote").textContent = bkTest.ready
-        ? "TEST BOOKING — Stripe test mode, no real money. Use a Stripe test card on the next screen. No text or email is sent for test bookings yet."
-        : "Test payments are not switched on yet — nothing will be booked or charged.";
-    } else bkEl("bkPayNote").textContent = consult
+    bkEl("bkPayNote").textContent = consult
       ? "Consultations are free — booking confirms right away, no card needed."
       : "Paid securely through Stripe — you'll be sent to Stripe's checkout, and your booking confirms once Stripe confirms your payment.";
     bkProjectTypeUI();
@@ -2478,7 +2445,6 @@
   });
   bkEl("bkAgree").addEventListener("change", bkPayState);
   bkEl("bkPay").addEventListener("click", function(){
-    if (bkTest.active){ bkTestSubmit(); return; }
     bkLiveSubmit();
   });
 
@@ -2548,9 +2514,9 @@
     bk.date = bkDateLabel(dateStr);
     bkEl("bkSumDate").textContent = bk.date;
     bkRenderCalendar();
-    if (bkTest.active || bkLiveReady()){
+    if (bkLiveReady()){
       var day = bkCalState.days && bkCalState.days[dateStr];
-      bk.time = ""; bkTest.slot = null; bkLive.slot = null;
+      bk.time = ""; bkLive.slot = null;
       bkEl("bkSumTime").textContent = "Pick a time";
       bkEl("bkTimes").innerHTML = (day ? day.slots : []).map(function(sl, i){
         return '<button type="button" data-bk-slot="' + i + '" aria-pressed="false">' + sl.label + "</button>";
@@ -2560,7 +2526,7 @@
           bkEl("bkTimes").querySelectorAll("[data-bk-slot]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
           tb.setAttribute("aria-pressed","true");
           var slot = day.slots[Number(tb.getAttribute("data-bk-slot"))];
-          if (bkTest.active) bkTest.slot = slot; else bkLive.slot = slot;
+          bkLive.slot = slot;
           bk.time = slot.label;
           bkEl("bkSumTime").textContent = bk.time;
           bkContinueState();
@@ -2573,8 +2539,7 @@
     bkCalState.month = bkAddMonths(bkCalState.month, n);
     /* Browsing months never throws away a picked day/time — the summary
        keeps it, and it shows selected again when its month is back. */
-    if (bkTest.active) bkTestLoadMonth();
-    else bkLiveLoadMonth();
+    bkLiveLoadMonth();
   }
   bkEl("bkCalPrev").addEventListener("click", function(){ bkCalGo(-1); });
   bkEl("bkCalNext").addEventListener("click", function(){ bkCalGo(1); });
@@ -2585,9 +2550,7 @@
   /* ---------- Public booking (live: every artist, every kind) ----------
      This page books for real through the booking system's PUBLIC flow —
      the same data and contract as its own /book page: availability from
-     GET /api/availability, creation via POST /api/bookings. The private
-     test door below takes precedence whenever Jake's test code is
-     active; every live function here stands down while bkTest.active.
+     GET /api/availability, creation via POST /api/bookings.
      No placeholder availability anywhere: a day is tappable only when
      the API returned real slots for it, and a calendar the server
      cannot prove fails closed with the server's own message. */
@@ -2652,7 +2615,6 @@
      preselect the artist and the quoted session length, and pull the
      project answers the client already gave into the step-2 form. */
   function bkLivePreselect(){
-    if (bkTest.code) return; /* the private test door owns its own links */
     var params = new URLSearchParams(window.location.search);
     var artist = params.get("artist"), hours = params.get("hours"), req = params.get("req") || params.get("key");
     if (artist && ARTISTS.some(function(a){ return a.name === artist; })) setBookingArtist(artist);
@@ -2685,7 +2647,7 @@
               x.setAttribute("aria-pressed", String(x === b));
             });
             bkSummary();
-            if (bkTest.active) bkTestAvailability(); else bkLiveAvailability();
+            bkLiveAvailability();
           });
           bk.length = entry;
           bkSummary();
@@ -2722,7 +2684,6 @@
   /* A selection change starts over: this month, no day or time picked.
      Month nav reuses bkLiveLoadMonth and keeps the pick. */
   function bkLiveAvailability(){
-    if (bkTest.active) return;
     bk.date = ""; bk.time = ""; bkLive.slot = null; bkCalState.selected = "";
     bkCalState.month = bkDenverToday().slice(0, 7);
     bkEl("bkSumDate").textContent = "Pick a day"; bkEl("bkSumTime").textContent = "Pick a time";
@@ -2742,7 +2703,6 @@
     return q + "&from=" + month + "-01&days=" + bkDaysInMonth(month);
   }
   function bkLiveLoadMonth(){
-    if (bkTest.active) return;
     var month = bkCalState.month, req = ++bkLive.req;
     if (!bkLive.config){ bkCalState.days = {}; bkRenderCalendar(); return; }
     if (!bkLiveReady()){
@@ -2760,7 +2720,7 @@
     bkRenderCalendar();
     bkEl("bkDayHint").textContent = "Loading real availability…";
     bkLiveGet("/api/availability?" + bkLiveQuery(month)).then(function(d){
-      if (req !== bkLive.req || bkTest.active) return; /* a newer pick already won */
+      if (req !== bkLive.req) return; /* a newer pick already won */
       bkCalState.days = {};
       d.days.forEach(function(x){ bkCalState.days[x.date] = x; });
       if (bk.service === "tattoo" && bk.length && typeof d.deposit === "number") bk.length.deposit = d.deposit;
@@ -2771,7 +2731,7 @@
         ? "Gold dot = a real opening; greyed days are closed or full."
         : "No openings in " + bkEl("bkCalTitle").textContent + " for this pick — try the next month › or a different choice.";
     }).catch(function(e){
-      if (req !== bkLive.req || bkTest.active) return;
+      if (req !== bkLive.req) return;
       /* Fail closed, honestly (503 calendar-unavailable speaks for
          itself, call-the-shop included). */
       bkCalState.days = {};
@@ -2830,13 +2790,13 @@
     });
   }
   function bkLiveShowResult(b){
-    var box = bkEl("bkTestStatus"); box.hidden = false;
+    var box = bkEl("bkStatus"); box.hidden = false;
     bkEl("bkStep2").hidden = true; bkEl("bkStep1").hidden = false;
     show("booking"); window.scrollTo(0, 0);
     var manage = b.manageUrl
       ? ' View, reschedule or cancel any time from <a href="' + bkEsc(BK_API + b.manageUrl) + '" target="_blank" rel="noopener"><strong>your booking page</strong></a>.'
       : "";
-    var giftLine = (b.giftCard && !b.giftCard.test)
+    var giftLine = b.giftCard
       ? " $" + bkEsc(b.giftCard.applied) + " came off gift card " + bkEsc(b.giftCard.code) +
         (b.giftCard.balanceAfter > 0 ? ", which still holds $" + bkEsc(b.giftCard.balanceAfter) + "." : ".")
       : "";
@@ -2846,7 +2806,7 @@
         " A confirmation is on its way to you by text and email." + manage + "</p>";
     } else {
       box.innerHTML = "<h3>One step left — pay to hold your spot</h3><p class=\"book-hint\"><strong>" + bkEsc(b.ref) + "</strong> · " +
-        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) + " · $" + bkEsc(b.giftCard && !b.giftCard.test ? b.amountDue : b.deposit) +
+        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) + " · $" + bkEsc(b.giftCard ? b.amountDue : b.deposit) +
         " due now." + giftLine + " Your spot is held for 30 minutes while you pay.</p>" +
         '<p style="margin:10px 0"><a class="btn dark" href="' + bkEsc(b.payUrl) + '">Pay securely with Stripe</a></p>' +
         "<p class=\"book-hint\">That button opens Stripe's secure checkout. Your booking confirms as soon as Stripe confirms your payment, and Stripe brings you to your booking status page." + manage + "</p>";
@@ -2858,75 +2818,10 @@
      "undefined/api/config". */
   bkLiveInit();
 
-  /* ---------- Private booking TEST (tattoo-only, Nyx-only) ----------
-     Normal visitors never see this: it only wakes up when Jake's private
-     test code validates with the booking system, and the server enforces
-     the scope again. Stripe TEST keys only — if they are not switched on,
-     the page says so and books nothing. */
-  var BK_TEST_API = "https://manor-booking-system.onrender.com/api/website-test";
-  function bkTestPost(path, body){
-    body.testCode = bkTest.code;
-    return fetch(BK_TEST_API + path, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) })
-      .then(function(r){ return r.json().then(function(d){
-        if (!r.ok){ var e = new Error(d.error || "Something went wrong."); e.code = d.code; e.status = r.status; throw e; }
-        return d;
-      }); });
-  }
-  function bkTestHours(){ return bk.length ? (bk.length.id === "small" ? 1.5 : Number(bk.length.id)) : null; }
-  /* A length change starts over: this month, no day or time picked.
-     Month nav reuses bkTestLoadMonth and keeps the pick. */
-  function bkTestAvailability(){
-    bk.date = ""; bk.time = ""; bkTest.slot = null; bkCalState.selected = "";
-    bkCalState.month = bkDenverToday().slice(0, 7);
-    bkEl("bkSumDate").textContent = "Pick a day"; bkEl("bkSumTime").textContent = "Pick a time";
-    bkEl("bkTimes").innerHTML = ""; bkContinueState();
-    bkTestLoadMonth();
-  }
-  function bkTestLoadMonth(){
-    var hours = bkTestHours(), month = bkCalState.month, req = ++bkTest.req;
-    bkEl("bkCalNote").textContent = "Nyx · real availability · 12 hours' notice";
-    if (!hours){
-      bkCalState.days = {};
-      bkRenderCalendar();
-      bkEl("bkDayHint").textContent = "Pick a session length and Nyx's real open days will load.";
-      return;
-    }
-    bkCalState.days = {}; /* new month right away, nothing tappable until it loads */
-    bkRenderCalendar();
-    bkEl("bkDayHint").textContent = "Loading Nyx's real availability…";
-    bkTestPost("/availability", { hours:hours, days:bkDaysInMonth(month), from:month + "-01" }).then(function(d){
-      if (req !== bkTest.req) return; /* a newer month/length already won */
-      bkTest.days = d.days;
-      bkCalState.days = {};
-      d.days.forEach(function(x){ bkCalState.days[x.date] = x; });
-      bkRenderCalendar();
-      var open = d.days.filter(function(x){ return x.slots.length; }).length;
-      bkEl("bkDayHint").textContent = open
-        ? "Gold dot = a real opening for this length; greyed days are closed or full. Nyx has no set hours in the system yet, so odd times can appear — his calendar blocks are real."
-        : "No openings for this length in " + bkEl("bkCalTitle").textContent + " — try the next month › or a shorter session.";
-    }).catch(function(e){
-      if (req !== bkTest.req) return;
-      /* Fail closed, honestly: no tappable days behind a calendar we
-         could not check (503 calendar-unavailable says so in the
-         server's own words, call-the-shop included). */
-      bkCalState.days = {};
-      bkRenderCalendar();
-      bkEl("bkDayHint").textContent = e.code === "calendar-unavailable" ? e.message
-        : "Availability could not load: " + e.message + " Please call or text us at (385) 645-4072.";
-    });
-  }
-  function bkTestPayLabel(){
-    if (!bkTest.active) return;
-    bkEl("bkPay").textContent = bkGift && bkGift.realMoneyTest
-      ? "Pay $1.00 — REAL money test (your real card is charged $1)"
-      : bkGift && bkGift.remaining === 0
-        ? "Book it — $0 due, gift card covers the deposit (TEST)"
-        : "Pay $" + (bkGift ? bkGift.remaining : bk.length.deposit) + " deposit — TEST card only";
-  }
   /* Live door: the pay button and note speak in gift-card terms once a
      real card is applied — applied amount and amount still due. */
   function bkLivePayLabel(){
-    if (bkTest.active || bk.service !== "tattoo") return;
+    if (bk.service !== "tattoo") return;
     if (!bkGift || !bkGift.live){
       bkEl("bkPay").textContent = "Pay " + bkAmount() + " deposit";
       bkEl("bkPayNote").textContent = "Paid securely through Stripe — you'll be sent to Stripe's checkout, and your booking confirms once Stripe confirms your payment.";
@@ -2944,142 +2839,25 @@
   bkEl("bkGiftApply").addEventListener("click", function(){
     var msg = bkEl("bkGiftMsg"), code = bkEl("bkGiftCode").value.trim();
     bkGift = null;
-    if (!code){ msg.className = "bk-gift-msg"; msg.textContent = ""; bkTestPayLabel(); bkLivePayLabel(); return; }
-    if (!bkTest.active){
-      /* The REAL ledger (2026-12-15): codes bought on this website's
-         Gift Cards page or sold in the shop. The server re-validates
-         at booking time — this check is the summary, not the debit. */
-      msg.className = "bk-gift-msg"; msg.textContent = "Checking that code…";
-      bkLivePost("/api/gift-cards/validate", { code:code, hours:bkLiveHours() }).then(function(d){
-        if (!d.valid){ msg.className = "bk-gift-msg bad"; msg.textContent = d.error; return; }
-        bkGift = { live:true, code:d.code, applied:d.applied, remaining:d.remaining, balanceAfter:d.balanceAfter, deposit:d.deposit };
-        msg.className = "bk-gift-msg ok";
-        msg.textContent = d.remaining === 0
-          ? "✓ Gift card applied — $" + d.applied + " covers the whole $" + d.deposit + " deposit. $0 due, no card needed."
-          : "✓ Gift card applied — $" + d.applied + " off the $" + d.deposit + " deposit. $" + d.remaining + " still due by card.";
-        bkLivePayLabel();
-      }).catch(function(e){ msg.className = "bk-gift-msg bad"; msg.textContent = e.message; });
-      return;
-    }
+    if (!code){ msg.className = "bk-gift-msg"; msg.textContent = ""; bkLivePayLabel(); return; }
+    /* The REAL ledger (2026-12-15): codes bought on this website's
+       Gift Cards page or sold in the shop. The server re-validates
+       at booking time — this check is the summary, not the debit. */
     msg.className = "bk-gift-msg"; msg.textContent = "Checking that code…";
-    bkTestPost("/gift-card", { giftCardCode:code, hours:bkTestHours() }).then(function(d){
-      if (!d.valid){ msg.className = "bk-gift-msg bad"; msg.textContent = d.error; bkTestPayLabel(); return; }
-      bkGift = d;
-      if (d.realMoneyTest){
-        /* REAL1: not a gift card at all — a real $1 charge on the shop's
-           live Stripe account. The warning must read differently from
-           the TEST gift codes: this one moves real money. */
-        msg.className = "bk-gift-msg bad";
-        msg.textContent = "⚠ REAL1 applied — $1.00 real-money test: this charges your REAL card $1 on the shop's Stripe account (The Manor Tattoo SLC), instead of the $" + d.deposit + " test deposit. The appointment is still a labeled TEST booking.";
-        bkTestPayLabel();
-        return;
-      }
+    bkLivePost("/api/gift-cards/validate", { code:code, hours:bkLiveHours() }).then(function(d){
+      if (!d.valid){ msg.className = "bk-gift-msg bad"; msg.textContent = d.error; return; }
+      bkGift = { live:true, code:d.code, applied:d.applied, remaining:d.remaining, balanceAfter:d.balanceAfter, deposit:d.deposit };
       msg.className = "bk-gift-msg ok";
       msg.textContent = d.remaining === 0
         ? "✓ Gift card applied — $" + d.applied + " covers the whole $" + d.deposit + " deposit. $0 due, no card needed."
-        : "✓ Gift card applied — $" + d.applied + " off the $" + d.deposit + " deposit. $" + d.remaining + " still due on the next screen.";
-      bkTestPayLabel();
+        : "✓ Gift card applied — $" + d.applied + " off the $" + d.deposit + " deposit. $" + d.remaining + " still due by card.";
+      bkLivePayLabel();
     }).catch(function(e){ msg.className = "bk-gift-msg bad"; msg.textContent = e.message; });
   });
   bkEl("bkGiftCode").addEventListener("input", function(){
-    if (bkGift){ bkGift = null; bkEl("bkGiftMsg").textContent = ""; bkTestPayLabel(); bkLivePayLabel(); }
+    if (bkGift){ bkGift = null; bkEl("bkGiftMsg").textContent = ""; bkLivePayLabel(); }
   });
-  function bkTestSubmit(){
-    if (!bkTest.ready){ bkEl("bkPayNote").textContent = "Test payments are not switched on yet — nothing was booked or charged."; return; }
-    if (!bkTest.slot){ bkEl("bkPayNote").textContent = "Pick a real day and time first."; return; }
-    var btn = bkEl("bkPay"); btn.disabled = true; btn.textContent = "Holding your test slot…";
-    bkTestPost("/bookings", {
-      service:"tattoo", artist:"Nyx", hours:bkTestHours(), start:bkTest.slot.start,
-      clientName:(bkEl("bkFirst").value.trim() + " " + bkEl("bkLast").value.trim()).trim(),
-      clientPhone:bkEl("bkPhone").value.trim(), clientEmail:bkEl("bkEmail").value.trim(),
-      policyAck:bkEl("bkAgree").checked, images:bkPhotoPayloads(bkRefPhotos),
-      /* The tattoo that is there NOW, never mixed into reference photos.
-         Empty unless the type showed the uploader (cover-up / re-work
-         required, continuation optional). */
-      existingTattooPhotos:bkExistingState() === "hidden" ? [] : bkPhotoPayloads(bkExistingPhotos),
-      giftCardCode:bkEl("bkGiftCode").value.trim() || undefined,
-      returnUrl:window.location.origin + window.location.pathname,
-      project:{ projectType:bkEl("bkProjType").value,
-        description:bkEl("bkProjDesc").value, placement:bkEl("bkProjPlacement").value,
-        size:bkEl("bkProjSize").value, colorPreference:bkEl("bkProjColor").value,
-        referenceLinks:bkEl("bkProjLinks").value }
-    }).then(function(d){
-      if (!d.booking.payUrl){
-        /* Gift card covered it all: already confirmed, no checkout trip. */
-        bkEl("bkStep2").hidden = true; bkEl("bkStep1").hidden = false; window.scrollTo(0, 0);
-        bkTestStatus(d.booking.ref, "gift", 0);
-        return;
-      }
-      bkEl("bkPayNote").textContent = d.booking.paymentMethod === "real-money-test"
-        ? "Test slot held (" + d.booking.ref + ") — taking you to the shop's LIVE Stripe checkout: a real $1.00 charge on your real card…"
-        : "Test slot held (" + d.booking.ref + ") — taking you to Stripe test checkout…";
-      window.location.href = d.booking.payUrl;
-    }).catch(function(e){
-      btn.disabled = false; bkShowReviewNote(e.message);
-    });
-  }
   function bkShowReviewNote(msg){ bkEl("bkPayNote").textContent = msg; bkPayState(); }
-  function bkTestStatus(ref, state, tries){
-    var box = bkEl("bkTestStatus"); box.hidden = false;
-    if (state === "cancelled"){
-      box.innerHTML = "<h3>Test checkout cancelled</h3><p class=\"book-hint\">Nothing was charged. The held slot releases on its own. Pick a time below to try again.</p>";
-      return;
-    }
-    box.innerHTML = state === "gift"
-      ? "<h3>Booking your test session…</h3><p class=\"book-hint\">Gift card covered the deposit — putting it on your Google calendar.</p>"
-      : "<h3>Checking your test payment…</h3><p class=\"book-hint\">Waiting for Stripe to confirm — the return trip alone never confirms a booking.</p>";
-    bkTestPost("/bookings/status", { ref:ref }).then(function(d){
-      if (d.status === "Confirmed" && !d.googleSynced && !d.googleSyncWarning && (tries || 0) < 15){
-        box.innerHTML = "<h3>Test payment confirmed — putting it on your Google calendar…</h3><p class=\"book-hint\">One moment.</p>";
-        setTimeout(function(){ bkTestStatus(ref, state, (tries || 0) + 1); }, 2000);
-      } else if (d.status === "Confirmed"){
-        box.innerHTML = "<h3>Test booking recorded ✓</h3><p class=\"book-hint\"><strong>" + d.ref + "</strong> · Nyx · " + d.hours + " hour" + (d.hours === 1 ? "" : "s") +
-          " · " + d.startLabel + " · " + (d.realMoneyTest
-            ? "$1.00 REAL charge paid on the shop's Stripe account — this was the real-money test, so $1 of real money DID move (refund it from Stripe when you're done). The appointment itself is still a test. "
-            : (d.giftCard
-              ? (d.giftCard.remaining === 0
-                  ? "$" + d.deposit + " test deposit covered by gift card " + d.giftCard.code + " — $0 due, no checkout. "
-                  : "$" + d.giftCard.applied + " gift card (" + d.giftCard.code + ") + $" + d.giftCard.remaining + " test card. ")
-              : "$" + d.deposit + " test deposit paid. ") + "No real money moved. ") +
-          (d.googleSynced ? "It is on your Google calendar now, titled TEST — check there to see it. The calendar copy carries no contact info and no manage link on purpose. " : "The Google calendar copy has not landed yet — the auto-resync retries every 10 minutes; tell Mo if it never appears. ") +
-          (d.manageUrl ? "Cancel or change the test from here: <a href=\"" + d.manageUrl.replace(/"/g, "&quot;") + "\" target=\"_blank\" rel=\"noopener\"><strong>your manage link</strong></a> (or from the office view). " : "") +
-          "No text or email is sent yet — confirmations and reminders are the next build step.</p>";
-      } else if (d.status === "Paid-Needs-Attention"){
-        box.innerHTML = "<h3>Test payment received — the time needs a human look</h3><p class=\"book-hint\"><strong>" + d.ref + "</strong>: the test deposit went through, but the slot could not be confirmed cleanly (taken meanwhile, or the calendar could not be proven), so it was NOT double-booked and no Google event was written. It is flagged Paid-Needs-Attention in the office view — tell Mo. " +
-          (d.manageUrl ? "<a href=\"" + d.manageUrl.replace(/"/g, "&quot;") + "\" target=\"_blank\" rel=\"noopener\"><strong>Manage link</strong></a>." : "") + "</p>";
-      } else if ((tries || 0) < 15){
-        setTimeout(function(){ bkTestStatus(ref, state, (tries || 0) + 1); }, 2000);
-      } else {
-        box.innerHTML = "<h3>Still waiting on Stripe</h3><p class=\"book-hint\">Booking " + d.ref + " is " + d.status + ". If you finished the test card, give it a minute and reload this page.</p>";
-      }
-    }).catch(function(e){ box.innerHTML = "<h3>Could not check the test booking</h3><p class=\"book-hint\">" + e.message + " Reopen your private test link and try again.</p>"; });
-  }
-  (function bkTestInit(){
-    var params = new URLSearchParams(window.location.search);
-    if (!bkTest.code) return;
-    bkTestPost("/check", {}).then(function(d){
-      if (!d.valid) return;
-      bkTest.active = true; bkTest.ready = d.stripeReady || d.realMoneyTestReady;
-      sessionStorage.setItem("bkTestCode", bkTest.code);
-      var banner = bkEl("bkTestBanner"); banner.hidden = false;
-      banner.textContent = "TEST BOOKING — tattoo with Nyx only, Stripe test card, no real money." +
-        (d.stripeReady ? "" : " Test payments are not switched on yet, so you can look at real availability but nothing can be booked.") +
-        (d.realMoneyTestReady ? " Gift-code REAL1 runs the $1 real-money test on the shop's live Stripe account — that one DOES charge a real card $1." : "");
-      document.querySelectorAll("[data-bk-service]").forEach(function(b){
-        if (b.getAttribute("data-bk-service") !== "tattoo") b.disabled = true;
-      });
-      setBkService("tattoo"); bk.artist = "Nyx"; bkRenderPeople();
-      bkEl("bkArtistHint").textContent = "The booking test is Nyx-only.";
-      if (!bk.length){
-        var one = bkEl("bkLengths").querySelector('[data-bk-length="1"]');
-        if (one) one.click();
-      } else bkTestAvailability();
-      bkSummary();
-      var state = params.get("bookingTest"), ref = params.get("ref");
-      if (state && ref){ show("booking"); bkTestStatus(ref, state, 0); }
-    }).catch(function(){ /* normal coming-soon page stands */ });
-  })();
-
   /* ---------- Release form (live): live ---------- */
   var RL_ENDPOINT = "https://script.google.com/macros/s/AKfycbx1nOKLU8bydzXLG5dizIwy_3sPM9X7jwDQvHjzctaowZL_7LvxKHNjxn6ElqaBI2o/exec";
   var RL_ARTISTS = ["Box","Fabio","Hans","Luz","Melissa","Nyx","Rafael","Stivens","Tyco","Not sure yet"]; /* "Philan (guest)" removed 2026-12-13 — spot over, restore when he returns */
