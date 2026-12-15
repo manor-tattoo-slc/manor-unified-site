@@ -985,7 +985,7 @@
         </div>
         <div class="book-panel" id="bkNotesPanel" hidden>
           <h3>Anything we should know?</h3>
-          <div class="bk-proj"><label>Notes (optional)<textarea id="bkPiercingNotes" placeholder="Jewelry ideas, allergies, questions…"></textarea></label></div>
+          <div class="bk-proj"><label>Notes (optional)<textarea id="bkPiercingNotes" maxlength="1000" placeholder="Jewelry ideas, allergies, questions…"></textarea></label></div>
         </div>
         <div class="book-panel">
           <h3>Your info</h3>
@@ -2787,6 +2787,7 @@
       payload.serviceKind = "piercing";
       payload.piercingServiceId = bk.piercing.id;
       payload.piercer = bk.piercer === "Any available" ? "any" : bk.piercer;
+      payload.piercingNotes = bkEl("bkPiercingNotes").value.trim() || undefined;
     } else {
       payload.artist = bk.artist;
       payload.hours = bkLiveHours();
