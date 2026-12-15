@@ -2483,10 +2483,13 @@
      greyed. The API answers at most 31 days per call and takes a `from`
      date, so both doors fetch one call per displayed month, from the
      1st — the same pattern as the booking system's own /book page. Nav
-     runs from this month through three months out (that page's window,
-     ~90 days); the API itself sets no horizon, so widening later is
-     this one number. */
-  var BK_CAL_MONTHS_AHEAD = 3;
+     runs from this month through twelve months out (Jake, 2026-12-15:
+     clients plan up to a year ahead). The server proves calendar
+     free/busy for the whole horizon — its reader chunks long windows
+     under Google's per-call range limit — so every month inside the
+     horizon loads real availability, and the nav simply stops at the
+     horizon month instead of erroring. */
+  var BK_CAL_MONTHS_AHEAD = 12;
   var BK_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   function bkDenverToday(){
