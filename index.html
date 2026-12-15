@@ -1534,7 +1534,7 @@
     cover.alt = "Tattoo work by " + a.name + ": " + a.pieces[0][1];
     var portrait = document.getElementById("aPortrait");
     if (a.portrait) {
-      portrait.src = "assets/portraits/" + a.id + ".jpg";
+      portrait.src = a.profileUrl || ("assets/portraits/" + a.id + ".jpg");
       portrait.alt = "Portrait of " + a.name;
       portrait.style.display = "";
     } else {
@@ -3490,6 +3490,13 @@
       var list = data.galleries[a.name];
       if (Array.isArray(list) && list.length && list.every(function(g){ return g && typeof g.url === "string"; })) {
         a.pieces = list.map(function(g){ return [g.url, typeof g.caption === "string" ? g.caption : ""]; });
+        changed = true;
+      }
+      /* The approved profile (face) photo from the same feed; the
+         bundled assets/portraits photo stays as the fallback. */
+      var prof = data.profiles && data.profiles[a.name];
+      if (prof && typeof prof.url === "string" && prof.url) {
+        a.profileUrl = prof.url;
         changed = true;
       }
     });

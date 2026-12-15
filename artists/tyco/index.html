@@ -113,7 +113,7 @@ footer{background:#16120a;color:#cfc39f;text-align:center;padding:42px 20px}foot
 <div><div class="kicker">The family that came around</div><h2>He gave his mom her first tattoo.</h2>
 <p>As time progressed, tattoos became more accepted — in society, and in Tyco’s family too. He actually gave his mom her first tattoo. Now his entire family is supportive.</p>
 <p>That’s the lesson he carries out of all of it: the only limitations are the ones you accept. If you’re truly passionate and committed to progressing, even the people who initially disagree will eventually respect your path.</p></div>
-<img class="photo" src="../../assets/portraits/tyco.jpg" alt="Portrait of Tyco smiling" loading="lazy">
+<img class="photo" id="tycoPortrait" src="../../assets/portraits/tyco.jpg" alt="Portrait of Tyco smiling" loading="lazy">
 </section>
 
 <section class="quote"><blockquote>“The only limitations are the ones you accept.”<span>Tyco</span></blockquote></section>
@@ -169,5 +169,21 @@ lb.addEventListener("click",function(e){if(e.target===lb)close()});
 document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 var x=null;lb.addEventListener("touchstart",function(e){x=e.touches[0].clientX},{passive:true});
 lb.addEventListener("touchend",function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)step(d<0?1:-1);x=null},{passive:true});
+/* Live profile photo: Tyco manages his portrait in the artist hub and
+   the office approves it; the approved one comes from the request
+   system. Any failure leaves the bundled portrait exactly as it is. */
+if (typeof fetch === "function") {
+  try {
+    fetch("https://manor-request-system.onrender.com/api/public/galleries", { cache: "no-cache" })
+      .then(function(r){ if (!r.ok) throw new Error("galleries " + r.status); return r.json(); })
+      .then(function(data){
+        var prof = data && data.profiles && data.profiles.Tyco;
+        if (prof && typeof prof.url === "string" && prof.url) {
+          document.getElementById("tycoPortrait").src = prof.url;
+        }
+      })
+      .catch(function(){ /* bundled portrait stays */ });
+  } catch (e) { /* same fallback */ }
+}
 </script>
 </body></html>
