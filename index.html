@@ -1183,26 +1183,34 @@
     <div class="wrap">
       <div class="page-head">
         <h2>Gift Cards<span class="beta-tag">Beta</span></h2>
-        <p class="sub">Pick an amount, write who it's for and a special message. Online gift cards are coming soon — until then, call or text us at (385) 645-4072 or stop by the shop.</p>
+        <p class="sub">Gift cards bought here are for The Manor Tattoo SLC, and the code comes off the deposit when the tattoo is booked on this website. Pick an amount, tell us who it's for, and pay securely — the code lands in your email as soon as your payment confirms.</p>
       </div>
+      <div id="gcResult" hidden></div>
       <div class="gc-grid">
         <form class="form-card" style="margin:0">
           <div class="field">
             <label for="gcTo">Who is it for?</label>
-            <input type="text" id="gcTo" value="Maya" maxlength="40">
+            <input type="text" id="gcTo" placeholder="Their name" maxlength="80" autocomplete="off">
           </div>
           <div class="field">
-            <label for="gcFrom">From</label>
-            <input type="text" id="gcFrom" value="John" maxlength="40">
+            <label for="gcToEmail">Their email <span style="font-weight:600;color:var(--ink-2)">(optional — we'll send them the card too)</span></label>
+            <input type="email" id="gcToEmail" placeholder="them@example.com" maxlength="120" autocomplete="off">
           </div>
           <div class="field">
-            <label for="gcMsg">Special message</label>
-            <textarea id="gcMsg" maxlength="120" style="min-height:64px">Happy birthday — can't wait to see it healed!</textarea>
+            <label for="gcFrom">Your name</label>
+            <input type="text" id="gcFrom" placeholder="Your name" maxlength="80" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="gcFromEmail">Your email <span style="font-weight:600;color:var(--ink-2)">(the code is delivered here)</span></label>
+            <input type="email" id="gcFromEmail" placeholder="you@example.com" maxlength="120" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="gcMsg">Special message <span style="font-weight:600;color:var(--ink-2)">(optional)</span></label>
+            <textarea id="gcMsg" maxlength="300" style="min-height:64px" placeholder="Happy birthday — can't wait to see it healed!"></textarea>
           </div>
           <div class="field">
             <span class="flabel">Amount</span>
             <div class="seg" role="group" aria-label="Amount">
-              <button type="button" class="gc-amt" data-amt="25" aria-pressed="false">$25</button>
               <button type="button" class="gc-amt" data-amt="50" aria-pressed="false">$50</button>
               <button type="button" class="gc-amt" data-amt="75" aria-pressed="false">$75</button>
               <button type="button" class="gc-amt" data-amt="100" aria-pressed="true">$100</button>
@@ -1211,12 +1219,13 @@
               <button type="button" class="gc-amt" data-amt="250" aria-pressed="false">$250</button>
               <button type="button" class="gc-amt" data-amt="300" aria-pressed="false">$300</button>
               <button type="button" class="gc-amt" data-amt="500" aria-pressed="false">$500</button>
+              <button type="button" class="gc-amt" data-amt="1000" aria-pressed="false">$1,000</button>
             </div>
           </div>
           <div class="field">
             <label for="gcCustom">Or write in your own amount ($)</label>
-            <input type="number" id="gcCustom" min="5" max="1000" step="1" placeholder="e.g. 125" inputmode="numeric">
-            <p class="hint">Any amount from $5 to $1,000 — typing here updates the card and the total below.</p>
+            <input type="number" id="gcCustom" min="25" max="1000" step="1" placeholder="e.g. 125" inputmode="numeric">
+            <p class="hint">Any amount from $25 to $1,000 — typing here updates the card and the total below.</p>
           </div>
           <button type="button" class="btn dark" id="gcBuy" style="width:100%">Buy gift card — <span id="gcBuyAmt">$100</span></button>
           <p class="summary-line" id="gcSummary" role="status"></p>
@@ -1231,9 +1240,9 @@
             <p class="gc-to" id="gcToOut">For Maya</p>
             <p class="gc-msg" id="gcMsgOut">“Happy birthday — can't wait to see it healed!”</p>
             <p style="font-size:13.5px;color:#cfc4a4;margin-top:6px" id="gcFromOut">From John</p>
-            <p class="gc-code">Redeemable in-shop at The Manor Tattoo SLC</p>
+            <p class="gc-code">Use the code when you book on this website</p>
           </div>
-          <p style="font-size:14px;color:var(--ink-2);margin-top:14px">Delivered by email and printable, and redeemable toward tattoos and piercings at the shop.</p>
+          <p style="font-size:14px;color:var(--ink-2);margin-top:14px">Delivered by email as soon as payment confirms. The code comes off the deposit when the tattoo is booked right here on this website — whatever's left on the card stays on it for next time.</p>
         </div>
       </div>
     </div>
@@ -2424,12 +2433,15 @@
     bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : consult ? "Consultation agreement" : "Piercing agreement";
     bkEl("bkProjectPanel").hidden = bk.service === "piercing";
     bkEl("bkNotesPanel").hidden = bk.service !== "piercing";
-    bkEl("bkGiftPanel").hidden = consult;
+    /* Gift cards come off a tattoo deposit — consultations are free
+       and piercings pay their service price, so the panel only belongs
+       to tattoo bookings. */
+    bkEl("bkGiftPanel").hidden = consult || bk.service === "piercing";
     bkGift = null; bkEl("bkGiftCode").value = "";
     bkEl("bkGiftMsg").textContent = ""; bkEl("bkGiftMsg").className = "bk-gift-msg";
     bkEl("bkGiftHint").textContent = bkTest.active
       ? "TEST: try a test gift code here — it comes off the test deposit, no real card or money involved. (REAL1 is different: it's the $1 real-money test and charges a real card $1.)"
-      : "Gift cards will work right here when online booking opens — codes can't be used on the website just yet.";
+      : "Have a gift card from this website? Put its code in here and it comes off your deposit.";
     var rows = [
       ["Service", tattoo ? "Tattoo" : consult ? "Consultation" : "Piercing"],
       [bk.service === "piercing" ? "Piercer" : "Artist", bkEl("bkSumArtist").textContent],
@@ -2791,6 +2803,9 @@
     } else {
       payload.artist = bk.artist;
       payload.hours = bkLiveHours();
+      /* A validated gift card rides along; the server re-checks its
+         balance at booking time and holds it against this booking. */
+      if (bkGift && bkGift.live) payload.giftCardCode = bkGift.code;
       if (bkLive.requestKey) payload.requestKey = bkLive.requestKey;
       payload.project = { projectType:bkEl("bkProjType").value,
         description:bkEl("bkProjDesc").value, placement:bkEl("bkProjPlacement").value,
@@ -2806,6 +2821,12 @@
       btn.disabled = false;
       btn.textContent = bk.service === "consultation" ? "Book free consultation"
         : bk.service === "tattoo" ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount();
+      if (e.code === "gift-card-invalid"){
+        /* The card's balance changed between Apply and booking —
+           drop the stale application and say so where it was applied. */
+        bkGift = null;
+        var gm = bkEl("bkGiftMsg"); gm.className = "bk-gift-msg bad"; gm.textContent = e.message;
+      }
       bkShowReviewNote(e.message);
       bkLiveLoadMonth(); /* the slot may have been taken meanwhile — refresh honestly */
     });
@@ -2817,14 +2838,18 @@
     var manage = b.manageUrl
       ? ' View, reschedule or cancel any time from <a href="' + bkEsc(BK_API + b.manageUrl) + '" target="_blank" rel="noopener"><strong>your booking page</strong></a>.'
       : "";
+    var giftLine = (b.giftCard && !b.giftCard.test)
+      ? " $" + bkEsc(b.giftCard.applied) + " came off gift card " + bkEsc(b.giftCard.code) +
+        (b.giftCard.balanceAfter > 0 ? ", which still holds $" + bkEsc(b.giftCard.balanceAfter) + "." : ".")
+      : "";
     if (b.status === "Confirmed"){
       box.innerHTML = "<h3>You're booked ✓</h3><p class=\"book-hint\"><strong>" + bkEsc(b.ref) + "</strong> · " +
-        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) +
-        ". A confirmation is on its way to you by text and email." + manage + "</p>";
+        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) + "." + giftLine +
+        " A confirmation is on its way to you by text and email." + manage + "</p>";
     } else {
       box.innerHTML = "<h3>One step left — pay to hold your spot</h3><p class=\"book-hint\"><strong>" + bkEsc(b.ref) + "</strong> · " +
-        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) + " · $" + bkEsc(b.deposit) +
-        " due now. Your spot is held for 30 minutes while you pay.</p>" +
+        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) + " · $" + bkEsc(b.giftCard && !b.giftCard.test ? b.amountDue : b.deposit) +
+        " due now." + giftLine + " Your spot is held for 30 minutes while you pay.</p>" +
         '<p style="margin:10px 0"><a class="btn dark" href="' + bkEsc(b.payUrl) + '">Pay securely with Stripe</a></p>' +
         "<p class=\"book-hint\">That button opens Stripe's secure checkout. Your booking confirms as soon as Stripe confirms your payment, and Stripe brings you to your booking status page." + manage + "</p>";
     }
@@ -2900,13 +2925,42 @@
         ? "Book it — $0 due, gift card covers the deposit (TEST)"
         : "Pay $" + (bkGift ? bkGift.remaining : bk.length.deposit) + " deposit — TEST card only";
   }
+  /* Live door: the pay button and note speak in gift-card terms once a
+     real card is applied — applied amount and amount still due. */
+  function bkLivePayLabel(){
+    if (bkTest.active || bk.service !== "tattoo") return;
+    if (!bkGift || !bkGift.live){
+      bkEl("bkPay").textContent = "Pay " + bkAmount() + " deposit";
+      bkEl("bkPayNote").textContent = "Paid securely through Stripe — you'll be sent to Stripe's checkout, and your booking confirms once Stripe confirms your payment.";
+      return;
+    }
+    if (bkGift && bkGift.live){
+      bkEl("bkPay").textContent = bkGift.remaining === 0
+        ? "Book it — $0 due, gift card covers the deposit"
+        : "Pay $" + bkGift.remaining + " deposit — gift card applied";
+      bkEl("bkPayNote").textContent = bkGift.remaining === 0
+        ? "Your gift card covers the whole deposit — no card needed. Your booking confirms as soon as you tap Book it."
+        : "Your gift card covers $" + bkGift.applied + " of the deposit; the rest is paid securely through Stripe, and your booking confirms once Stripe confirms your payment.";
+    }
+  }
   bkEl("bkGiftApply").addEventListener("click", function(){
     var msg = bkEl("bkGiftMsg"), code = bkEl("bkGiftCode").value.trim();
     bkGift = null;
-    if (!code){ msg.className = "bk-gift-msg"; msg.textContent = ""; bkTestPayLabel(); return; }
+    if (!code){ msg.className = "bk-gift-msg"; msg.textContent = ""; bkTestPayLabel(); bkLivePayLabel(); return; }
     if (!bkTest.active){
-      msg.className = "bk-gift-msg bad";
-      msg.textContent = "Gift cards can't be used on the website just yet. To book with a gift card today, call or text us at (385) 645-4072.";
+      /* The REAL ledger (2026-12-15): codes bought on this website's
+         Gift Cards page or sold in the shop. The server re-validates
+         at booking time — this check is the summary, not the debit. */
+      msg.className = "bk-gift-msg"; msg.textContent = "Checking that code…";
+      bkLivePost("/api/gift-cards/validate", { code:code, hours:bkLiveHours() }).then(function(d){
+        if (!d.valid){ msg.className = "bk-gift-msg bad"; msg.textContent = d.error; return; }
+        bkGift = { live:true, code:d.code, applied:d.applied, remaining:d.remaining, balanceAfter:d.balanceAfter, deposit:d.deposit };
+        msg.className = "bk-gift-msg ok";
+        msg.textContent = d.remaining === 0
+          ? "✓ Gift card applied — $" + d.applied + " covers the whole $" + d.deposit + " deposit. $0 due, no card needed."
+          : "✓ Gift card applied — $" + d.applied + " off the $" + d.deposit + " deposit. $" + d.remaining + " still due by card.";
+        bkLivePayLabel();
+      }).catch(function(e){ msg.className = "bk-gift-msg bad"; msg.textContent = e.message; });
       return;
     }
     msg.className = "bk-gift-msg"; msg.textContent = "Checking that code…";
@@ -2930,7 +2984,7 @@
     }).catch(function(e){ msg.className = "bk-gift-msg bad"; msg.textContent = e.message; });
   });
   bkEl("bkGiftCode").addEventListener("input", function(){
-    if (bkGift){ bkGift = null; bkEl("bkGiftMsg").textContent = ""; bkTestPayLabel(); }
+    if (bkGift){ bkGift = null; bkEl("bkGiftMsg").textContent = ""; bkTestPayLabel(); bkLivePayLabel(); }
   });
   function bkTestSubmit(){
     if (!bkTest.ready){ bkEl("bkPayNote").textContent = "Test payments are not switched on yet — nothing was booked or charged."; return; }
@@ -3510,12 +3564,88 @@
       gcRender();
     }
   });
+  /* Real purchase (2026-12-15): Stripe Checkout on the shop's account
+     via the booking system. The card's code is issued ONLY when
+     Stripe's signed webhook confirms the payment — this page never
+     shows a code on its own say-so; after checkout it polls the
+     purchase status until the server says the card exists. */
+  var GC_UNAVAILABLE = "Gift cards aren't available online right now — call or text us at (385) 645-4072 or stop by the shop and we'll set you up.";
+  function gcSay(text){ var s = document.getElementById("gcSummary"); s.textContent = text; s.classList.add("show"); }
+  function gcApi(path, opts){
+    return fetch(BK_API + path, opts).then(function(r){
+      return r.json().then(function(d){
+        if (!r.ok){ var e = new Error(d.error || "Something went wrong."); e.code = d.code; e.status = r.status; throw e; }
+        return d;
+      });
+    });
+  }
   document.getElementById("gcBuy").addEventListener("click", function(){
-    var to = document.getElementById("gcTo").value.trim() || "your recipient";
-    var s = document.getElementById("gcSummary");
-    s.textContent = "Online gift cards are coming soon — nothing was charged. To buy a $" + gcAmt + " card for " + to + " today, call or text us at (385) 645-4072 or stop by the shop.";
-    s.classList.add("show");
+    var buyer = document.getElementById("gcFrom").value.trim();
+    var buyerEmail = document.getElementById("gcFromEmail").value.trim();
+    var toEmail = document.getElementById("gcToEmail").value.trim();
+    var emailOk = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+    if (!(gcAmt >= 25 && gcAmt <= 1000)) return gcSay("Pick an amount between $25 and $1,000.");
+    if (!buyer) return gcSay("Add your name so the card can say who it's from.");
+    if (!emailOk(buyerEmail)) return gcSay("Add your email — the gift card code is delivered there.");
+    if (toEmail && !emailOk(toEmail)) return gcSay("That recipient email doesn't look right — fix it, or leave it blank and we'll send the card to you only.");
+    var btn = document.getElementById("gcBuy");
+    btn.disabled = true; gcSay("Taking you to secure checkout…");
+    gcApi("/api/gift-cards/purchase", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({
+      amount: gcAmt,
+      purchaserName: buyer, purchaserEmail: buyerEmail,
+      recipientName: document.getElementById("gcTo").value.trim() || undefined,
+      recipientEmail: toEmail || undefined,
+      message: document.getElementById("gcMsg").value.trim() || undefined,
+      returnUrl: window.location.origin + window.location.pathname
+    })}).then(function(d){
+      window.location.href = d.checkoutUrl;
+    }).catch(function(e){
+      btn.disabled = false;
+      gcSay(e.code === "gift-cards-unavailable" ? GC_UNAVAILABLE : e.message);
+    });
   });
+  /* If Stripe isn't configured on the server, say so up front instead
+     of letting anyone fill the form in for nothing. */
+  gcApi("/api/config").then(function(cfg){
+    if (cfg.giftCards && cfg.giftCards.available === false){
+      document.getElementById("gcBuy").disabled = true;
+      gcSay(GC_UNAVAILABLE);
+    }
+  }).catch(function(){ /* the purchase call itself answers honestly */ });
+  /* Back from Stripe checkout: poll until the webhook has issued the
+     card, then show the code. The URL parameter is cleaned either way
+     (other parameters, like the private test code, are left alone). */
+  (function gcReturn(){
+    var params = new URLSearchParams(window.location.search);
+    var session = params.get("giftcard_session");
+    if (!session) return;
+    params.delete("giftcard_session");
+    var clean = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+    window.history.replaceState(null, "", clean);
+    show("giftcards");
+    var box = document.getElementById("gcResult");
+    box.hidden = false;
+    box.innerHTML = '<div class="form-card" style="margin:0 0 22px"><h3 style="margin-top:0">One moment…</h3><p class="hint" style="margin:0">Confirming your payment — your gift card code appears here as soon as Stripe confirms, and it\'s on its way to your email too.</p></div>';
+    var tries = 0;
+    (function poll(){
+      gcApi("/api/gift-cards/purchase/status?session_id=" + encodeURIComponent(session)).then(function(d){
+        if (d.status === "active" && d.code){
+          box.innerHTML = '<div class="form-card" style="margin:0 0 22px"><h3 style="margin-top:0">Your gift card is ready ✓</h3>' +
+            '<p style="font-size:22px;font-weight:800;letter-spacing:.08em;margin:6px 0">' + d.code + '</p>' +
+            '<p class="hint" style="margin:0">$' + d.balance + ' for The Manor Tattoo SLC. Keep this code — it comes off the deposit when the tattoo is booked on this website. We\'ve emailed it to you as well.</p></div>';
+          return;
+        }
+        if (d.status === "payment-failed" || d.status === "payment-expired"){
+          box.innerHTML = '<div class="form-card" style="margin:0 0 22px"><h3 style="margin-top:0">That payment didn\'t go through</h3><p class="hint" style="margin:0">Nothing was charged and no card was issued. You can try again below, or call or text us at (385) 645-4072.</p></div>';
+          return;
+        }
+        if (++tries < 15) setTimeout(poll, 2000);
+        else box.innerHTML = '<div class="form-card" style="margin:0 0 22px"><h3 style="margin-top:0">Still confirming…</h3><p class="hint" style="margin:0">Stripe is taking a little longer than usual. Your code is delivered by email as soon as the payment confirms — check your inbox in a few minutes.</p></div>';
+      }).catch(function(){
+        if (++tries < 15) setTimeout(poll, 2000);
+      });
+    })();
+  })();
   gcRender();
 
   /* ---------- Editable site content (content.json) ----------
