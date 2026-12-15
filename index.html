@@ -307,6 +307,21 @@
   .pick-row{display:flex;flex-wrap:wrap;gap:7px}
   .pick-row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:var(--ink);min-height:2.5rem}
   .pick-row button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#f2ead6}
+  /* Booking artist picker: face photo + name under it (Jake, 2026-12-15).
+     Photos are the same profile photos as the artist pages — the live
+     feed's approved profile when there is one, else the bundled
+     portrait. Selected = dark ring on the photo + dark filled name
+     chip, matching the selected-pill language above. */
+  .artist-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:14px 8px}
+  .artist-pick button{background:none;border:0;padding:4px 2px 2px;display:flex;flex-direction:column;align-items:center;gap:7px;font-family:inherit;color:var(--ink);cursor:pointer;min-height:2.5rem}
+  .artist-pick .ap-photo{width:66px;height:66px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .artist-pick .ap-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .artist-pick .ap-any{font-weight:800;font-size:13px;color:var(--gold-deep)}
+  .artist-pick .ap-name{font-weight:600;font-size:14px;line-height:1.15;padding:2px 10px;border-radius:999px;text-align:center}
+  .artist-pick button[aria-pressed="true"] .ap-photo{border-color:var(--dark);box-shadow:0 0 0 3px var(--dark)}
+  .artist-pick button[aria-pressed="true"] .ap-name{background:var(--dark);color:#f2ead6;font-weight:700}
+  .artist-pick button:disabled{opacity:.38;cursor:default}
+  .artist-pick button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;border-radius:12px}
   .cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
   .cal-head strong{font-family:"Playfair Display",serif;font-size:18px}
   .cal-head-mid{text-align:center;min-width:0}
@@ -901,7 +916,7 @@
           </div>
           <div class="book-panel" id="bkArtistPanel">
             <div class="book-panel-head"><h3 id="bkArtistTitle">2 · Choose your artist</h3><button type="button" class="see-work" id="bkSeeWork">See their work →</button></div>
-            <div class="pick-row" id="bkArtists"></div>
+            <div class="artist-pick" id="bkArtists"></div>
             <p class="book-hint" id="bkArtistHint"></p>
           </div>
           <div class="book-panel" id="bkLengthPanel">
@@ -2106,7 +2121,15 @@
     bkArtistsEl.innerHTML = people.map(function(name){
       var chosen = piercing ? bk.piercer : bk.artist;
       var disabled = friday && name !== "Hans";
-      return '<button type="button" data-bk-person="' + name + '" aria-pressed="' + String(name === chosen) + '"' + (disabled ? " disabled" : "") + ">" + name + "</button>";
+      /* Face photo + name: the same profile photo the artist pages
+         use — the live feed's approved profile when there is one,
+         else the bundled portrait. "Any available" has no face, so
+         it keeps a plain circle. */
+      var person = ARTISTS.filter(function(x){ return x.name === name; })[0];
+      var photo = person
+        ? '<span class="ap-photo"><img src="' + (person.profileUrl || ("assets/portraits/" + person.id + ".jpg")) + '" alt="' + name + '" loading="lazy"></span>'
+        : '<span class="ap-photo ap-any" aria-hidden="true">Any</span>';
+      return '<button type="button" data-bk-person="' + name + '" aria-pressed="' + String(name === chosen) + '"' + (disabled ? " disabled" : "") + ">" + photo + '<span class="ap-name">' + name + "</span></button>";
     }).join("");
     bkArtistsEl.querySelectorAll("[data-bk-person]").forEach(function(b){
       b.addEventListener("click", function(){
@@ -3503,6 +3526,7 @@
     if (changed) {
       renderArtistCards();
       if (currentArtist) selectArtist(currentArtist.id);
+      bkRenderPeople(); /* booking picker photos follow the same feed */
     }
   }
   if (typeof fetch === "function") {
