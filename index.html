@@ -906,13 +906,18 @@
       <div class="bk-status" id="bkStatus" hidden></div>
       <div class="book-grid" id="bkStep1">
         <div style="display:grid;gap:16px">
-          <div class="book-panel">
+          <div class="book-panel" id="bkServicePanel">
             <h3>1 · What are you booking?</h3>
             <div class="pick-row" id="bkService">
               <button type="button" data-bk-service="tattoo" aria-pressed="true">Tattoo</button>
               <button type="button" data-bk-service="piercing" aria-pressed="false">Piercing</button>
               <button type="button" data-bk-service="consultation" aria-pressed="false">Consultation</button>
             </div>
+          </div>
+          <div class="book-panel" id="bkTouchupPanel" hidden>
+            <h3>Your touch-up</h3>
+            <p id="bkTouchupText" style="margin:0 0 8px"></p>
+            <p class="book-hint" style="margin:0">This link is private to your approved touch-up — please don't share it. Just pick a day and a time below.</p>
           </div>
           <div class="book-panel" id="bkArtistPanel">
             <div class="book-panel-head"><h3 id="bkArtistTitle">2 · Choose your artist</h3><button type="button" class="see-work" id="bkSeeWork">See their work →</button></div>
@@ -1375,7 +1380,7 @@
      booking confirmation. Allowlisted public views only. */
   (function(){
     var wanted = new URLSearchParams(window.location.search).get("view");
-    var allowed = ["home","artists","request","touchup","booking","release","giftcards","articles"];
+    var allowed = ["home","artists","artist","request","touchup","booking","release","giftcards","articles"];
     if (wanted && allowed.indexOf(wanted) !== -1) show(wanted);
   })();
   /* Forms are page previews inside the site — never reload the page on Enter */
@@ -1642,6 +1647,19 @@
     btn.addEventListener("click", function(){ lbOpen(lbSets.home, i); });
   });
   selectArtist("luz");
+  /* Per-artist deep links: ?view=artist&artist=<id> lands on that
+     artist's page. This runs here — after ARTISTS, selectArtist and the
+     lightbox sets all exist (the deep-link IIFE near show() runs before
+     any of them). An unknown or missing artist id falls back to the
+     artists roster, never a blank or wrong artist page. */
+  (function(){
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("view") !== "artist") return;
+    var wanted = (params.get("artist") || "").toLowerCase();
+    var match = ARTISTS.filter(function(x){ return x.id.toLowerCase() === wanted; })[0];
+    if (match){ selectArtist(match.id); show("artist"); }
+    else show("artists");
+  })();
   document.getElementById("aEstimateBtn").addEventListener("click", function(){
     rqArtist.value = currentArtist.name;
     show("request");
@@ -2090,7 +2108,7 @@
   /* Public (live) booking state: config from the booking system's
      /api/config, the picked real slot, a stale-load guard, and the bid
      request key when the client arrived from a bid link. */
-  var bkLive = { config:null, slot:null, req:0, requestKey:null };
+  var bkLive = { config:null, slot:null, req:0, requestKey:null, touchup:null };
   /* Who offers which consultation types: the static map paints first;
      the live config's matrix replaces it (server ids mapped in
      bkLiveApplyConfig). */
@@ -2165,7 +2183,7 @@
   }
   function setBookingArtist(name){
     bk.artist = name;
-    if (bk.service !== "tattoo") setBkService("tattoo");
+    if (bk.service !== "tattoo" && bk.service !== "touchup") setBkService("tattoo");
     bkRenderPeople(); bkSummary();
     bkLiveAvailability();
   }
@@ -2219,6 +2237,9 @@
   });
 
   function setBkService(service){
+    /* "touchup" is never a UI service: it is only unlocked by a private
+       touch-up link (bkLiveTouchupUnlock), never picked from a button. */
+    if (service !== "tattoo" && service !== "piercing" && service !== "consultation") return;
     bk.service = service;
     document.querySelectorAll("[data-bk-service]").forEach(function(b){
       b.setAttribute("aria-pressed", String(b.getAttribute("data-bk-service") === service));
@@ -2246,22 +2267,30 @@
     b.addEventListener("click", function(){ setBkService(b.getAttribute("data-bk-service")); });
   });
 
+  function bkDurationText(mins){
+    mins = Number(mins) || 0;
+    if (mins < 60) return mins + " min";
+    var h = Math.floor(mins / 60), r = mins % 60;
+    return h + (h === 1 ? " hour" : " hours") + (r ? " " + r + " min" : "");
+  }
   function bkSummary(){
-    var tattoo = bk.service === "tattoo", consult = bk.service === "consultation";
-    bkEl("bkSumService").textContent = tattoo ? "Tattoo" : consult ? "Consultation" : "Piercing";
+    var tattoo = bk.service === "tattoo", consult = bk.service === "consultation", touchup = bk.service === "touchup";
+    bkEl("bkSumService").textContent = tattoo ? "Tattoo" : consult ? "Consultation" : touchup ? "Touch-up" : "Piercing";
     bkEl("bkSumArtistLabel").textContent = bk.service === "piercing" ? "Piercer" : "Artist";
     bkEl("bkSumArtist").textContent = bk.service !== "piercing" ? (bk.artist || "—") :
       bk.piercer === "Any available" ? "Any available — we'll confirm who" : bk.piercer;
-    bkEl("bkSumWhatLabel").textContent = tattoo ? "Length" : consult ? "Consultation" : "Piercing";
+    bkEl("bkSumWhatLabel").textContent = tattoo || touchup ? "Length" : consult ? "Consultation" : "Piercing";
     bkEl("bkSumWhat").textContent = tattoo
       ? (bk.length ? bk.length.what : "Pick a length")
+      : touchup
+        ? (bkLive.touchup ? bkDurationText(bkLive.touchup.durationMin) : "—")
       : consult
         ? (bk.consult ? BK_CONSULT_TYPES[bk.consult].label + " · " + BK_CONSULT_TYPES[bk.consult].mins + " min" : "Pick how you'd like to consult")
         : (bk.piercing ? bk.piercing.name + " · " + bk.piercing.mins + " min" : "Pick a piercing");
     bkEl("bkSumPayLabel").textContent = tattoo ? "Deposit to hold" : "Price";
     bkEl("bkSumPay").textContent = tattoo
       ? (bk.length ? "$" + bk.length.deposit + " · paid by card when you confirm" : "Pick a length")
-      : consult ? "Free"
+      : consult || touchup ? "Free"
       : (bk.piercing ? bk.piercing.price : "Pick a piercing");
     bkEl("bkSumNote").textContent = consult
       ? "Your tattoo info and reference photos travel with the consultation, and booking it opens your chat with your artist."
@@ -2270,13 +2299,14 @@
   }
   function bkAmount(){
     return bk.service === "tattoo" ? (bk.length ? "$" + bk.length.deposit : "")
-      : bk.service === "consultation" ? "Free"
+      : bk.service === "consultation" || bk.service === "touchup" ? "Free"
       : (bk.piercing ? bk.piercing.price : "");
   }
   function bkMissing(){
     var m = [];
     if (bk.service === "tattoo"){ if (!bk.artist) m.push("an artist"); if (!bk.length) m.push("a length"); }
     else if (bk.service === "consultation"){ if (!bk.artist) m.push("an artist"); if (!bk.consult) m.push("how you'd like to consult"); }
+    else if (bk.service === "touchup"){ /* the link already fixed the artist — only day/time remain */ }
     else if (!bk.piercing) m.push("a piercing");
     if (!bk.date) m.push("a day");
     if (!bk.time) m.push("a time");
@@ -2284,7 +2314,8 @@
   }
   function bkContinueState(){
     var btn = bkEl("bkContinue"), m = bkMissing(), amt = bkAmount();
-    btn.textContent = (bk.service === "tattoo" ? "Continue to deposit"
+    btn.textContent = bk.service === "touchup" ? "Continue to review"
+      : (bk.service === "tattoo" ? "Continue to deposit"
       : bk.service === "consultation" ? "Continue to review" : "Continue to payment") + (amt ? " · " + amt : "");
     btn.disabled = m.length > 0;
     bkEl("bkMissing").textContent = m.length ? "Pick " + m.join(", ") + " to continue." : "";
@@ -2315,7 +2346,14 @@
     "<li>Need to move it? Give us at least <strong>24 hours' notice</strong>.</li>" +
     "<li>You must be <strong>18 or older</strong> with a valid government-issued photo ID.</li></ul>" +
     "<p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
+  var BK_TOUCHUP_TERMS = "<ul>" +
+    "<li>This touch-up is <strong>free</strong> for work originally done here at the shop.</li>" +
+    "<li>Need to move it? Reschedule with at least <strong>24 hours' notice</strong>.</li>" +
+    "<li>You must be <strong>18 or older</strong> with a valid government-issued photo ID.</li></ul>" +
+    "<p>The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, Utah 84111</p>";
   function bkAgreementHTML(){
+    if (bk.service === "touchup")
+      return "<p>A touch-up is a short session with your artist to refresh work they did here. It isn't a new tattoo appointment.</p><p>By booking, you agree to the following:</p>" + BK_TOUCHUP_TERMS;
     if (bk.service === "consultation")
       return "<p>A consultation is time with your artist to talk through the piece — design, placement, size, and cost. It isn't the tattoo appointment itself.</p><p>By booking, you agree to the following:</p>" + BK_CONSULT_TERMS;
     if (bk.service === "piercing")
@@ -2353,7 +2391,7 @@
       : "Good light, straight-on, no filter — your artist needs to see exactly what's there now to plan this, so at least one photo is required. These are separate from your reference photos below.";
   }
   function bkProjectMissing(){
-    if (bk.service === "piercing") return [];
+    if (bk.service === "piercing" || bk.service === "touchup") return [];
     var m = [];
     if (!bkEl("bkProjType").value) m.push("the project type");
     else if (bkExistingState() === "required" && !bkPhotoPayloads(bkExistingPhotos).length)
@@ -2430,22 +2468,22 @@
   bkPhotoPicker("bkExistingPhotos", bkExistingPhotos, "bkExistingPreviews", "Photo of your tattoo now");
   function bkShowReview(){
     if (!bkLive.slot) return; /* no real slot picked, no review — never advance on an invented time */
-    var tattoo = bk.service === "tattoo", consult = bk.service === "consultation";
-    bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : consult ? "Review & book your consultation" : "Review & payment";
-    bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : consult ? "Consultation agreement" : "Piercing agreement";
-    bkEl("bkProjectPanel").hidden = bk.service === "piercing";
+    var tattoo = bk.service === "tattoo", consult = bk.service === "consultation", touchup = bk.service === "touchup";
+    bkEl("bkReviewTitle").textContent = tattoo ? "Review & deposit" : consult ? "Review & book your consultation" : touchup ? "Review & book your touch-up" : "Review & payment";
+    bkEl("bkAgreementTitle").textContent = tattoo ? "Deposit agreement" : consult ? "Consultation agreement" : touchup ? "Touch-up agreement" : "Piercing agreement";
+    bkEl("bkProjectPanel").hidden = bk.service === "piercing" || touchup;
     bkEl("bkNotesPanel").hidden = bk.service !== "piercing";
-    /* Gift cards come off a tattoo deposit — consultations are free
-       and piercings pay their service price, so the panel only belongs
-       to tattoo bookings. */
-    bkEl("bkGiftPanel").hidden = consult || bk.service === "piercing";
+    /* Gift cards come off a tattoo deposit — consultations and
+       touch-ups are free and piercings pay their service price, so
+       the panel only belongs to tattoo bookings. */
+    bkEl("bkGiftPanel").hidden = consult || touchup || bk.service === "piercing";
     bkGift = null; bkEl("bkGiftCode").value = "";
     bkEl("bkGiftMsg").textContent = ""; bkEl("bkGiftMsg").className = "bk-gift-msg";
     bkEl("bkGiftHint").textContent = "Have a gift card from this website? Put its code in here and it comes off your deposit.";
     var rows = [
-      ["Service", tattoo ? "Tattoo" : consult ? "Consultation" : "Piercing"],
+      ["Service", tattoo ? "Tattoo" : consult ? "Consultation" : touchup ? "Touch-up" : "Piercing"],
       [bk.service === "piercing" ? "Piercer" : "Artist", bkEl("bkSumArtist").textContent],
-      [tattoo ? "Length" : consult ? "Consultation" : "Piercing", bkEl("bkSumWhat").textContent],
+      [tattoo || touchup ? "Length" : consult ? "Consultation" : "Piercing", bkEl("bkSumWhat").textContent],
       ["Date", bk.date], ["Time", bk.time],
       [tattoo ? "Deposit to hold" : "Price", bkAmount()]
     ];
@@ -2456,12 +2494,17 @@
     bkEl("bkAgree").checked = false;
     bkEl("bkAgreeLabel").textContent = consult
       ? "I have read and agree to the consultation terms above."
-      : "I have read and agree to the deposit terms above.";
+      : touchup
+        ? "I have read and agree to the touch-up terms above."
+        : "I have read and agree to the deposit terms above.";
     bkEl("bkPay").textContent = consult ? "Book free consultation"
+      : touchup ? "Book free touch-up"
       : tattoo ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount();
     bkEl("bkPayNote").textContent = consult
       ? "Consultations are free — booking confirms right away, no card needed."
-      : "Paid securely through Stripe — you'll be sent to Stripe's checkout, and your booking confirms once Stripe confirms your payment.";
+      : touchup
+        ? "Touch-ups of work done at the shop are free — booking confirms right away, no card needed."
+        : "Paid securely through Stripe — you'll be sent to Stripe's checkout, and your booking confirms once Stripe confirms your payment.";
     bkProjectTypeUI();
     bkPayState();
     bkEl("bkStep1").hidden = true;
@@ -2602,6 +2645,7 @@
   function bkLiveReady(){
     if (bk.service === "tattoo") return !!(bk.artist && bk.length);
     if (bk.service === "consultation") return !!(bk.artist && bk.consult);
+    if (bk.service === "touchup") return !!(bk.artist && bkLive.touchup);
     return !!bk.piercing;
   }
   function bkLiveInit(){
@@ -2646,8 +2690,40 @@
   /* Bid links land here as ?req=<key>&artist=<name>&hours=<quoted>:
      preselect the artist and the quoted session length, and pull the
      project answers the client already gave into the step-2 form. */
+  /* Private touch-up links land here as
+     ?view=booking&kind=touchup&tkey=<key>&artist=<name>&t=<token>.
+     The booking system verifies the key/token pair; a valid answer
+     locks the flow to that artist and length, free. Any problem —
+     bad, expired or used token, or the feature unconfigured — comes
+     back as touchup:null and the visit stays an ordinary public
+     booking visit, with no error shown and no tattoo preselect. */
+  function bkLiveTouchupUnlock(params){
+    var key = params.get("tkey"), token = params.get("t"), artist = params.get("artist") || "";
+    return bkLiveGet("/api/booking/touchup-context?tkey=" + encodeURIComponent(key) +
+      "&artist=" + encodeURIComponent(artist) + "&t=" + encodeURIComponent(token)
+    ).then(function(d){
+      if (!d || !d.configured || !d.touchup) return;
+      var tu = d.touchup;
+      bkLive.touchup = { key:key, token:token, artist:tu.artist, durationMin:tu.durationMin, timeToBook:tu.timeToBook };
+      bk.service = "touchup";
+      setBookingArtist(tu.artist);
+      bkEl("bkServicePanel").hidden = true;
+      bkEl("bkArtistPanel").hidden = true;
+      bkEl("bkLengthPanel").hidden = true;
+      bkEl("bkPiercingPanel").hidden = true;
+      bkEl("bkConsultPanel").hidden = true;
+      bkEl("bkTouchupText").textContent = "Your touch-up with " + tu.artist + " — " +
+        (tu.timeToBook || bkDurationText(tu.durationMin)) + " · Free";
+      bkEl("bkTouchupPanel").hidden = false;
+      bkSummary();
+    }).catch(function(){ /* a failed check is just a normal public visit */ });
+  }
   function bkLivePreselect(){
     var params = new URLSearchParams(window.location.search);
+    if (params.get("kind") === "touchup" && params.get("tkey") && params.get("t")){
+      bkLiveTouchupUnlock(params);
+      return;
+    }
     var artist = params.get("artist"), hours = params.get("hours"), req = params.get("req") || params.get("key");
     if (artist && ARTISTS.some(function(a){ return a.name === artist; })) setBookingArtist(artist);
     if (hours){
@@ -2724,7 +2800,10 @@
   }
   function bkLiveQuery(month){
     var q;
-    if (bk.service === "consultation")
+    if (bk.service === "touchup")
+      q = "kind=touchup&artist=" + encodeURIComponent(bk.artist) +
+          "&durationMin=" + encodeURIComponent(bkLive.touchup ? bkLive.touchup.durationMin : "");
+    else if (bk.service === "consultation")
       q = "kind=consultation&artist=" + encodeURIComponent(bk.artist) +
           "&consultType=" + encodeURIComponent(bk.consult === "inperson" ? "in-person" : bk.consult);
     else if (bk.service === "piercing")
@@ -2744,7 +2823,9 @@
         ? "Pick a piercing and the real open days will load."
         : bk.service === "consultation"
           ? "Pick an artist and how you'd like to consult, and the real open days will load."
-          : "Pick an artist and a session length and the real open days will load.";
+          : bk.service === "touchup"
+            ? "Your touch-up is set — the real open days will load."
+            : "Pick an artist and a session length and the real open days will load.";
       return;
     }
     bkEl("bkCalNote").textContent = "Real availability · 12 hours' notice";
@@ -2781,7 +2862,13 @@
       clientPhone:bkEl("bkPhone").value.trim(), clientEmail:bkEl("bkEmail").value.trim(),
       policyAck:bkEl("bkAgree").checked
     };
-    if (bk.service === "consultation"){
+    if (bk.service === "touchup"){
+      payload.serviceKind = "touchup";
+      payload.artist = bk.artist;
+      payload.durationMin = bkLive.touchup.durationMin;
+      payload.touchupKey = bkLive.touchup.key;
+      payload.touchupToken = bkLive.touchup.token;
+    } else if (bk.service === "consultation"){
       payload.serviceKind = "consultation";
       payload.artist = bk.artist;
       payload.consultType = bk.consult === "inperson" ? "in-person" : bk.consult;
@@ -2810,6 +2897,7 @@
     }).catch(function(e){
       btn.disabled = false;
       btn.textContent = bk.service === "consultation" ? "Book free consultation"
+        : bk.service === "touchup" ? "Book free touch-up"
         : bk.service === "tattoo" ? "Pay " + bkAmount() + " deposit" : "Pay " + bkAmount();
       if (e.code === "gift-card-invalid"){
         /* The card's balance changed between Apply and booking —
