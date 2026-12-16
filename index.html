@@ -2060,6 +2060,14 @@
   var BK_LENGTHS = [
     { id:"small", label:"Small tattoo · 1.5 hrs", what:"Small tattoo · 1.5 hours", deposit:80 },
     { id:"1", label:"1 hour", what:"1 hour", deposit:80 },
+    /* TEMPORARY $1 TEST OPTION (Jake, 2026-12-16 — remove right after
+       his live payment test): a $1-deposit duplicate of the 1-hour
+       tattoo. The price is the booking system's own (type id
+       "tattoo-test-1hr" in lib/catalog.js there); this entry only
+       names the type — the server forces 60 minutes / $1 whatever the
+       page sends. Removal = delete this entry and the testType uses
+       below (bkLiveHours, bkLiveQuery, bkLiveSubmit, gift validate). */
+    { id:"test1", label:"1 Hour Tattoo — TEST ($1 deposit)", what:"1 hour tattoo — TEST ($1 deposit)", deposit:1, hours:1, testType:"tattoo-test-1hr" },
     { id:"2", label:"2 hours", what:"2 hours", deposit:100 },
     { id:"3", label:"3 hours", what:"3 hours", deposit:150 },
     { id:"4", label:"4 hours", what:"4 hours", deposit:200 },
@@ -2641,7 +2649,7 @@
   function bkLivePost(path, body){
     return bkLiveFetch(path, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) });
   }
-  function bkLiveHours(){ return bk.length ? (bk.length.id === "small" ? 1.5 : Number(bk.length.id)) : null; }
+  function bkLiveHours(){ return bk.length ? (bk.length.hours != null ? bk.length.hours : (bk.length.id === "small" ? 1.5 : Number(bk.length.id))) : null; }
   function bkLiveReady(){
     if (bk.service === "tattoo") return !!(bk.artist && bk.length);
     if (bk.service === "consultation") return !!(bk.artist && bk.consult);
@@ -2810,7 +2818,10 @@
       q = "kind=piercing&service=" + encodeURIComponent(bk.piercing.id) +
           "&piercer=" + encodeURIComponent(bk.piercer === "Any available" ? "any" : bk.piercer);
     else
-      q = "kind=tattoo&artist=" + encodeURIComponent(bk.artist) + "&hours=" + encodeURIComponent(bkLiveHours());
+      q = "kind=tattoo&artist=" + encodeURIComponent(bk.artist) + "&hours=" + encodeURIComponent(bkLiveHours()) +
+        /* TEMPORARY $1 TEST OPTION: name the type so availability
+           reports the server's $1 deposit, not the ladder's $80. */
+        (bk.length && bk.length.testType ? "&service=" + encodeURIComponent(bk.length.testType) : "");
     return q + "&from=" + month + "-01&days=" + bkDaysInMonth(month);
   }
   function bkLiveLoadMonth(){
@@ -2880,6 +2891,9 @@
     } else {
       payload.artist = bk.artist;
       payload.hours = bkLiveHours();
+      /* TEMPORARY $1 TEST OPTION: the type id is the whole ask — the
+         server forces its own 60 minutes / $1 deposit from it. */
+      if (bk.length && bk.length.testType) payload.tattooServiceId = bk.length.testType;
       /* A validated gift card rides along; the server re-checks its
          balance at booking time and holds it against this booking. */
       if (bkGift && bkGift.live) payload.giftCardCode = bkGift.code;
@@ -2964,7 +2978,7 @@
        Gift Cards page or sold in the shop. The server re-validates
        at booking time — this check is the summary, not the debit. */
     msg.className = "bk-gift-msg"; msg.textContent = "Checking that code…";
-    bkLivePost("/api/gift-cards/validate", { code:code, hours:bkLiveHours() }).then(function(d){
+    bkLivePost("/api/gift-cards/validate", { code:code, hours:bkLiveHours(), service:(bk.length && bk.length.testType) || undefined }).then(function(d){
       if (!d.valid){ msg.className = "bk-gift-msg bad"; msg.textContent = d.error; return; }
       bkGift = { live:true, code:d.code, applied:d.applied, remaining:d.remaining, balanceAfter:d.balanceAfter, deposit:d.deposit };
       msg.className = "bk-gift-msg ok";
