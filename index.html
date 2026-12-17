@@ -295,6 +295,9 @@
   .dark-form .rq-previews{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
   .dark-form .rq-previews img{width:92px;height:92px;object-fit:cover;border-radius:9px;border:1px solid #4a3d1e}
   .dark-form .rq-under18{border:1px solid rgba(201,162,75,.55);background:#241d10;border-radius:10px;padding:14px 16px;color:#e9e1cb;margin-bottom:18px}
+  .dark-form .rq-portfolios{margin:14px 0 0;font-size:17px;font-weight:700;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
+  .dark-form .rq-portfolios a{color:#f2ead6;text-decoration:underline;text-underline-offset:3px}
+  .dark-form .field label a.rq-work-link{color:#f2ead6;font-weight:700;text-decoration:underline;text-underline-offset:3px}
   .dark-form .rq-contact-title{margin-top:30px}
   .dark-form .btn:disabled{opacity:.45;cursor:not-allowed}
   [hidden]{display:none!important}
@@ -460,7 +463,7 @@
       <div class="site-title">The Manor Tattoo SLC</div>
       <div class="contact-line">
         <a class="addr" href="https://www.google.com/maps/search/?api=1&query=145+South+400+East%2C+Salt+Lake+City%2C+UT+84111" target="_blank" rel="noopener">145 South 400 East, Salt Lake City, UT 84111</a><span class="dot">·</span>
-        <a href="tel:+13856454072">(385) 645-4072</a><span class="dot">·</span>
+        <a href="tel:+13855037793">(385) 503-7793</a><span class="dot">·</span>
         <a href="https://themanortattoo.com">themanortattoo.com</a>
       </div>
     </div>
@@ -643,6 +646,7 @@
       <div class="wrap">
         <form class="dark-form" id="requestForm">
           <h2>Your next tattoo starts here!</h2>
+          <p class="rq-portfolios">Portfolios: <a href="https://themanortattoo.com" target="_blank" rel="noopener">themanortattoo.com</a></p>
           <!-- Invisible spam honeypot: hidden from people, filled by bots. -->
           <div style="display:none" aria-hidden="true">
             <label>Company website <input type="text" id="rqCompanyUrl" name="companyUrl" tabindex="-1" autocomplete="off"></label>
@@ -658,7 +662,7 @@
           </div>
           <div id="rqUnder18" class="rq-under18" hidden>
             We're sorry — the shop cannot tattoo anyone under 18, and we can't take this request.
-            Please come back and send it in once you've turned 18. You're welcome to call us at (385) 645-4072 with any questions.
+            Please come back and send it in once you've turned 18. You're welcome to call us at (385) 503-7793 with any questions.
           </div>
 
           <div id="rqRestOfForm">
@@ -728,7 +732,7 @@
             </div>
 
             <div class="field">
-              <label for="rqArtist">Preferred artist *</label>
+              <label for="rqArtist">Preferred artist * &nbsp;<a class="rq-work-link" href="https://themanortattoo.com" target="_blank" rel="noopener">See their work HERE</a></label>
               <select id="rqArtist" required>
                 <option value="">Choose one…</option>
                 <option>No preference</option>
@@ -826,7 +830,7 @@
         <p class="sub">Professional piercing in a historic downtown studio — not a mall kiosk, not an afterthought. Hans pierces at The Manor Tattoo SLC, 145 South 400 East, Salt Lake City, UT 84111.</p>
         <div class="btn-row" style="margin-top:14px">
           <a class="btn dark" href="https://slctattoos.as.me/piercing" target="_blank" rel="noopener">Book a piercing</a>
-          <a class="btn ghost" href="tel:+13856454072">(385) 645-4072</a>
+          <a class="btn ghost" href="tel:+13855037793">(385) 503-7793</a>
         </div>
       </div>
 
@@ -887,7 +891,7 @@
       <p><strong>What is the Friday piercing special?</strong> Flat $40 with Hans on Ear Lobe ($40 each), Navel, Eyebrow, Nostril, Tongue, Lip, and Septum, Fridays only. Regular piercings still available Fridays at regular prices.</p>
       <p><strong>Who does piercings at The Manor?</strong> Hans, piercing since 2004.</p>
       <p><strong>How long does a piercing take to heal?</strong> It depends on the piercing — your piercer will go over healing and aftercare with you at your appointment.</p>
-      <p><strong>Where are you?</strong> <a href="https://www.google.com/maps/search/?api=1&query=145+South+400+East%2C+Salt+Lake+City%2C+UT+84111" target="_blank" rel="noopener">145 South 400 East, Salt Lake City, UT 84111</a>, downtown. (385) 645-4072.</p>
+      <p><strong>Where are you?</strong> <a href="https://www.google.com/maps/search/?api=1&query=145+South+400+East%2C+Salt+Lake+City%2C+UT+84111" target="_blank" rel="noopener">145 South 400 East, Salt Lake City, UT 84111</a>, downtown. (385) 503-7793.</p>
       <p><strong>Can I get a tattoo and a piercing at the same shop?</strong> Yes — both are done here. Book each service online.</p>
 
       <div class="btn-row" style="margin:22px 0 34px">
@@ -1049,7 +1053,7 @@
           <img src="assets/manor-logo.png" alt="The Manor Tattoo SLC badge" width="64" height="64">
           <p class="rl-shop">The Manor Tattoo SLC</p>
           <p class="rl-shop2">SLC Tattoos</p>
-          <p class="rl-addr">145 South 400 East, Salt Lake City, Utah 84111 · (385) 645-4072</p>
+          <p class="rl-addr">145 South 400 East, Salt Lake City, Utah 84111 · (385) 503-7793</p>
           <h3>Online Tattoo and Piercing Release Form</h3>
           <p class="rl-note">No account or sign-in needed — just fill this out, add a photo of your ID, and sign.</p>
         </div>
@@ -1311,7 +1315,7 @@
     <div>
       <h3>The Manor Tattoo SLC</h3>
       <p>145 South 400 East<br>Salt Lake City, UT 84111</p>
-      <p style="margin-top:8px"><a href="tel:+13856454072">(385) 645-4072</a><br><a href="https://themanortattoo.com">themanortattoo.com</a></p>
+      <p style="margin-top:8px"><a href="tel:+13855037793">(385) 503-7793</a><br><a href="https://themanortattoo.com">themanortattoo.com</a></p>
       <p style="margin-top:8px">Open daily 9 AM – 10 PM<br>Walk-ins welcome</p>
     </div>
     <div>
@@ -1787,7 +1791,7 @@
         window.scrollTo({ top:0, behavior:"smooth" });
       });
     }).catch(function(){
-      err.textContent = "Your request could not be sent. Please check everything is filled in and try again — or call or text us at (385) 645-4072.";
+      err.textContent = "Your request could not be sent. Please check everything is filled in and try again — or call or text us at (385) 503-7793.";
     }).then(function(){
       clearTimeout(slow); btn.disabled = false; btn.textContent = "Send it!";
     });
@@ -2044,7 +2048,7 @@
         "<h3>Your touch-up request is in.</h3><p>We emailed you a confirmation too. Once your artist confirms the piece is healed and how long to book, we will email you the booking link. Touch-ups of work done at our shop are free.</p>";
       window.scrollTo({ top:0, behavior:"smooth" });
     }).catch(function(){
-      s.textContent = "Your touch-up request could not be sent. Please try again — or call or text us at (385) 645-4072.";
+      s.textContent = "Your touch-up request could not be sent. Please try again — or call or text us at (385) 503-7793.";
       s.classList.add("show");
       btn.disabled = false; btn.textContent = "Send touch-up request";
     });
@@ -2666,7 +2670,7 @@
       /* Fail closed: no tappable days, and an honest pointer to the phone. */
       bkCalState.days = {};
       bkRenderCalendar();
-      bkEl("bkDayHint").textContent = "Live booking could not load just now — please call or text us at (385) 645-4072 to book.";
+      bkEl("bkDayHint").textContent = "Live booking could not load just now — please call or text us at (385) 503-7793 to book.";
     });
   }
   function bkLiveApplyConfig(){
@@ -2861,7 +2865,7 @@
       bkCalState.days = {};
       bkRenderCalendar();
       bkEl("bkDayHint").textContent = e.code === "calendar-unavailable" ? e.message
-        : "Availability could not load: " + e.message + " Please call or text us at (385) 645-4072.";
+        : "Availability could not load: " + e.message + " Please call or text us at (385) 503-7793.";
     });
   }
   function bkLiveSubmit(){
@@ -3478,7 +3482,7 @@
      Stripe's signed webhook confirms the payment — this page never
      shows a code on its own say-so; after checkout it polls the
      purchase status until the server says the card exists. */
-  var GC_UNAVAILABLE = "Gift cards aren't available online right now — call or text us at (385) 645-4072 or stop by the shop and we'll set you up.";
+  var GC_UNAVAILABLE = "Gift cards aren't available online right now — call or text us at (385) 503-7793 or stop by the shop and we'll set you up.";
   function gcSay(text){ var s = document.getElementById("gcSummary"); s.textContent = text; s.classList.add("show"); }
   function gcApi(path, opts){
     return fetch(BK_API + path, opts).then(function(r){
@@ -3545,7 +3549,7 @@
           return;
         }
         if (d.status === "payment-failed" || d.status === "payment-expired"){
-          box.innerHTML = '<div class="form-card" style="margin:0 0 22px"><h3 style="margin-top:0">That payment didn\'t go through</h3><p class="hint" style="margin:0">Nothing was charged and no card was issued. You can try again below, or call or text us at (385) 645-4072.</p></div>';
+          box.innerHTML = '<div class="form-card" style="margin:0 0 22px"><h3 style="margin-top:0">That payment didn\'t go through</h3><p class="hint" style="margin:0">Nothing was charged and no card was issued. You can try again below, or call or text us at (385) 503-7793.</p></div>';
           return;
         }
         if (++tries < 15) setTimeout(poll, 2000);
