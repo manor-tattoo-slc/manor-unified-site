@@ -514,6 +514,12 @@
   <section class="view active" id="view-home" aria-label="Home">
     <div class="hero">
       <img class="hero-img" src="assets/manor-building.webp" alt="The Manor at dusk — the brick 1901 house on South 400 East with roses in bloom and the gold Manor Tattoo sign" fetchpriority="high">
+      <video class="hero-img hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/manor-building.webp" aria-hidden="true" tabindex="-1">
+        <source src="assets/manor-building.mp4" type="video/mp4">
+      </video>
+      <script>
+      (function(){try{if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){var v=document.getElementById("heroVideo");if(v&&v.parentNode)v.parentNode.removeChild(v);}}catch(e){}})();
+      </script>
       <div class="hero-shade"></div>
       <div class="hero-inner wrap">
         <h1 id="heroTitle">The Manor Tattoo Welcomes You</h1>
