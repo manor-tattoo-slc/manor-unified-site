@@ -1026,6 +1026,15 @@
           </div>
           <p class="bk-gift-msg" id="bkGiftMsg" aria-live="polite"></p>
         </div>
+        <div class="book-panel" id="bkCouponPanel">
+          <h3>Coupon code <span style="font-weight:600;font-size:13px;color:var(--ink-2)">(optional)</span></h3>
+          <p class="book-hint" style="margin:0 0 12px" id="bkCouponHint">Have a coupon code? Put it in here and it comes off what you pay today.</p>
+          <div class="bk-gift-row">
+            <input id="bkCouponCode" type="text" placeholder="Coupon code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Coupon code">
+            <button type="button" class="btn" id="bkCouponApply">Apply</button>
+          </div>
+          <p class="bk-gift-msg" id="bkCouponMsg" aria-live="polite"></p>
+        </div>
         <div class="book-panel">
           <h3 id="bkAgreementTitle">Deposit agreement</h3>
           <div class="bk-agreement" id="bkAgreement"></div>
@@ -2117,6 +2126,7 @@
     Tyco:["inperson"]
   };
   var bkGift = null; /* applied gift card answer from the live ledger */
+  var bkCoupon = null; /* applied booking coupon answer from the server check */
   /* Public (live) booking state: config from the booking system's
      /api/config, the picked real slot, a stale-load guard, and the bid
      request key when the client arrived from a bid link. */
@@ -2492,6 +2502,12 @@
     bkGift = null; bkEl("bkGiftCode").value = "";
     bkEl("bkGiftMsg").textContent = ""; bkEl("bkGiftMsg").className = "bk-gift-msg";
     bkEl("bkGiftHint").textContent = "Have a gift card from this website? Put its code in here and it comes off your deposit.";
+    /* A coupon comes off whatever is paid today — a tattoo deposit or
+       a piercing's full price. Consultations and touch-ups are free,
+       so the panel doesn't belong to them. */
+    bkEl("bkCouponPanel").hidden = consult || touchup;
+    bkCoupon = null; bkEl("bkCouponCode").value = "";
+    bkEl("bkCouponMsg").textContent = ""; bkEl("bkCouponMsg").className = "bk-gift-msg";
     var rows = [
       ["Service", tattoo ? "Tattoo" : consult ? "Consultation" : touchup ? "Touch-up" : "Piercing"],
       [bk.service === "piercing" ? "Piercer" : "Artist", bkEl("bkSumArtist").textContent],
@@ -2499,8 +2515,8 @@
       ["Date", bk.date], ["Time", bk.time],
       [tattoo ? "Deposit to hold" : "Price", bkAmount()]
     ];
-    bkEl("bkReviewSummary").innerHTML = rows.map(function(r){
-      return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
+    bkEl("bkReviewSummary").innerHTML = rows.map(function(r, i){
+      return "<div><dt>" + r[0] + "</dt><dd" + (i === rows.length - 1 ? " id=\"bkSumDue\"" : "") + ">" + r[1] + "</dd></div>";
     }).join("");
     bkEl("bkAgreement").innerHTML = bkAgreementHTML();
     bkEl("bkAgree").checked = false;
@@ -2910,6 +2926,10 @@
       /* The tattoo that is there NOW, never mixed into reference photos. */
       payload.existingTattooPhotos = bkExistingState() === "hidden" ? [] : bkPhotoPayloads(bkExistingPhotos);
     }
+    /* A server-checked coupon rides along for tattoo + piercing; the
+       server re-validates it at booking time — the Apply answer above
+       is never trusted on its own. */
+    if (bkCoupon && bkCoupon.live && (bk.service === "tattoo" || bk.service === "piercing")) payload.couponCode = bkCoupon.code;
     bkLivePost("/api/bookings", payload).then(function(d){
       bkLiveShowResult(d.booking);
     }).catch(function(e){
@@ -2938,14 +2958,17 @@
       ? " $" + bkEsc(b.giftCard.applied) + " came off gift card " + bkEsc(b.giftCard.code) +
         (b.giftCard.balanceAfter > 0 ? ", which still holds $" + bkEsc(b.giftCard.balanceAfter) + "." : ".")
       : "";
+    var couponLine = b.couponCode
+      ? " Coupon " + bkEsc(b.couponCode) + " applied — $0 due today."
+      : "";
     if (b.status === "Confirmed"){
       box.innerHTML = "<h3>You're booked ✓</h3><p class=\"book-hint\"><strong>" + bkEsc(b.ref) + "</strong> · " +
         bkEsc(b.artist) + " · " + bkEsc(b.startLabel) + "." + giftLine +
         " A confirmation is on its way to you by text and email." + manage + "</p>";
     } else {
       box.innerHTML = "<h3>One step left — pay to hold your spot</h3><p class=\"book-hint\"><strong>" + bkEsc(b.ref) + "</strong> · " +
-        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) + " · $" + bkEsc(b.giftCard ? b.amountDue : b.deposit) +
-        " due now." + giftLine + " Your spot is held for 30 minutes while you pay.</p>" +
+        bkEsc(b.artist) + " · " + bkEsc(b.startLabel) + " · $" + bkEsc(b.amountDue != null ? b.amountDue : b.deposit) +
+        " due now." + giftLine + couponLine + " Your spot is held for 30 minutes while you pay.</p>" +
         '<p style="margin:10px 0"><a class="btn dark" href="' + bkEsc(b.payUrl) + '">Pay securely with Stripe</a></p>' +
         "<p class=\"book-hint\">That button opens Stripe's secure checkout. Your booking confirms as soon as Stripe confirms your payment, and Stripe brings you to your booking status page." + manage + "</p>";
     }
@@ -2956,9 +2979,30 @@
      "undefined/api/config". */
   bkLiveInit();
 
+  /* The review's amount-due line: $0.00 while a coupon is applied,
+     the normal amount otherwise. */
+  function bkRefreshDue(){
+    var dd = bkEl("bkSumDue");
+    if (dd) dd.textContent = (bkCoupon && bkCoupon.live) ? "$0.00" : bkAmount();
+  }
   /* Live door: the pay button and note speak in gift-card terms once a
-     real card is applied — applied amount and amount still due. */
+     real card is applied — applied amount and amount still due. A
+     coupon outranks both: it zeroes whatever is due today (tattoo
+     deposit or piercing price) and the button STILL goes to Stripe —
+     the $0 checkout there is what confirms the booking. */
   function bkLivePayLabel(){
+    if ((bk.service === "tattoo" || bk.service === "piercing") && bkCoupon && bkCoupon.live){
+      bkEl("bkPay").textContent = "Continue to Stripe — $0 due today";
+      bkEl("bkPayNote").textContent = "Coupon applied — $0 due today. You'll still go through Stripe's secure checkout to confirm (no card needed at $0), and your booking confirms once Stripe confirms.";
+      bkRefreshDue();
+      return;
+    }
+    bkRefreshDue();
+    if (bk.service === "piercing"){
+      bkEl("bkPay").textContent = "Pay " + bkAmount();
+      bkEl("bkPayNote").textContent = "Paid securely through Stripe — you'll be sent to Stripe's checkout, and your booking confirms once Stripe confirms your payment.";
+      return;
+    }
     if (bk.service !== "tattoo") return;
     if (!bkGift || !bkGift.live){
       bkEl("bkPay").textContent = "Pay " + bkAmount() + " deposit";
@@ -2994,6 +3038,31 @@
   });
   bkEl("bkGiftCode").addEventListener("input", function(){
     if (bkGift){ bkGift = null; bkEl("bkGiftMsg").textContent = ""; bkLivePayLabel(); }
+  });
+  bkEl("bkCouponApply").addEventListener("click", function(){
+    var msg = bkEl("bkCouponMsg"), code = bkEl("bkCouponCode").value.trim();
+    bkCoupon = null;
+    if (!code){ msg.className = "bk-gift-msg"; msg.textContent = ""; bkLivePayLabel(); return; }
+    /* The server is the only judge of the code — this check is the
+       preview, and the booking create re-validates it. A wrong code
+       is never sent with the booking: fix it, clear it, or just
+       continue at the regular price. */
+    msg.className = "bk-gift-msg"; msg.textContent = "Checking that code…";
+    bkLivePost("/api/bookings/coupon-check", { code:code }).then(function(d){
+      if (!d.valid){
+        msg.className = "bk-gift-msg bad";
+        msg.textContent = "That code doesn't look right — check it and try again, or clear it and continue at the regular price.";
+        bkLivePayLabel();
+        return;
+      }
+      bkCoupon = { live:true, code:code };
+      msg.className = "bk-gift-msg ok";
+      msg.textContent = "✓ Coupon applied — $0 due today";
+      bkLivePayLabel();
+    }).catch(function(e){ msg.className = "bk-gift-msg bad"; msg.textContent = e.message; bkLivePayLabel(); });
+  });
+  bkEl("bkCouponCode").addEventListener("input", function(){
+    if (bkCoupon){ bkCoupon = null; bkEl("bkCouponMsg").textContent = ""; bkLivePayLabel(); }
   });
   function bkShowReviewNote(msg){ bkEl("bkPayNote").textContent = msg; bkPayState(); }
   /* ---------- Release form (live): live ---------- */
