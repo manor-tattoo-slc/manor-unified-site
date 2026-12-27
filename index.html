@@ -1259,6 +1259,13 @@
               <button type="button" class="gc-amt" data-amt="300" aria-pressed="false">$300</button>
               <button type="button" class="gc-amt" data-amt="500" aria-pressed="false">$500</button>
               <button type="button" class="gc-amt" data-amt="1000" aria-pressed="false">$1,000</button>
+              <!-- TEMPORARY $1 GIFT CARD TEST (Jake, 2026-12-27 — remove
+                   right after his live purchase test): this button only
+                   names the test option — the server forces $1 whatever
+                   the page sends (GIFT_CARD_TEST_OPTION in the booking
+                   system's lib/gift-ledger.js). Removal = delete this
+                   button and the gcChoice uses in the gift card script. -->
+              <button type="button" class="gc-amt" data-amt="1" data-choice="test-1" aria-pressed="false">$1 — TEST</button>
             </div>
           </div>
           <div class="field">
@@ -3956,6 +3963,10 @@
 
   /* ---------- Gift cards ---------- */
   var gcAmt = 100;
+  /* TEMPORARY $1 GIFT CARD TEST: gcChoice names the test option when
+     its button is picked; the server forces $1 from it. Any normal
+     amount pick or custom entry clears it. */
+  var gcChoice = null;
   function gcRender(){
     var to = document.getElementById("gcTo").value.trim();
     var from = document.getElementById("gcFrom").value.trim();
@@ -3975,6 +3986,8 @@
       b.setAttribute("aria-pressed","true");
       document.getElementById("gcCustom").value = "";
       gcAmt = parseInt(b.getAttribute("data-amt"), 10);
+      /* TEMPORARY $1 GIFT CARD TEST: only the TEST button carries a choice. */
+      gcChoice = b.getAttribute("data-choice") || null;
       gcRender();
     });
   });
@@ -3983,6 +3996,7 @@
     if (!isNaN(v) && v > 0){
       document.querySelectorAll(".gc-amt").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
       gcAmt = Math.round(v);
+      gcChoice = null; /* TEMPORARY $1 GIFT CARD TEST: a typed amount is a normal purchase. */
       gcRender();
     }
   });
@@ -4006,13 +4020,17 @@
     var buyerEmail = document.getElementById("gcFromEmail").value.trim();
     var toEmail = document.getElementById("gcToEmail").value.trim();
     var emailOk = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
-    if (!(gcAmt >= 25 && gcAmt <= 1000)) return gcSay("Pick an amount between $25 and $1,000.");
+    /* TEMPORARY $1 GIFT CARD TEST: the test option skips the range
+       check — the server forces its $1 from the option id alone. */
+    if (!gcChoice && !(gcAmt >= 25 && gcAmt <= 1000)) return gcSay("Pick an amount between $25 and $1,000.");
     if (!buyer) return gcSay("Add your name so the card can say who it's from.");
     if (!emailOk(buyerEmail)) return gcSay("Add your email — the gift card code is delivered there.");
     if (toEmail && !emailOk(toEmail)) return gcSay("That recipient email doesn't look right — fix it, or leave it blank and we'll send the card to you only.");
     var btn = document.getElementById("gcBuy");
     btn.disabled = true; gcSay("Taking you to secure checkout…");
     gcApi("/api/gift-cards/purchase", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({
+      /* TEMPORARY $1 GIFT CARD TEST: amountChoice names the test option when picked. */
+      amountChoice: gcChoice || undefined,
       amount: gcAmt,
       purchaserName: buyer, purchaserEmail: buyerEmail,
       recipientName: document.getElementById("gcTo").value.trim() || undefined,
