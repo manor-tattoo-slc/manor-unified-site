@@ -5,10 +5,12 @@
 <title>Get an Estimate — The Manor Tattoo SLC</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-  // Short link: /estimate -> the estimate (request) form on the main site.
-  // Any extra query params (e.g. brand) are carried over.
+  // Short link: /request -> the estimate (request) form on the main site.
+  // Any extra query params are carried over.
   (function () {
-    var extra = window.location.search.replace(/^\?/, "").replace(/(^|&)view=[^&]*/g, "").replace(/^&/, "");
+    var extra = window.location.search.replace(/^\?/, "").split("&").filter(function (p) {
+      return p && !/^(view|artist)=/.test(p);
+    }).join("&");
     var target = "/?view=request" + (extra ? "&" + extra : "") + window.location.hash;
     window.location.replace(target);
   })();

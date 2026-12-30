@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nyx — The Manor Tattoo SLC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Short link: /nyx -> Nyx's artist page on the main site.
+  // Any extra query params are carried over.
+  (function () {
+    var extra = window.location.search.replace(/^\?/, "").split("&").filter(function (p) {
+      return p && !/^(view|artist)=/.test(p);
+    }).join("&");
+    var target = "/?view=artist&artist=nyx" + (extra ? "&" + extra : "") + window.location.hash;
+    window.location.replace(target);
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=/?view=artist&artist=nyx">
+</head>
+<body>
+<p>Taking you to Nyx's page… <a href="/?view=artist&artist=nyx">Tap here if it doesn't open.</a></p>
+</body>
+</html>

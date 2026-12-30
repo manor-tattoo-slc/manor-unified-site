@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Melissa — The Manor Tattoo SLC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Short link: /melissa -> Melissa's artist page on the main site.
+  // Any extra query params are carried over.
+  (function () {
+    var extra = window.location.search.replace(/^\?/, "").split("&").filter(function (p) {
+      return p && !/^(view|artist)=/.test(p);
+    }).join("&");
+    var target = "/?view=artist&artist=melissa" + (extra ? "&" + extra : "") + window.location.hash;
+    window.location.replace(target);
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=/?view=artist&artist=melissa">
+</head>
+<body>
+<p>Taking you to Melissa's page… <a href="/?view=artist&artist=melissa">Tap here if it doesn't open.</a></p>
+</body>
+</html>
