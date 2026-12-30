@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/manor-logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;600;700&family=Elsie:wght@400;900&family=Elsie+Swash+Caps:wght@400;900&display=swap" rel="stylesheet">
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -33,7 +33,11 @@
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
-  h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0}
+  /* Display type (Jake, 2026-12-30 — same pairing as the artist hub):
+     Elsie Swash Caps (Art Nouveau) for the big headings, Playfair
+     Display for the smaller ones. */
+  h1,h2{font-family:"Elsie Swash Caps","Playfair Display",Georgia,serif;font-weight:900;line-height:1.15;margin:0}
+  h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0}
   p{margin:0}
   a{color:var(--gold-deep)}
   button{font:inherit;cursor:pointer}
@@ -48,7 +52,7 @@
   .badge-link{flex:0 0 auto;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;line-height:0;min-height:0}
   .badge-link:hover .badge{box-shadow:0 0 0 2px rgba(201,162,75,.55)}
   .lockup-id{flex:1 1 auto;text-align:center;min-width:0}
-  .site-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(21px,3.4vw,29px);color:#f6efdc;line-height:1.1;letter-spacing:.01em}
+  .site-title{font-family:"Elsie Swash Caps","Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(21px,3.4vw,29px);color:#f6efdc;line-height:1.1;letter-spacing:.01em}
   .contact-line{margin-top:2px;font-size:13.5px;color:#cfc39f;display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:center}
   .contact-line a{color:var(--gold);text-decoration:none;font-weight:600}
   .contact-line a:hover{text-decoration:underline}
@@ -241,7 +245,7 @@
   .field input[type="date"]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit;background:#fff;color:var(--ink)}
   .rl-masthead{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:6px}
   .rl-masthead img{width:64px;height:64px;border-radius:50%}
-  .rl-masthead .rl-shop{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:800;margin-top:8px}
+  .rl-masthead .rl-shop{font-family:"Elsie Swash Caps","Playfair Display",Georgia,serif;font-size:24px;font-weight:900;margin-top:8px}
   .rl-masthead .rl-shop2{font-family:"Playfair Display",Georgia,serif;font-size:16px;font-weight:700}
   .rl-masthead .rl-addr{font-size:13.5px;color:var(--ink-2);margin-top:3px}
   .rl-masthead h3{font-size:20px;margin-top:12px}
