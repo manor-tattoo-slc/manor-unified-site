@@ -5,19 +5,15 @@
 <title>Booking — The Manor Tattoo SLC</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-  // Short link: /booking -> the booking page on the main site.
-  // Any extra query params are carried over.
-  (function () {
-    var extra = window.location.search.replace(/^\?/, "").split("&").filter(function (p) {
-      return p && !/^(view|artist)=/.test(p);
-    }).join("&");
-    var target = "/?view=booking" + (extra ? "&" + extra : "") + window.location.hash;
-    window.location.replace(target);
-  })();
+  // Short link: /booking -> the shop's Acuity scheduling page.
+  // Booking stays on Acuity until the new-system booking is finished
+  // and proven (Jake, 2027-01-01) — this door never opens the site's
+  // own booking view.
+  window.location.replace("https://slctattoos.as.me");
 </script>
-<meta http-equiv="refresh" content="0; url=/?view=booking">
+<meta http-equiv="refresh" content="0; url=https://slctattoos.as.me">
 </head>
 <body>
-<p>Taking you to booking… <a href="/?view=booking">Tap here if it doesn't open.</a></p>
+<p>Taking you to booking… <a href="https://slctattoos.as.me">Tap here if it doesn't open.</a></p>
 </body>
 </html>

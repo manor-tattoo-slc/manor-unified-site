@@ -5,19 +5,16 @@
 <title>Gift Cards — The Manor Tattoo SLC</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-  // Short link: /giftcards -> the gift cards page on the main site.
-  // Any extra query params are carried over.
-  (function () {
-    var extra = window.location.search.replace(/^\?/, "").split("&").filter(function (p) {
-      return p && !/^(view|artist)=/.test(p);
-    }).join("&");
-    var target = "/?view=giftcards" + (extra ? "&" + extra : "") + window.location.hash;
-    window.location.replace(target);
-  })();
+  // Short link: /giftcards -> the shop's Acuity gift-card catalog
+  // (the same destination as https://tinyurl.com/SlcGcard).
+  // Gift cards stay on Acuity until the new-system gift cards are
+  // finished and proven (Jake, 2027-01-01) — this door never opens
+  // the site's own gift-card view.
+  window.location.replace("https://app.acuityscheduling.com/catalog/d342626a/?categories=Gift%20Cards");
 </script>
-<meta http-equiv="refresh" content="0; url=/?view=giftcards">
+<meta http-equiv="refresh" content="0; url=https://app.acuityscheduling.com/catalog/d342626a/?categories=Gift%20Cards">
 </head>
 <body>
-<p>Taking you to gift cards… <a href="/?view=giftcards">Tap here if it doesn't open.</a></p>
+<p>Taking you to gift cards… <a href="https://app.acuityscheduling.com/catalog/d342626a/?categories=Gift%20Cards">Tap here if it doesn't open.</a></p>
 </body>
 </html>

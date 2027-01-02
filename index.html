@@ -1370,6 +1370,14 @@
 
   /* ---------- Navigation: the header never re-renders ---------- */
   function show(view){
+    /* Booking and gift cards live on Acuity until the new-system
+       versions are finished and proven (Jake, 2027-01-01). The views
+       stay in the page below, but no client path may open them:
+       deep links (?view=booking / ?view=giftcards), bid-link arrivals
+       (?req=...), private touch-up links and the gift-card purchase
+       return all land on Acuity instead. */
+    if (view === "booking") { window.location.replace("https://slctattoos.as.me"); return; }
+    if (view === "giftcards") { window.location.replace("https://app.acuityscheduling.com/catalog/d342626a/?categories=Gift%20Cards"); return; }
     document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
     var el = document.getElementById("view-" + view);
     if (!el) { view = "home"; el = document.getElementById("view-home"); }
