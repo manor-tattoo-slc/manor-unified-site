@@ -1778,6 +1778,27 @@
       rqProcessImage(file).then(function(payload){ if (payload) rqImagePayloads.push(payload); });
     });
   });
+  /* Turn a failed submit into words a client can act on. When the
+     server answers, it says exactly what is wrong (it names the
+     missing field) — show that in plain words instead of one generic
+     message for every failure. Only a failure with no server answer
+     (the request never got through) gets the connection wording. */
+  function rqSendErrorMessage(e){
+    var serverError = e && e.serverError ? String(e.serverError) : "";
+    var labels = {
+      fullName:"your full name", phone:"your phone number", email:"your email address",
+      projectType:"the project type", description:"the tattoo description",
+      designStatus:"whether you have a design ready", placement:"the placement on your body",
+      size:"the approximate size", colorPreference:"color or black & grey",
+      timeline:"when you would like it done", preferredArtist:"your preferred artist"
+    };
+    var m = serverError.match(/^Missing required field: (\w+)$/);
+    if (m && labels[m[1]]) {
+      return "Almost there — we still need " + labels[m[1]] + ". Please fill that in and send again — or call or text us at (385) 503-7793.";
+    }
+    if (serverError) return serverError + " Or call or text us at (385) 503-7793.";
+    return "Your request could not be sent — please check your connection and try again, or call or text us at (385) 503-7793.";
+  }
   document.getElementById("requestForm").addEventListener("submit", function(e){
     e.preventDefault();
     var err = document.getElementById("rqError"); err.textContent = "";
@@ -1803,13 +1824,13 @@
       })
     }).then(function(res){
       return res.json().then(function(data){
-        if (!res.ok) throw new Error("bad");
+        if (!res.ok) throw { serverError:(data && data.error) || "" };
         document.getElementById("requestForm").hidden = true;
         document.getElementById("rqConfirmation").hidden = false;
         window.scrollTo({ top:0, behavior:"smooth" });
       });
-    }).catch(function(){
-      err.textContent = "Your request could not be sent. Please check everything is filled in and try again — or call or text us at (385) 503-7793.";
+    }).catch(function(e){
+      err.textContent = rqSendErrorMessage(e);
     }).then(function(){
       clearTimeout(slow); btn.disabled = false; btn.textContent = "Send it!";
     });
