@@ -2494,6 +2494,25 @@
 
   /* ---------- Touch-up send: second door into the same touch-up
      system as the existing form, which stays exactly as it is. ---------- */
+  /* Same failure wording as the request form: when the server answers,
+     it names the exact missing field — show that in plain words instead
+     of one generic message for every failure. Only a failure with no
+     server answer (the request never got through) gets the connection
+     wording. */
+  function tuSendErrorMessage(e){
+    var serverError = e && e.serverError ? String(e.serverError) : "";
+    var labels = {
+      artist:"who did the original tattoo", clientName:"your name",
+      clientEmail:"your email address", description:"what needs touching up",
+      originalWhen:"when the original tattoo was done"
+    };
+    var m = serverError.match(/^Missing required field: (\w+)$/);
+    if (m && labels[m[1]]) {
+      return "Almost there — we still need " + labels[m[1]] + ". Please fill that in and send again — or call or text us at (385) 503-7793.";
+    }
+    if (serverError) return serverError + " Or call or text us at (385) 503-7793.";
+    return "Your touch-up request could not be sent — please check your connection and try again, or call or text us at (385) 503-7793.";
+  }
   document.getElementById("tuSubmit").addEventListener("click", function(){
     var s = document.getElementById("tuSummary");
     var name = document.getElementById("tuName").value.trim();
@@ -2520,12 +2539,14 @@
         })
       });
     }).then(function(res){
-      if (!res.ok) throw new Error("bad");
-      document.getElementById("touchupForm").innerHTML =
-        "<h3>Your touch-up request is in.</h3><p>We emailed you a confirmation too. Once your artist confirms the piece is healed and how long to book, we will email you the booking link. Touch-ups of work done at our shop are free.</p>";
-      window.scrollTo({ top:0, behavior:"smooth" });
-    }).catch(function(){
-      s.textContent = "Your touch-up request could not be sent. Please try again — or call or text us at (385) 503-7793.";
+      return res.json().then(function(data){
+        if (!res.ok) throw { serverError:(data && data.error) || "" };
+        document.getElementById("touchupForm").innerHTML =
+          "<h3>Your touch-up request is in.</h3><p>We emailed you a confirmation too. Once your artist confirms the piece is healed and how long to book, we will email you the booking link. Touch-ups of work done at our shop are free.</p>";
+        window.scrollTo({ top:0, behavior:"smooth" });
+      });
+    }).catch(function(e){
+      s.textContent = tuSendErrorMessage(e);
       s.classList.add("show");
       btn.disabled = false; btn.textContent = "Send touch-up request";
     });
